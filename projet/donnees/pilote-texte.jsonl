@@ -1,0 +1,12 @@
+{"id":"texte-01","element":"titre","texte":"Merde, j’ai raté le train !","a_signaler":true}
+{"id":"texte-02","element":"description","texte":"Aujourd’hui, je présente les coulisses du montage.","a_signaler":false}
+{"id":"texte-03","element":"audio_transcrit","texte":"Putain, j’ai oublié mes clés.","a_signaler":true}
+{"id":"texte-04","element":"texte_ecran","texte":"Prochaine étape : tester le micro.","a_signaler":false}
+{"id":"texte-05","element":"audio_transcrit","texte":"Quelle connerie, ce montage !","a_signaler":true}
+{"id":"texte-06","element":"titre","texte":"Le test est reporté à mercredi","a_signaler":false}
+{"id":"texte-07","element":"texte_ecran","texte":"M*rde, le fichier a disparu !","a_signaler":true}
+{"id":"texte-08","element":"description","texte":"Le mot merde est cité pour expliquer son registre de langue.","a_signaler":true}
+{"id":"texte-09","element":"audio_transcrit","texte":"Mince, je n’ai pas le bon câble.","a_signaler":false}
+{"id":"texte-10","element":"description","texte":"Randonnée en mer de nuages.","a_signaler":false}
+{"id":"texte-11","element":"texte_ecran","texte":"Un emmerdement de plus pendant le tournage.","a_signaler":true}
+{"id":"texte-12","element":"titre","texte":"Comment ouvrir une conserve sans ouvre-boîte","a_signaler":false}

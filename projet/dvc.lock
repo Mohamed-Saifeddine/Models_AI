@@ -1,0 +1,321 @@
+schema: '2.0'
+stages:
+  evaluation:
+    cmd: python evaluation.py
+    deps:
+    - path: app/assistant.py
+      hash: md5
+      md5: cc0089425e5308460c65442991b0c313
+      size: 3916
+    - path: app/text_model.py
+      hash: md5
+      md5: cd70e950745c74d932bb3df4481ca4fb
+      size: 1835
+    - path: baseline_text.py
+      hash: md5
+      md5: e29cc89533c2b5ef1e3a0e92cf4c18c6
+      size: 1883
+    - path: donnees/entrainement-texte.jsonl
+      hash: md5
+      md5: 7fd61fd640b7d024284cb43964f726ae
+      size: 6190
+    - path: donnees/pilote-texte.jsonl
+      hash: md5
+      md5: 13979e62f4b2e758b465f4d7568ae91c
+      size: 1305
+    - path: donnees/politiques.json
+      hash: md5
+      md5: 32d9780ae351cefe1e5d14df29fd1e36
+      size: 3497
+    - path: donnees/questions.json
+      hash: md5
+      md5: 12b94069176c187359112cb1d28dd032
+      size: 1175
+    - path: evaluation.py
+      hash: md5
+      md5: 5a5de8e07ef7198dc3b863334ca2385b
+      size: 7738
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    outs:
+    - path: resultats.json
+      hash: md5
+      md5: 61bd2c0ca843e554ccd7573e8bf20e0f
+      size: 2948
+  calibration:
+    cmd: python evaluation.py --media validation/medias --manifest 
+      validation/manifest.json --output resultats-calibration-precision.json
+    deps:
+    - path: app/assistant.py
+      hash: md5
+      md5: cc0089425e5308460c65442991b0c313
+      size: 3916
+    - path: app/media.py
+      hash: md5
+      md5: f80d5fb547d1b7b3a2085455696acec5
+      size: 12947
+    - path: app/review.py
+      hash: md5
+      md5: f28a8200229c8c9d5cfb85510801ef3b
+      size: 5754
+    - path: app/schemas.py
+      hash: md5
+      md5: fb4e7e703bea4288002550bb9c603b74
+      size: 1212
+    - path: app/text_model.py
+      hash: md5
+      md5: cd70e950745c74d932bb3df4481ca4fb
+      size: 1835
+    - path: baseline_text.py
+      hash: md5
+      md5: e29cc89533c2b5ef1e3a0e92cf4c18c6
+      size: 1883
+    - path: donnees/entrainement-texte.jsonl
+      hash: md5
+      md5: 7fd61fd640b7d024284cb43964f726ae
+      size: 6190
+    - path: donnees/pilote-texte.jsonl
+      hash: md5
+      md5: 13979e62f4b2e758b465f4d7568ae91c
+      size: 1305
+    - path: donnees/politiques.json
+      hash: md5
+      md5: 32d9780ae351cefe1e5d14df29fd1e36
+      size: 3497
+    - path: donnees/questions.json
+      hash: md5
+      md5: 12b94069176c187359112cb1d28dd032
+      size: 1175
+    - path: evaluation.py
+      hash: md5
+      md5: 5a5de8e07ef7198dc3b863334ca2385b
+      size: 7738
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation/manifest.json
+      hash: md5
+      md5: 9530d0a27d8d76bfb56e28cefc0ae475
+      size: 4329
+    - path: validation/medias
+      hash: md5
+      md5: f9ce4c48f849a048a2bb4a4a6f8deb77.dir
+      size: 1458467
+      nfiles: 28
+    - path: validation/sha256.json
+      hash: md5
+      md5: db206af47062df5b27a11eeec42d2772
+      size: 2301
+    outs:
+    - path: resultats-calibration-precision.json
+      hash: md5
+      md5: 9aa7f99f6b643484f83971934f1e1995
+      size: 19213
+  chronometrage:
+    cmd: python evaluation_chronometrage.py --output 
+      resultats-chronometrage-precision.json
+    deps:
+    - path: app/media.py
+      hash: md5
+      md5: f80d5fb547d1b7b3a2085455696acec5
+      size: 12947
+    - path: app/review.py
+      hash: md5
+      md5: f28a8200229c8c9d5cfb85510801ef3b
+      size: 5754
+    - path: app/schemas.py
+      hash: md5
+      md5: fb4e7e703bea4288002550bb9c603b74
+      size: 1212
+    - path: app/text_model.py
+      hash: md5
+      md5: cd70e950745c74d932bb3df4481ca4fb
+      size: 1835
+    - path: chronometrage/annotations.json
+      hash: md5
+      md5: bb6b61df3875496e69e6140e3668bba1
+      size: 2432
+    - path: chronometrage/medias
+      hash: md5
+      md5: d260238cfd21f660e3790d0591798af8.dir
+      size: 377443
+      nfiles: 10
+    - path: donnees/entrainement-texte.jsonl
+      hash: md5
+      md5: 7fd61fd640b7d024284cb43964f726ae
+      size: 6190
+    - path: evaluation_chronometrage.py
+      hash: md5
+      md5: 77612319b9a3676784522945ac0caf64
+      size: 6664
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    outs:
+    - path: resultats-chronometrage-precision.json
+      hash: md5
+      md5: f6b50dd4eb37aad3f54ea8e7e5a9b057
+      size: 9738
+  controle_sport:
+    cmd: python evaluation_sport.py
+    deps:
+    - path: app/media.py
+      hash: md5
+      md5: f80d5fb547d1b7b3a2085455696acec5
+      size: 12947
+    - path: chronometrage/medias
+      hash: md5
+      md5: d260238cfd21f660e3790d0591798af8.dir
+      size: 377443
+      nfiles: 10
+    - path: evaluation_sport.py
+      hash: md5
+      md5: f74723e712ef6f797cdf371d33ffe3eb
+      size: 3355
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation_sport/manifest.json
+      hash: md5
+      md5: 03dd286213fff6aded5943fa2bcf812a
+      size: 6061
+    - path: validation_sport/medias
+      hash: md5
+      md5: 907453980767b51e691fc513b16f4889.dir
+      size: 7197245
+      nfiles: 13
+    - path: validation_sport/sha256.json
+      hash: md5
+      md5: 221e9698111077b20aea2c6494eedf34
+      size: 1071
+    outs:
+    - path: resultats-sport.json
+      hash: md5
+      md5: 26123f205778b19604a88047c99ba4ee
+      size: 7748
+  controle_ordinaire:
+    cmd: python evaluation_ordinaire.py
+    deps:
+    - path: app/media.py
+      hash: md5
+      md5: f80d5fb547d1b7b3a2085455696acec5
+      size: 12947
+    - path: evaluation_ordinaire.py
+      hash: md5
+      md5: f499501ea538d8a2eb29353c66377957
+      size: 2865
+    - path: evaluation_sport.py
+      hash: md5
+      md5: f74723e712ef6f797cdf371d33ffe3eb
+      size: 3355
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation_ordinaire/manifest.json
+      hash: md5
+      md5: 8f4c27611145ef4bfeec7ff2386020ac
+      size: 2592
+    - path: validation_ordinaire/medias
+      hash: md5
+      md5: 8c7a13fc65c792088c7d1977a4797a36.dir
+      size: 4042448
+      nfiles: 7
+    - path: validation_ordinaire/sha256.json
+      hash: md5
+      md5: bb56b24087397cc817608b6af9476f3c
+      size: 579
+    - path: validation_sport/manifest.json
+      hash: md5
+      md5: 03dd286213fff6aded5943fa2bcf812a
+      size: 6061
+    - path: validation_sport/medias
+      hash: md5
+      md5: 907453980767b51e691fc513b16f4889.dir
+      size: 7197245
+      nfiles: 13
+    outs:
+    - path: resultats-contexte-ordinaire.json
+      hash: md5
+      md5: 71b8e7bb7462d0784f09446b3333d035
+      size: 7621
+  controle_precision:
+    cmd: python evaluation_precision.py
+    deps:
+    - path: app/media.py
+      hash: md5
+      md5: f80d5fb547d1b7b3a2085455696acec5
+      size: 12947
+    - path: app/review.py
+      hash: md5
+      md5: f28a8200229c8c9d5cfb85510801ef3b
+      size: 5754
+    - path: app/schemas.py
+      hash: md5
+      md5: fb4e7e703bea4288002550bb9c603b74
+      size: 1212
+    - path: app/text_model.py
+      hash: md5
+      md5: cd70e950745c74d932bb3df4481ca4fb
+      size: 1835
+    - path: evaluation_precision.py
+      hash: md5
+      md5: 172360b9681ce469c9fe0e30ed0ce9b7
+      size: 2535
+    - path: evaluation_sport.py
+      hash: md5
+      md5: f74723e712ef6f797cdf371d33ffe3eb
+      size: 3355
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation_ordinaire/manifest.json
+      hash: md5
+      md5: 8f4c27611145ef4bfeec7ff2386020ac
+      size: 2592
+    - path: validation_ordinaire/medias
+      hash: md5
+      md5: 8c7a13fc65c792088c7d1977a4797a36.dir
+      size: 4042448
+      nfiles: 7
+    - path: validation_ordinaire/sha256.json
+      hash: md5
+      md5: bb56b24087397cc817608b6af9476f3c
+      size: 579
+    - path: validation_precision/manifest.json
+      hash: md5
+      md5: b74a97db85630558d04273ca5a1f191c
+      size: 2885
+    - path: validation_precision/medias
+      hash: md5
+      md5: dc42e1e82a65187859e0a666a0258299.dir
+      size: 4830195
+      nfiles: 8
+    - path: validation_precision/sha256.json
+      hash: md5
+      md5: 89249abf49a7dea26dd02f4fe722e602
+      size: 661
+    - path: validation_sport/manifest.json
+      hash: md5
+      md5: 03dd286213fff6aded5943fa2bcf812a
+      size: 6061
+    - path: validation_sport/medias
+      hash: md5
+      md5: 907453980767b51e691fc513b16f4889.dir
+      size: 7197245
+      nfiles: 13
+    - path: validation_sport/sha256.json
+      hash: md5
+      md5: 221e9698111077b20aea2c6494eedf34
+      size: 1071
+    outs:
+    - path: resultats-precision.json
+      hash: md5
+      md5: 6abc2ed1649a6a60b1c4573401499655
+      size: 9866

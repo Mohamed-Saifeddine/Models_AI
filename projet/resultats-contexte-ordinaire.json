@@ -1,0 +1,349 @@
+{
+  "seuil_visuel": 0.8,
+  "ecart_ordinaire": 3.0,
+  "politique": "Alerte conservée avec mention de contexte si le filtre expérimental la retirerait.",
+  "lots": {
+    "controle_regression": {
+      "toutes_alertes": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 2,
+        "faux_negatifs": 0,
+        "precision": 0.6666666666666666,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0,
+        "clips_ordinaires": 3,
+        "fausses_alertes_ordinaires": 2
+      },
+      "alertes_sans_contexte_ordinaire": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0,
+        "clips_ordinaires": 3,
+        "fausses_alertes_ordinaires": 0
+      },
+      "details": [
+        {
+          "id": "s01",
+          "source": "judo",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "s02",
+          "source": "menboxing",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 2
+        },
+        {
+          "id": "s03",
+          "source": "ijaw",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "s04",
+          "source": "sintel",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            6.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            6.0
+          ],
+          "images_analysees": 7
+        },
+        {
+          "id": "s05",
+          "source": "zombie",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "s06",
+          "source": "zombie",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            8.0
+          ],
+          "images_analysees": 9
+        },
+        {
+          "id": "s07",
+          "source": "blood",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "images_analysees": 9
+        },
+        {
+          "id": "s08",
+          "source": "sintel",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 6
+        },
+        {
+          "id": "s09",
+          "source": "girl",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            1.0
+          ],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "s10",
+          "source": "sherlock",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "apres": [],
+          "images_analysees": 5
+        }
+      ]
+    },
+    "test_independant": {
+      "toutes_alertes": {
+        "clips": 7,
+        "positifs_attendus": 3,
+        "vrais_positifs": 3,
+        "faux_positifs": 4,
+        "faux_negatifs": 0,
+        "precision": 0.42857142857142855,
+        "rappel": 1.0,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0,
+        "clips_ordinaires": 4,
+        "fausses_alertes_ordinaires": 4
+      },
+      "alertes_sans_contexte_ordinaire": {
+        "clips": 7,
+        "positifs_attendus": 3,
+        "vrais_positifs": 2,
+        "faux_positifs": 2,
+        "faux_negatifs": 1,
+        "precision": 0.5,
+        "rappel": 0.6666666666666666,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0,
+        "clips_ordinaires": 4,
+        "fausses_alertes_ordinaires": 2
+      },
+      "details": [
+        {
+          "id": "o01",
+          "source": "gussie",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0
+          ],
+          "apres": [
+            0.0,
+            4.0,
+            5.0,
+            6.0
+          ],
+          "images_analysees": 7
+        },
+        {
+          "id": "o02",
+          "source": "frank",
+          "classe": "ordinaire",
+          "avant": [
+            4.0,
+            5.0,
+            6.0
+          ],
+          "apres": [
+            6.0
+          ],
+          "images_analysees": 7
+        },
+        {
+          "id": "o03",
+          "source": "lune",
+          "classe": "ordinaire",
+          "avant": [
+            2.0,
+            3.0,
+            4.0,
+            5.0
+          ],
+          "apres": [],
+          "images_analysees": 7
+        },
+        {
+          "id": "o04",
+          "source": "usine",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            1.0,
+            3.0,
+            6.0,
+            7.0
+          ],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "o05",
+          "source": "gussie",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "apres": [],
+          "images_analysees": 9
+        },
+        {
+          "id": "o06",
+          "source": "frank",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            9.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            4.0,
+            6.0,
+            7.0,
+            9.0
+          ],
+          "images_analysees": 10
+        },
+        {
+          "id": "o07",
+          "source": "lune",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            5.0,
+            7.0,
+            8.0,
+            9.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0
+          ],
+          "images_analysees": 12
+        }
+      ]
+    }
+  }
+}

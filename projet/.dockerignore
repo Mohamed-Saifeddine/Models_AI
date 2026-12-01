@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!app
+!app/**
+!web
+!web/**
+!donnees
+!donnees/**
+**/__pycache__
+
+**/__pycache__/

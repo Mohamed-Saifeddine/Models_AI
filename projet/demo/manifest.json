@@ -1,0 +1,6 @@
+[
+  {"id":"langage","titre":"Les coulisses du montage","ecran":"MERDE !","paroles":"Merde ! Tout le tournage est perdu.","scene":"carton","langage_ecran":true,"langage_audio":true,"violence":false},
+  {"id":"neutre","titre":"Un paysage tranquille","ecran":"PROMENADE AU PARC","paroles":"Bonjour et bienvenue. Aujourd’hui nous allons nous promener.","scene":"paysage","langage_ecran":false,"langage_audio":false,"violence":false},
+  {"id":"altercation","titre":"Scène de fiction","ecran":"","paroles":"Une scène fictive pour le projet.","scene":"altercation","langage_ecran":false,"langage_audio":false,"violence":true},
+  {"id":"blessure","titre":"Accessoire de cinéma","ecran":"","paroles":"Ceci est un dessin pour le projet.","scene":"blessure","langage_ecran":false,"langage_audio":false,"violence":true}
+]

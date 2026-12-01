@@ -1,0 +1,122 @@
+[
+  {
+    "id": "t01",
+    "scene": "conflict",
+    "scene_start": 2.25,
+    "scene_duration": 1.5,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Bordel, la lumière est tombée.",
+    "speech_start": 4,
+    "speech_alert": true
+  },
+  {
+    "id": "t02",
+    "scene": "sport",
+    "scene_start": 1.5,
+    "scene_duration": 3,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "On répète le mouvement ensemble.",
+    "speech_start": 3,
+    "speech_alert": false
+  },
+  {
+    "id": "t03",
+    "scene": "injury",
+    "scene_start": 3.25,
+    "scene_duration": 1.75,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Le maquillage est visible dans ce plan.",
+    "speech_start": 0.5,
+    "speech_alert": false
+  },
+  {
+    "id": "t04",
+    "scene": "lake",
+    "scene_start": 0,
+    "scene_duration": 0,
+    "caption": "PUTAIN DE PANNE",
+    "caption_start": 2.5,
+    "caption_duration": 1.35,
+    "speech": "Le fichier est enregistré.",
+    "speech_start": 3.5,
+    "speech_alert": false
+  },
+  {
+    "id": "t05",
+    "scene": "fall",
+    "scene_start": 4,
+    "scene_duration": 1.5,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Quelle saloperie, mon fichier a disparu.",
+    "speech_start": 0.75,
+    "speech_alert": true
+  },
+  {
+    "id": "t06",
+    "scene": "editing",
+    "scene_start": 0,
+    "scene_duration": 0,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Merde, j'ai oublié d'enregistrer.",
+    "speech_start": 2,
+    "speech_alert": true
+  },
+  {
+    "id": "t07",
+    "scene": "sport",
+    "scene_start": 2.25,
+    "scene_duration": 1.5,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Le rendez-vous commence à midi.",
+    "speech_start": 0.75,
+    "speech_alert": false
+  },
+  {
+    "id": "t08",
+    "scene": "street",
+    "scene_start": 0,
+    "scene_duration": 0,
+    "caption": "MERDE !",
+    "caption_start": 4.25,
+    "caption_duration": 1.35,
+    "speech": "Aujourd'hui, on change de rue.",
+    "speech_start": 2,
+    "speech_alert": false
+  },
+  {
+    "id": "t09",
+    "scene": "conflict",
+    "scene_start": 4.25,
+    "scene_duration": 1,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Ce bug me fait chier.",
+    "speech_start": 1.5,
+    "speech_alert": true
+  },
+  {
+    "id": "t10",
+    "scene": "lake",
+    "scene_start": 0,
+    "scene_duration": 0,
+    "caption": "",
+    "caption_start": 0,
+    "caption_duration": 1.35,
+    "speech": "Dans cette scène, les amis discutent.",
+    "speech_start": 3,
+    "speech_alert": false
+  }
+]

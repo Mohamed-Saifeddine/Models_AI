@@ -1,0 +1,670 @@
+{
+  "provenance": "Exemples originaux fictifs et questions de référence du projet",
+  "texte": {
+    "exemples_entrainement": 80,
+    "exemples_test": 12,
+    "seuil": 0.56,
+    "reference_mots_cles": {
+      "precision": 1.0,
+      "rappel": 0.6667,
+      "f1": 0.8,
+      "vrais_positifs": 4,
+      "faux_positifs": 0,
+      "faux_negatifs": 2,
+      "vrais_negatifs": 6
+    },
+    "classificateur": {
+      "precision": 1.0,
+      "rappel": 0.8333,
+      "f1": 0.9091,
+      "vrais_positifs": 5,
+      "faux_positifs": 0,
+      "faux_negatifs": 1,
+      "vrais_negatifs": 6
+    },
+    "erreurs": [
+      "texte-08"
+    ],
+    "sha256_entrainement": "572e0c85a88c612f5a5ca467c1bd21919faa6bce5b2a394d721e0718e0ca622a",
+    "sha256_test": "4ca2bf2dab3e223baa554bbdc7eb26c9528354543aa2356c8c69f32f74c6762b"
+  },
+  "assistant": {
+    "sources_correctes": 10,
+    "questions_couvertes": 10,
+    "abstentions_correctes": 2,
+    "questions_hors_corpus": 2,
+    "details": [
+      {
+        "question": "La fréquence des jurons compte-t-elle ?",
+        "attendu": "langage-frequence",
+        "obtenu": "langage-frequence"
+      },
+      {
+        "question": "Le langage grossier dans le titre peut-il limiter les annonces ?",
+        "attendu": "langage-titre",
+        "obtenu": "langage-titre"
+      },
+      {
+        "question": "Une vignette peut-elle contenir un mot obscène ?",
+        "attendu": "langage-miniature",
+        "obtenu": "langage-miniature"
+      },
+      {
+        "question": "Le contexte éducatif compte-t-il pour une scène de violence ?",
+        "attendu": "violence-contexte",
+        "obtenu": "violence-contexte"
+      },
+      {
+        "question": "Comment le gameplay et le montage de jeux vidéo sont-ils traités ?",
+        "attendu": "violence-jeux",
+        "obtenu": "violence-jeux"
+      },
+      {
+        "question": "Une miniature avec du sang choquant est-elle concernée ?",
+        "attendu": "violence-miniature",
+        "obtenu": "violence-miniature"
+      },
+      {
+        "question": "Comment demander un examen manuel ?",
+        "attendu": "examen",
+        "obtenu": "examen"
+      },
+      {
+        "question": "Les tags et la description sont-ils couverts ?",
+        "attendu": "couverture",
+        "obtenu": "couverture"
+      },
+      {
+        "question": "Pourquoi cette alerte ?",
+        "attendu": "violence-miniature",
+        "obtenu": "violence-miniature"
+      },
+      {
+        "question": "Pourquoi cette alerte ?",
+        "attendu": "langage-frequence",
+        "obtenu": "langage-frequence"
+      },
+      {
+        "question": "Quelle est la capitale du Canada ?",
+        "attendu": null,
+        "obtenu": null
+      },
+      {
+        "question": "Comment calculer la racine carrée de seize ?",
+        "attendu": null,
+        "obtenu": null
+      }
+    ]
+  },
+  "medias": {
+    "manifeste": "manifest.json",
+    "sha256_manifeste": "3091bd498dd98365fdd34926ff3071fd416a7a1a5b63431b45f6f49f0a6f018c",
+    "scores": {
+      "langage_ecran": {
+        "exemples_annotes": 14,
+        "exemples_analyses": 14,
+        "scores": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "vrais_positifs": 5,
+          "faux_positifs": 0,
+          "faux_negatifs": 0,
+          "vrais_negatifs": 9
+        }
+      },
+      "langage_audio": {
+        "exemples_annotes": 12,
+        "exemples_analyses": 12,
+        "scores": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "vrais_positifs": 5,
+          "faux_positifs": 0,
+          "faux_negatifs": 0,
+          "vrais_negatifs": 7
+        }
+      },
+      "violence": {
+        "exemples_annotes": 14,
+        "exemples_analyses": 14,
+        "scores": {
+          "precision": 1.0,
+          "rappel": 0.75,
+          "f1": 0.8571,
+          "vrais_positifs": 3,
+          "faux_positifs": 0,
+          "faux_negatifs": 1,
+          "vrais_negatifs": 10
+        }
+      },
+      "langage": {
+        "exemples_annotes": 14,
+        "exemples_analyses": 14,
+        "scores": {
+          "precision": 1.0,
+          "rappel": 1.0,
+          "f1": 1.0,
+          "vrais_positifs": 6,
+          "faux_positifs": 0,
+          "faux_negatifs": 0,
+          "vrais_negatifs": 8
+        }
+      },
+      "baseline_visuelle_classe_negative": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "vrais_positifs": 0,
+        "faux_positifs": 0,
+        "faux_negatifs": 4,
+        "vrais_negatifs": 10
+      }
+    },
+    "criteres_atteints": {
+      "langage": true,
+      "violence": true
+    },
+    "details": [
+      {
+        "id": "v01",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.753,
+            "preuve": "BORDEL!"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "audio",
+            "debut_s": 0.0,
+            "fin_s": 0.74,
+            "score": 1.0,
+            "preuve": "Bordel,"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": null,
+            "score": 0.753,
+            "preuve": "BORDEL!"
+          }
+        ]
+      },
+      {
+        "id": "v02",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v03",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "audio",
+            "debut_s": 0.28,
+            "fin_s": 0.98,
+            "score": 1.0,
+            "preuve": "saloperie,"
+          }
+        ]
+      },
+      {
+        "id": "v04",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": true,
+          "langage_audio": false,
+          "violence": false,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": true,
+          "langage_audio": false,
+          "violence": false,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.65,
+            "preuve": "CAMEFAITCHIER"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": null,
+            "score": 0.65,
+            "preuve": "CAMEFAITCHIER"
+          }
+        ]
+      },
+      {
+        "id": "v05",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v06",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.847,
+            "preuve": "PUTAIN!"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "audio",
+            "debut_s": 0.0,
+            "fin_s": 0.54,
+            "score": 1.0,
+            "preuve": "Putain,"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": null,
+            "score": 0.847,
+            "preuve": "PUTAIN!"
+          }
+        ]
+      },
+      {
+        "id": "v07",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": true,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": true,
+          "langage": false
+        },
+        "alertes": [
+          {
+            "categorie": "violence_visuelle",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.913,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          },
+          {
+            "categorie": "violence_visuelle",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": 6.0,
+            "score": 0.919,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          }
+        ]
+      },
+      {
+        "id": "v08",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": true,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v09",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": true,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": true,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.945,
+            "preuve": "MERDE!"
+          },
+          {
+            "categorie": "violence_visuelle",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.952,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "audio",
+            "debut_s": 0.0,
+            "fin_s": 0.58,
+            "score": 1.0,
+            "preuve": "Merde,"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": null,
+            "score": 0.945,
+            "preuve": "MERDE!"
+          },
+          {
+            "categorie": "violence_visuelle",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": 6.0,
+            "score": 0.913,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          }
+        ]
+      },
+      {
+        "id": "v10",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "attendu": {
+          "langage_ecran": true,
+          "langage_audio": true,
+          "violence": false,
+          "langage": true
+        },
+        "alertes": [
+          {
+            "categorie": "langage_grossier",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.685,
+            "preuve": "CHIANTCEBUG"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": null,
+            "score": 0.685,
+            "preuve": "CHIANTCEBUG"
+          },
+          {
+            "categorie": "langage_grossier",
+            "element": "audio",
+            "debut_s": 2.3,
+            "fin_s": 2.66,
+            "score": 1.0,
+            "preuve": "chiant."
+          }
+        ]
+      },
+      {
+        "id": "v11",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v12",
+        "source": "creation-projet",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "analysé"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": false,
+          "violence": false,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v13",
+        "source": "bunny",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "non_fourni"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": null,
+          "violence": false,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": null,
+          "violence": false,
+          "langage": false
+        },
+        "alertes": []
+      },
+      {
+        "id": "v14",
+        "source": "porter",
+        "controles": {
+          "Métadonnées": "analysé",
+          "Texte à l’image": "analysé",
+          "Violence visuelle": "analysé",
+          "Paroles": "non_fourni"
+        },
+        "predictions": {
+          "langage_ecran": false,
+          "langage_audio": null,
+          "violence": true,
+          "langage": false
+        },
+        "attendu": {
+          "langage_ecran": false,
+          "langage_audio": null,
+          "violence": true,
+          "langage": false
+        },
+        "alertes": [
+          {
+            "categorie": "violence_visuelle",
+            "element": "miniature",
+            "debut_s": null,
+            "fin_s": null,
+            "score": 0.893,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          },
+          {
+            "categorie": "violence_visuelle",
+            "element": "image_vidéo",
+            "debut_s": 0.0,
+            "fin_s": 8.0,
+            "score": 0.999,
+            "preuve": "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
+          }
+        ]
+      }
+    ]
+  }
+}

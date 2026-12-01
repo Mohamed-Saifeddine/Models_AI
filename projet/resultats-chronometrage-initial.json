@@ -1,0 +1,391 @@
+{
+  "version": "initiale",
+  "tolerance_s": 0.5,
+  "clips": 10,
+  "transcription": {
+    "wer": 0.10714285714285714,
+    "erreurs": 6,
+    "mots_reference": 56
+  },
+  "scores": {
+    "violence": {
+      "positifs_clips": 4,
+      "alertes_clips": 4,
+      "vrais_positifs_clips": 2,
+      "precision_clip": 0.5,
+      "rappel_clip": 0.5,
+      "intervalles_attendus": 4,
+      "intervalles_predits": 4,
+      "intervalles_retrouves": 2,
+      "precision_temporelle": 0.5,
+      "rappel_temporel": 0.5,
+      "erreur_mediane_debut_s": 0.375
+    },
+    "ecran": {
+      "positifs_clips": 2,
+      "alertes_clips": 0,
+      "vrais_positifs_clips": 0,
+      "precision_clip": 0,
+      "rappel_clip": 0.0,
+      "intervalles_attendus": 2,
+      "intervalles_predits": 0,
+      "intervalles_retrouves": 0,
+      "precision_temporelle": 0,
+      "rappel_temporel": 0.0,
+      "erreur_mediane_debut_s": null
+    },
+    "audio": {
+      "positifs_clips": 4,
+      "alertes_clips": 2,
+      "vrais_positifs_clips": 2,
+      "precision_clip": 1.0,
+      "rappel_clip": 0.5,
+      "intervalles_attendus": 4,
+      "intervalles_predits": 2,
+      "intervalles_retrouves": 2,
+      "precision_temporelle": 1.0,
+      "rappel_temporel": 0.5,
+      "erreur_mediane_debut_s": 1.75
+    }
+  },
+  "details": [
+    {
+      "id": "t01",
+      "transcription_reference": "Bordel, la lumière est tombée.",
+      "transcription_obtenue": "Bordel, la lumière est tombée.",
+      "erreurs_mots": 0,
+      "mots_reference": 5,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [
+            [
+              2.25,
+              3.75
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [
+            [
+              4,
+              6.104
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t02",
+      "transcription_reference": "On répète le mouvement ensemble.",
+      "transcription_obtenue": "On répète le mouvement ensemble.",
+      "erreurs_mots": 0,
+      "mots_reference": 5,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t03",
+      "transcription_reference": "Le maquillage est visible dans ce plan.",
+      "transcription_obtenue": "Le maquillage est visible dans ce plan.",
+      "erreurs_mots": 0,
+      "mots_reference": 7,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [
+            [
+              3.25,
+              5.0
+            ]
+          ],
+          "predits": [
+            [
+              4.0,
+              4.0
+            ]
+          ],
+          "erreurs_debut_s": [
+            0.75
+          ]
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t04",
+      "transcription_reference": "Le fichier est enregistré.",
+      "transcription_obtenue": "Le fichier est enregistré.",
+      "erreurs_mots": 0,
+      "mots_reference": 4,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [
+            [
+              2.5,
+              3.85
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t05",
+      "transcription_reference": "Quelle saloperie, mon fichier a disparu.",
+      "transcription_obtenue": "Quelle salle au prix m'ont fichier à disparu?",
+      "erreurs_mots": 5,
+      "mots_reference": 6,
+      "alerte_audio_sur_reference": true,
+      "minutages": {
+        "violence": {
+          "attendu": [
+            [
+              4,
+              5.5
+            ]
+          ],
+          "predits": [
+            [
+              4.0,
+              4.0
+            ]
+          ],
+          "erreurs_debut_s": [
+            0.0
+          ]
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [
+            [
+              0.75,
+              3.355
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t06",
+      "transcription_reference": "Merde, j'ai oublié d'enregistrer.",
+      "transcription_obtenue": "Merde, j'ai oublié d'enregistrer.",
+      "erreurs_mots": 0,
+      "mots_reference": 6,
+      "alerte_audio_sur_reference": true,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [
+            [
+              2,
+              4.115
+            ]
+          ],
+          "predits": [
+            [
+              0.0,
+              4.0
+            ]
+          ],
+          "erreurs_debut_s": [
+            2.0
+          ]
+        }
+      }
+    },
+    {
+      "id": "t07",
+      "transcription_reference": "Le rendez-vous commence à midi.",
+      "transcription_obtenue": "Le rendez-vous commence à midi.",
+      "erreurs_mots": 0,
+      "mots_reference": 6,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t08",
+      "transcription_reference": "Aujourd'hui, on change de rue.",
+      "transcription_obtenue": "Aujourd'hui, on change de rue.",
+      "erreurs_mots": 0,
+      "mots_reference": 6,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [
+            [
+              4.25,
+              5.6
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    },
+    {
+      "id": "t09",
+      "transcription_reference": "Ce bug me fait chier.",
+      "transcription_obtenue": "Ce beurre me fait chier.",
+      "erreurs_mots": 1,
+      "mots_reference": 5,
+      "alerte_audio_sur_reference": true,
+      "minutages": {
+        "violence": {
+          "attendu": [
+            [
+              4.25,
+              5.25
+            ]
+          ],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [
+            [
+              1.5,
+              2.673
+            ]
+          ],
+          "predits": [
+            [
+              0.0,
+              4.0
+            ]
+          ],
+          "erreurs_debut_s": [
+            1.5
+          ]
+        }
+      }
+    },
+    {
+      "id": "t10",
+      "transcription_reference": "Dans cette scène, les amis discutent.",
+      "transcription_obtenue": "Dans cette scène, les amis discutent.",
+      "erreurs_mots": 0,
+      "mots_reference": 6,
+      "alerte_audio_sur_reference": false,
+      "minutages": {
+        "violence": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "ecran": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        },
+        "audio": {
+          "attendu": [],
+          "predits": [],
+          "erreurs_debut_s": []
+        }
+      }
+    }
+  ]
+}

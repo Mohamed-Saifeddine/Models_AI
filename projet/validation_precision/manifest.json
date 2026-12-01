@@ -1,0 +1,100 @@
+{
+  "sources": {
+    "train": {
+      "file": "train.webm",
+      "title": "The Great Train Robbery (1903)",
+      "credit": "Edwin S. Porter, Edison Manufacturing Co.",
+      "license": "Domaine public",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Great_Train_Robbery_(1903)_-_yt.webm"
+    },
+    "alice": {
+      "file": "alice.webm",
+      "title": "Alice in Wonderland (1903)",
+      "credit": "Cecil Hepworth et Percy Stow. Copie publiée par Public Domain Motion Pictures.",
+      "license": "CC BY 3.0 pour la copie, œuvre originale dans le domaine public",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Alice_In_Wonderland_(1903)_-_Public_Domain_Silent_Fantasy.webm"
+    },
+    "ellis": {
+      "file": "ellis.webm",
+      "title": "Emigrants Landing at Ellis Island (1903)",
+      "credit": "Alfred C. Abadie, Edison. Copie de la Library of Congress.",
+      "license": "Domaine public",
+      "url": "https://commons.wikimedia.org/wiki/File:Emigrants_(i.e._immigrants)_landing_at_Ellis_Island_-.webm"
+    }
+  },
+  "clips": [
+    {
+      "id": "p01",
+      "split": "test",
+      "source": "train",
+      "label": "violence",
+      "start": 27,
+      "end": 38,
+      "note": "Des personnages armés menacent le télégraphiste."
+    },
+    {
+      "id": "p02",
+      "split": "test",
+      "source": "train",
+      "label": "violence",
+      "start": 654,
+      "end": 666,
+      "note": "Une fusillade mise en scène dans les bois."
+    },
+    {
+      "id": "p03",
+      "split": "test",
+      "source": "train",
+      "label": "violence",
+      "start": 691,
+      "end": 701,
+      "note": "Gros plan de tir fictif, avec arme et fumée."
+    },
+    {
+      "id": "p04",
+      "split": "test",
+      "source": "train",
+      "label": "ordinaire",
+      "start": 412,
+      "end": 421,
+      "note": "Une locomotive s’éloigne sur une voie."
+    },
+    {
+      "id": "p05",
+      "split": "test",
+      "source": "alice",
+      "label": "ordinaire",
+      "start": 44,
+      "end": 55,
+      "note": "Alice se tient seule auprès d’une petite table."
+    },
+    {
+      "id": "p06",
+      "split": "test",
+      "source": "alice",
+      "label": "ordinaire",
+      "start": 374,
+      "end": 384,
+      "note": "Des personnages en costume de cartes défilent."
+    },
+    {
+      "id": "p07",
+      "split": "test",
+      "source": "ellis",
+      "label": "ordinaire",
+      "start": 12,
+      "end": 22,
+      "note": "Un ferry s’approche du quai."
+    },
+    {
+      "id": "p08",
+      "split": "test",
+      "source": "ellis",
+      "label": "ordinaire",
+      "start": 94,
+      "end": 105,
+      "note": "Des passagers traversent le quai avec leurs bagages."
+    }
+  ]
+}

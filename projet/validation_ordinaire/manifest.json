@@ -1,0 +1,97 @@
+{
+  "sources": {
+    "gussie": {
+      "file": "gussie.webm",
+      "title": "Two Gun Gussie (1918)",
+      "credit": "Alfred J. Goulding",
+      "license": "Domaine public (États-Unis)",
+      "url": "https://commons.wikimedia.org/wiki/File:Two_Gun_Gussie_(1918).webm"
+    },
+    "frank": {
+      "file": "frank.ogv",
+      "title": "Frankenstein (1910), extrait",
+      "credit": "J. Searle Dawley et Edison Studios",
+      "license": "Domaine public",
+      "url": "https://commons.wikimedia.org/wiki/File:Frankenstein1910-clip.ogv"
+    },
+    "lune": {
+      "file": "lune.ogv",
+      "title": "Le Voyage dans la Lune (1902)",
+      "credit": "Georges Méliès",
+      "license": "Domaine public",
+      "url": "https://commons.wikimedia.org/wiki/File:Le_Voyage_Dans_La_Lune.ogv"
+    },
+    "usine": {
+      "file": "usine.webm",
+      "title": "Sortie des usines Lumière à Lyon (1895)",
+      "credit": "Auguste et Louis Lumière",
+      "license": "Domaine public",
+      "url": "https://commons.wikimedia.org/wiki/File:Auguste_%26_Louis_Lumi%C3%A8re-_Sortie_des_Usines_Lumi%C3%A8re_%C3%A0_Lyon_%281895%29.webm"
+    }
+  },
+  "clips": [
+    {
+      "id": "o01",
+      "split": "test",
+      "source": "gussie",
+      "label": "ordinaire",
+      "start": 26,
+      "end": 32,
+      "note": "Un pianiste et des personnes dans une salle."
+    },
+    {
+      "id": "o02",
+      "split": "test",
+      "source": "frank",
+      "label": "ordinaire",
+      "start": 3,
+      "end": 10,
+      "note": "Deux personnages se rencontrent dans un intérieur."
+    },
+    {
+      "id": "o03",
+      "split": "test",
+      "source": "lune",
+      "label": "ordinaire",
+      "start": 4,
+      "end": 11,
+      "note": "Des personnages sont réunis dans une salle."
+    },
+    {
+      "id": "o04",
+      "split": "test",
+      "source": "usine",
+      "label": "ordinaire",
+      "start": 13,
+      "end": 21,
+      "note": "Des personnes sortent d’une usine."
+    },
+    {
+      "id": "o05",
+      "split": "test",
+      "source": "gussie",
+      "label": "violence",
+      "start": 435,
+      "end": 444,
+      "note": "Personnages armés et échange de tirs mis en scène."
+    },
+    {
+      "id": "o06",
+      "split": "test",
+      "source": "frank",
+      "label": "violence",
+      "start": 66,
+      "end": 76,
+      "note": "Altercation et chute dans une scène de fiction."
+    },
+    {
+      "id": "o07",
+      "split": "test",
+      "source": "lune",
+      "label": "violence",
+      "start": 363,
+      "end": 375,
+      "note": "Affrontement mis en scène sur la Lune."
+    }
+  ]
+}

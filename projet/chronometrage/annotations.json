@@ -1,0 +1,142 @@
+[
+  {
+    "id": "t01",
+    "transcription": "Bordel, la lumière est tombée.",
+    "intervalles_s": {
+      "violence": [
+        [
+          2.25,
+          3.75
+        ]
+      ],
+      "ecran": [],
+      "audio": [
+        [
+          4,
+          6.104
+        ]
+      ]
+    }
+  },
+  {
+    "id": "t02",
+    "transcription": "On répète le mouvement ensemble.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [],
+      "audio": []
+    }
+  },
+  {
+    "id": "t03",
+    "transcription": "Le maquillage est visible dans ce plan.",
+    "intervalles_s": {
+      "violence": [
+        [
+          3.25,
+          5.0
+        ]
+      ],
+      "ecran": [],
+      "audio": []
+    }
+  },
+  {
+    "id": "t04",
+    "transcription": "Le fichier est enregistré.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [
+        [
+          2.5,
+          3.85
+        ]
+      ],
+      "audio": []
+    }
+  },
+  {
+    "id": "t05",
+    "transcription": "Quelle saloperie, mon fichier a disparu.",
+    "intervalles_s": {
+      "violence": [
+        [
+          4,
+          5.5
+        ]
+      ],
+      "ecran": [],
+      "audio": [
+        [
+          0.75,
+          3.355
+        ]
+      ]
+    }
+  },
+  {
+    "id": "t06",
+    "transcription": "Merde, j'ai oublié d'enregistrer.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [],
+      "audio": [
+        [
+          2,
+          4.115
+        ]
+      ]
+    }
+  },
+  {
+    "id": "t07",
+    "transcription": "Le rendez-vous commence à midi.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [],
+      "audio": []
+    }
+  },
+  {
+    "id": "t08",
+    "transcription": "Aujourd'hui, on change de rue.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [
+        [
+          4.25,
+          5.6
+        ]
+      ],
+      "audio": []
+    }
+  },
+  {
+    "id": "t09",
+    "transcription": "Ce bug me fait chier.",
+    "intervalles_s": {
+      "violence": [
+        [
+          4.25,
+          5.25
+        ]
+      ],
+      "ecran": [],
+      "audio": [
+        [
+          1.5,
+          2.673
+        ]
+      ]
+    }
+  },
+  {
+    "id": "t10",
+    "transcription": "Dans cette scène, les amis discutent.",
+    "intervalles_s": {
+      "violence": [],
+      "ecran": [],
+      "audio": []
+    }
+  }
+]

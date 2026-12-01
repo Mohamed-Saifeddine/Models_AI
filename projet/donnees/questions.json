@@ -1,0 +1,14 @@
+[
+  {"question":"La fréquence des jurons compte-t-elle ?","source":"langage-frequence"},
+  {"question":"Le langage grossier dans le titre peut-il limiter les annonces ?","source":"langage-titre"},
+  {"question":"Une vignette peut-elle contenir un mot obscène ?","source":"langage-miniature"},
+  {"question":"Le contexte éducatif compte-t-il pour une scène de violence ?","source":"violence-contexte"},
+  {"question":"Comment le gameplay et le montage de jeux vidéo sont-ils traités ?","source":"violence-jeux"},
+  {"question":"Une miniature avec du sang choquant est-elle concernée ?","source":"violence-miniature"},
+  {"question":"Comment demander un examen manuel ?","source":"examen"},
+  {"question":"Les tags et la description sont-ils couverts ?","source":"couverture"},
+  {"question":"Pourquoi cette alerte ?","categorie":"violence_visuelle","element":"miniature","source":"violence-miniature"},
+  {"question":"Pourquoi cette alerte ?","categorie":"langage_grossier","element":"audio","source":"langage-frequence"},
+  {"question":"Quelle est la capitale du Canada ?","source":null},
+  {"question":"Comment calculer la racine carrée de seize ?","source":null}
+]

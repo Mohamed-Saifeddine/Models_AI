@@ -1,0 +1,22 @@
+services:
+  revue:
+    build: .
+    environment:
+      APP_API_KEY: ${APP_API_KEY:?Définissez APP_API_KEY dans votre terminal ou dans .env}
+      HF_HUB_DISABLE_XET: '1'
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:1.5b}
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    ports:
+      - '127.0.0.1:${APP_PORT:-8000}:8000'
+    volumes:
+      - modeles:/home/reviewer/.cache
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    init: true
+
+volumes:
+  modeles:

@@ -1,0 +1,102 @@
+stages:
+  evaluation:
+    cmd: python evaluation.py
+    deps:
+      - app/assistant.py
+      - app/text_model.py
+      - baseline_text.py
+      - evaluation.py
+      - donnees/entrainement-texte.jsonl
+      - donnees/pilote-texte.jsonl
+      - donnees/politiques.json
+      - donnees/questions.json
+      - uv.lock
+    metrics:
+      - resultats.json:
+          cache: false
+  calibration:
+    cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-precision.json
+    deps:
+      - app/assistant.py
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - baseline_text.py
+      - evaluation.py
+      - donnees/entrainement-texte.jsonl
+      - donnees/pilote-texte.jsonl
+      - donnees/politiques.json
+      - donnees/questions.json
+      - validation/manifest.json
+      - validation/medias
+      - validation/sha256.json
+      - uv.lock
+    metrics:
+      - resultats-calibration-precision.json:
+          cache: false
+  chronometrage:
+    cmd: python evaluation_chronometrage.py --output resultats-chronometrage-precision.json
+    deps:
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - donnees/entrainement-texte.jsonl
+      - evaluation_chronometrage.py
+      - chronometrage/annotations.json
+      - chronometrage/medias
+      - uv.lock
+    metrics:
+      - resultats-chronometrage-precision.json:
+          cache: false
+  controle_sport:
+    cmd: python evaluation_sport.py
+    deps:
+      - app/media.py
+      - evaluation_sport.py
+      - validation_sport/manifest.json
+      - validation_sport/medias
+      - validation_sport/sha256.json
+      - chronometrage/medias
+      - uv.lock
+    metrics:
+      - resultats-sport.json:
+          cache: false
+  controle_ordinaire:
+    cmd: python evaluation_ordinaire.py
+    deps:
+      - app/media.py
+      - evaluation_ordinaire.py
+      - evaluation_sport.py
+      - validation_sport/manifest.json
+      - validation_sport/medias
+      - validation_ordinaire/manifest.json
+      - validation_ordinaire/medias
+      - validation_ordinaire/sha256.json
+      - uv.lock
+    metrics:
+      - resultats-contexte-ordinaire.json:
+          cache: false
+  controle_precision:
+    cmd: python evaluation_precision.py
+    deps:
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - evaluation_precision.py
+      - evaluation_sport.py
+      - validation_ordinaire/manifest.json
+      - validation_ordinaire/medias
+      - validation_ordinaire/sha256.json
+      - validation_sport/manifest.json
+      - validation_sport/medias
+      - validation_sport/sha256.json
+      - validation_precision/manifest.json
+      - validation_precision/medias
+      - validation_precision/sha256.json
+      - uv.lock
+    metrics:
+      - resultats-precision.json:
+          cache: false

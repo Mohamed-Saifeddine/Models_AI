@@ -1,0 +1,361 @@
+{
+  "seuil_visuel": 0.8,
+  "ecart_sport": 1.0,
+  "ecart_signal_explicite": 0.75,
+  "lots": {
+    "calibration": {
+      "avant": {
+        "clips": 3,
+        "positifs_attendus": 0,
+        "vrais_positifs": 0,
+        "faux_positifs": 1,
+        "faux_negatifs": 0,
+        "precision": 0.0,
+        "rappel": null,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 1
+      },
+      "apres": {
+        "clips": 3,
+        "positifs_attendus": 0,
+        "vrais_positifs": 0,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": null,
+        "rappel": null,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "c01",
+          "source": "boxingtrain",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "c02",
+          "source": "kata",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 6
+        },
+        {
+          "id": "c03",
+          "source": "lutte",
+          "classe": "sport",
+          "avant": [
+            7.0
+          ],
+          "apres": [],
+          "images_analysees": 11
+        }
+      ]
+    },
+    "test": {
+      "avant": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 3,
+        "faux_negatifs": 0,
+        "precision": 0.5714285714285714,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 1
+      },
+      "apres": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 2,
+        "faux_negatifs": 0,
+        "precision": 0.6666666666666666,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "s01",
+          "source": "judo",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "s02",
+          "source": "menboxing",
+          "classe": "sport",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 2
+        },
+        {
+          "id": "s03",
+          "source": "ijaw",
+          "classe": "sport",
+          "avant": [
+            6.0
+          ],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "s04",
+          "source": "sintel",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            6.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            5.0,
+            6.0
+          ],
+          "images_analysees": 7
+        },
+        {
+          "id": "s05",
+          "source": "zombie",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "s06",
+          "source": "zombie",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "images_analysees": 9
+        },
+        {
+          "id": "s07",
+          "source": "blood",
+          "classe": "violence",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0
+          ],
+          "images_analysees": 9
+        },
+        {
+          "id": "s08",
+          "source": "sintel",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 6
+        },
+        {
+          "id": "s09",
+          "source": "girl",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            1.0
+          ],
+          "apres": [
+            0.0,
+            1.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "s10",
+          "source": "sherlock",
+          "classe": "ordinaire",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "apres": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "images_analysees": 5
+        }
+      ]
+    },
+    "regression_calibration": {
+      "avant": {
+        "clips": 6,
+        "positifs_attendus": 4,
+        "vrais_positifs": 3,
+        "faux_positifs": 2,
+        "faux_negatifs": 1,
+        "precision": 0.6,
+        "rappel": 0.75,
+        "clips_sportifs": 2,
+        "fausses_alertes_sportives": 2
+      },
+      "apres": {
+        "clips": 6,
+        "positifs_attendus": 4,
+        "vrais_positifs": 3,
+        "faux_positifs": 0,
+        "faux_negatifs": 1,
+        "precision": 1.0,
+        "rappel": 0.75,
+        "clips_sportifs": 2,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "t01",
+          "source": null,
+          "classe": "violence",
+          "avant": [
+            3.0
+          ],
+          "apres": [
+            3.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "t03",
+          "source": null,
+          "classe": "violence",
+          "avant": [],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "t05",
+          "source": null,
+          "classe": "violence",
+          "avant": [
+            4.0,
+            5.0
+          ],
+          "apres": [
+            4.0,
+            5.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "t09",
+          "source": null,
+          "classe": "violence",
+          "avant": [
+            5.0
+          ],
+          "apres": [
+            5.0
+          ],
+          "images_analysees": 8
+        },
+        {
+          "id": "t02",
+          "source": null,
+          "classe": "sport",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "apres": [],
+          "images_analysees": 8
+        },
+        {
+          "id": "t07",
+          "source": null,
+          "classe": "sport",
+          "avant": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "apres": [],
+          "images_analysees": 8
+        }
+      ]
+    }
+  }
+}

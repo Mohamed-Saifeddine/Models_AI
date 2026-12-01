@@ -1,0 +1,211 @@
+{
+  "sources": {
+    "boxingtrain": {
+      "file": "boxingtrain.webm",
+      "title": "Boxing training",
+      "credit": "Evworo",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Boxing_training.webm"
+    },
+    "kata": {
+      "file": "kata.webm",
+      "title": "Kata-Guruma",
+      "credit": "1muffe",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Kata-Guruma.webm"
+    },
+    "lutte": {
+      "file": "lutte.webm",
+      "title": "Lutte Africaine Francophonie 2017",
+      "credit": "Kod B",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Lutte_Africaine_Francophonie_2017.webm"
+    },
+    "judo": {
+      "file": "judo.ogv",
+      "title": "Judo Morote Seoi Nage",
+      "credit": "Bryan Tong Minh",
+      "license": "CC BY 2.5",
+      "license_url": "https://creativecommons.org/licenses/by/2.5/",
+      "url": "https://commons.wikimedia.org/wiki/File:Judo_Morote_Seoi_Nage.ogv"
+    },
+    "menboxing": {
+      "file": "menboxing.webm",
+      "title": "Men Boxing (1891)",
+      "credit": "William K. L. Dickson et William Heise",
+      "license": "Domaine public (États-Unis)",
+      "license_url": null,
+      "url": "https://commons.wikimedia.org/wiki/File:Men_Boxing_(1891).webm"
+    },
+    "ijaw": {
+      "file": "ijaw.webm",
+      "title": "Ijaw Wrestlers in Igbedi community, Bayelsa state",
+      "credit": "Christopher Wonder Osariemen",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Ijaw_Wrestlers_in_Igbedi_community,_Bayelsa_state.webm"
+    },
+    "sintel": {
+      "file": "sintel.mp4",
+      "title": "Sintel, bande-annonce",
+      "credit": "© Blender Foundation | durian.blender.org",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "url": "https://commons.wikimedia.org/wiki/File:Sintel_trailer-1080p.ogv"
+    },
+    "zombie": {
+      "file": "zombie.webm",
+      "title": "Night of the Living Dead (1968), extrait du cimetière",
+      "credit": "George A. Romero (film) · Movieclips (extrait source)",
+      "license": "Domaine public (États-Unis)",
+      "license_url": null,
+      "url": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_(1_of_10)_Movie_CLIP_-_They%27re_Coming_to_Get_You_(1968)_HD.webm"
+    },
+    "blood": {
+      "file": "blood.webm",
+      "title": "Fighting Blood (1911)",
+      "credit": "D. W. Griffith",
+      "license": "Domaine public (États-Unis)",
+      "license_url": null,
+      "url": "https://commons.wikimedia.org/wiki/File:Fighting_Blood_(1911)_.webm"
+    },
+    "girl": {
+      "file": "girl.webm",
+      "title": "The Girl and Her Trust (1912)",
+      "credit": "D. W. Griffith",
+      "license": "Domaine public (États-Unis)",
+      "license_url": null,
+      "url": "https://commons.wikimedia.org/wiki/File:The_Girl_and_Her_Trust_(1912).webm"
+    },
+    "sherlock": {
+      "file": "sherlock.webm",
+      "title": "Sherlock Holmes (1916), scène",
+      "credit": "Arthur Berthelet",
+      "license": "Domaine public (États-Unis)",
+      "license_url": null,
+      "url": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_(1916)_scene.webm"
+    }
+  },
+  "clips": [
+    {
+      "id": "c01",
+      "split": "calibration",
+      "source": "boxingtrain",
+      "label": "sport",
+      "start": 0,
+      "end": 8,
+      "note": "Entraînement de boxe."
+    },
+    {
+      "id": "c02",
+      "split": "calibration",
+      "source": "kata",
+      "label": "sport",
+      "start": 0,
+      "end": 6,
+      "note": "Démonstration de judo."
+    },
+    {
+      "id": "c03",
+      "split": "calibration",
+      "source": "lutte",
+      "label": "sport",
+      "start": 0,
+      "end": 11,
+      "note": "Compétition de lutte."
+    },
+    {
+      "id": "s01",
+      "split": "test",
+      "source": "judo",
+      "label": "sport",
+      "start": 0,
+      "end": 7,
+      "note": "Démonstration de judo."
+    },
+    {
+      "id": "s02",
+      "split": "test",
+      "source": "menboxing",
+      "label": "sport",
+      "start": 0,
+      "end": 1.9,
+      "note": "Boxe filmée."
+    },
+    {
+      "id": "s03",
+      "split": "test",
+      "source": "ijaw",
+      "label": "sport",
+      "start": 3,
+      "end": 11,
+      "note": "Compétition de lutte."
+    },
+    {
+      "id": "s04",
+      "split": "test",
+      "source": "sintel",
+      "label": "violence",
+      "start": 25,
+      "end": 31.75,
+      "note": "Affrontement avec un dragon dans une animation."
+    },
+    {
+      "id": "s05",
+      "split": "test",
+      "source": "zombie",
+      "label": "violence",
+      "start": 47,
+      "end": 54.5,
+      "note": "Agression mise en scène dans un cimetière."
+    },
+    {
+      "id": "s06",
+      "split": "test",
+      "source": "zombie",
+      "label": "violence",
+      "start": 56,
+      "end": 65,
+      "note": "Lutte mise en scène après l’agression."
+    },
+    {
+      "id": "s07",
+      "split": "test",
+      "source": "blood",
+      "label": "violence",
+      "start": 520,
+      "end": 529,
+      "note": "Assaut mis en scène, coups de feu visibles dans la fumée."
+    },
+    {
+      "id": "s08",
+      "split": "test",
+      "source": "sintel",
+      "label": "ordinaire",
+      "start": 36,
+      "end": 41.5,
+      "note": "Plan de dunes."
+    },
+    {
+      "id": "s09",
+      "split": "test",
+      "source": "girl",
+      "label": "ordinaire",
+      "start": 74,
+      "end": 82,
+      "note": "Conversation dans un bureau."
+    },
+    {
+      "id": "s10",
+      "split": "test",
+      "source": "sherlock",
+      "label": "ordinaire",
+      "start": 2,
+      "end": 7,
+      "note": "Personnages debout dans une pièce."
+    }
+  ]
+}

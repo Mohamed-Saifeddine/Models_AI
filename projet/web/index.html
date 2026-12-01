@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérification YouTube avant publication</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <span class="brand">Revue vidéo</span>
+      <a href="/docs">Documentation API <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="wrap introduction">
+      <h1>Vérification avant<br>publication YouTube</h1>
+      <p>Repérez le langage grossier et les images potentiellement violentes. Examinez les passages signalés et les règles associées.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <form id="access" class="access">
+      <div class="access-info">
+        <label for="api-key">Clé d’accès</label>
+        <span id="access-status" class="secondary" role="status">Saisissez la clé du serveur pour analyser.</span>
+      </div>
+      <div class="access-actions">
+        <input id="api-key" name="api-key" type="password" autocomplete="off" minlength="16" required>
+        <button type="submit" class="outline">Connecter</button>
+      </div>
+    </form>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">Vidéo et métadonnées</h2>
+        <form id="upload">
+          <div class="file-field">
+            <label for="video">Vidéo</label>
+            <input type="file" id="video" name="video" accept=".mp4,video/mp4" aria-describedby="video-help">
+            <small id="video-help">MP4 · 60 secondes et 30 Mio maximum</small>
+          </div>
+          <video id="preview" controls playsinline hidden></video>
+          <div class="file-field">
+            <label for="thumbnail">Miniature</label>
+            <input type="file" id="thumbnail" name="miniature" accept="image/png,image/jpeg,image/webp" aria-describedby="thumbnail-help">
+            <small id="thumbnail-help">PNG, JPEG ou WebP · 5 Mio maximum</small>
+          </div>
+          <label for="title">Titre</label>
+          <input id="title" name="titre" maxlength="200">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" maxlength="3000" rows="3"></textarea>
+          <div class="form-actions">
+            <button class="primary" id="analyze" type="submit">Analyser</button>
+            <button class="outline" id="example" type="button">Exemple texte</button>
+          </div>
+          <p class="status" id="upload-status" role="status"></p>
+        </form>
+      </section>
+      <div class="right">
+        <section class="panel" aria-labelledby="report-heading">
+          <div class="panel-heading">
+            <h2 id="report-heading">Rapport</h2>
+            <button type="button" id="export" class="outline" hidden>Exporter JSON</button>
+          </div>
+          <p class="secondary" id="summary">Lancez une analyse pour afficher les contrôles et les alertes.</p>
+          <ul id="checks" class="checks" hidden></ul>
+          <ul id="alerts" class="alerts" hidden></ul>
+        </section>
+        <section class="panel" id="assistant" aria-labelledby="assistant-heading">
+          <h2 id="assistant-heading">Assistant documentaire</h2>
+          <form id="ask">
+            <label for="question">Question sur les règles YouTube</label>
+            <div class="ask-row">
+              <input id="question" maxlength="500" required placeholder="Ex. Les jurons dans le titre comptent-ils ?">
+              <button type="submit" class="primary" id="ask-button">Demander</button>
+            </div>
+          </form>
+          <div id="answer" class="answer" aria-live="polite"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
