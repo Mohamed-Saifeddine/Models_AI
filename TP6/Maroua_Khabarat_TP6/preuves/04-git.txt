@@ -1,0 +1,31 @@
+TP6 - Marwa Khabarate - G1 | Contrôle Git avant le commit local
+> git status --short --branch
+## No commits yet on codex/tp6
+?? .dockerignore
+?? .env.example
+?? .gitignore
+?? .vscode/
+?? COMPTE_RENDU.md
+?? Dockerfile
+?? README.md
+?? compose.yaml
+?? data/
+?? docs/
+?? maintai/
+?? preuves/
+?? pyproject.toml
+?? pytest.ini
+?? releve.json
+?? requirements-docker.txt
+?? requirements.txt
+?? tests/
+?? ui/
+?? web/
+> git check-ignore -v -- .env models/model.joblib data/sensors.csv mlflow.db mlruns/
+.gitignore:7:.env	.env
+.gitignore:6:models/	models/model.joblib
+.gitignore:5:data/*.csv	data/sensors.csv
+.gitignore:11:mlflow.db	mlflow.db
+.gitignore:12:mlruns/	mlruns/
+> git remote -v
+(aucun dépôt distant configuré)

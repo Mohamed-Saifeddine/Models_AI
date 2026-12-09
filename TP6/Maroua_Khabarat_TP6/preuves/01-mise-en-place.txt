@@ -1,0 +1,50 @@
+TP6 - Marwa Khabarate - G1 | Mise en place
+Extraits des sorties réelles de la session PowerShell.
+
+> tar -tf S8-tp6.zip
+49 entrées, dossier racine TP6/
+> tar -xf S8-tp6.zip
+Extraction réussie. Le dossier est ouvert dans VS Code sous TP/TP6.
+
+> docker run --rm hello-world
+Hello from Docker!
+> docker version
+Client:
+ Version:           29.6.2
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+Server: Docker Desktop 4.83.0 (234302)
+ Engine:
+  Version:          29.6.2
+  OS/Arch:          linux/amd64
+
+> uv venv --python 3.13 .venv
+Using CPython 3.13.12
+Creating virtual environment at: .venv
+> uv pip install --python .venv/Scripts/python.exe -r requirements.txt -e .
+Installed 173 packages in 45.53s
+
+> python -m maintai.dataset
+5000 relevés écrits dans data/sensors.csv (taux de panne : 13.6%)
+> python -m maintai.train
+Accuracy : 0.904 | Recall : 0.75 | Precision : 0.622 | Seuil : 0.3
+Entraînement : 4000 relevés | Test : 1000 relevés
+Modèle sauvegardé dans models/model.joblib
+Run MLflow : c694e8e9960945f888449a6e9174777c
+> Création de .env avec une clé locale non affichée
+> python -m pytest
+collected 38 items
+FAILED tests/test_docker.py::test_dockerfile_installs_libraries_before_copying_the_code
+FAILED tests/test_docker.py::test_api_listens_on_all_interfaces - StopIteration
+FAILED tests/test_docker.py::test_secrets_data_and_models_stay_out_of_the_image
+FAILED tests/test_docker.py::test_compose_mounts_the_model_and_names_the_api
+FAILED tests/test_docker.py::test_ui_reads_the_api_url_from_the_environment
+FAILED tests/test_ui.py::test_ui_shows_the_prediction - RuntimeError: AppTest...
+============ 6 failed, 32 passed, 4 warnings in 255.98s (0:04:15) =============
+
+Un test Streamlit a dépassé son délai de 30 s sur cette machine.
+Le délai du clic de test a été porté à 90 s, en conservant ses assertions.
+
+> uv pip install --python .venv/Scripts/python.exe pip
+Installed 1 package in 3.05s
+ + pip==26.3
