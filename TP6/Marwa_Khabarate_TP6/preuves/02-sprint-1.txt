@@ -1,0 +1,467 @@
+TP6 - Marwa Khabarate - G1 | Sprint 1
+Terminal intégré de Visual Studio Code
+TERM_PROGRAM=vscode
+> Get-Location : C:\Users\user\Documents\ChatGPT\marwa\TP\TP6
+Attente de la fin des tests sur le starter.
+> Ecriture de Dockerfile et .dockerignore
+FROM python:3.11-slim
+WORKDIR /app
+
+COPY requirements-docker.txt .
+RUN pip install --no-cache-dir -r requirements-docker.txt
+
+COPY maintai ./maintai
+COPY ui ./ui
+
+ENV MAINTAI_MODELS_DIR=/app/models \
+    MAINTAI_DATA_PATH=/app/data/sensors.csv
+
+EXPOSE 8000
+CMD ["uvicorn", "maintai.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+.venv/
+**/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.git/
+dist/
+build/
+*.egg-info/
+tests/
+data/
+models/
+.env
+mlflow.db
+mlruns/
+.dvc/
+preuves/
+
+> python -m pytest (les deux tests du sprint 2 doivent encore échouer)
+============================= test session starts =============================
+platform win32 -- Python 3.13.12, pytest-9.1.1, pluggy-1.7.0
+rootdir: C:\Users\user\Documents\ChatGPT\marwa\TP\TP6
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, hydra-core-1.3.8, platformdirs-4.14.10
+collected 38 items
+
+tests\test_api.py .......                                                [ 18%]
+tests\test_cli.py ..                                                     [ 23%]
+tests\test_client.py ...                                                 [ 31%]
+tests\test_data.py ...                                                   [ 39%]
+tests\test_docker.py ....FF                                              [ 55%]
+tests\test_package.py ..                                                 [ 60%]
+tests\test_security.py .....                                             [ 73%]
+tests\test_tracking.py .....                                             [ 86%]
+tests\test_train.py ...                                                  [ 94%]
+tests\test_ui.py ..                                                      [100%]
+
+================================== FAILURES ===================================
+_______________ test_compose_mounts_the_model_and_names_the_api _______________
+
+    def test_compose_mounts_the_model_and_names_the_api():
+        compose = read("compose.yaml")
+>       assert "./models:/app/models" in compose      # le mod├¿le vient du PC, pas de l'image
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert './models:/app/models' in "# MaintAI en deux conteneurs : l'API et l'interface Streamlit.\n# Lancer : docker compose up --build      Arr├¬ter : d...501 publi├® sur le PC\n  #   - le dossier data du PC mont├® dans /app/data, en lecture seule\n  #   - depends_on : api\n"
+
+tests\test_docker.py:46: AssertionError
+_______________ test_ui_reads_the_api_url_from_the_environment ________________
+
+settings_env = WindowsPath('C:/Users/user/AppData/Local/Temp/pytest-of-user/pytest-1/maintai0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002CDCC1BAB10>
+
+    def test_ui_reads_the_api_url_from_the_environment(settings_env, monkeypatch):
+        monkeypatch.setenv("MAINTAI_API_URL", "http://api:8000")
+        at = AppTest.from_file(str(ROOT / "ui" / "app.py"), default_timeout=30).run()
+>       assert at.sidebar.text_input[0].value == "http://api:8000"
+E       AssertionError: assert 'http://localhost:8000' == 'http://api:8000'
+E
+E         - http://api:8000
+E         + http://localhost:8000
+
+C:\Users\user\Documents\ChatGPT\marwa\TP\TP6\tests\test_docker.py:54: AssertionError
+---------------------------- Captured stderr call -----------------------------
+2026-12-09 15:28:46.998 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+------------------------------ Captured log call ------------------------------
+WARNING  streamlit.runtime.scriptrunner_utils.script_run_context:script_run_context.py:508 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+============================== warnings summary ===============================
+.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\user\Documents\ChatGPT\marwa\TP\TP6\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_api.py::test_health
+  C:\Users\user\Documents\ChatGPT\marwa\TP\TP6\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+tests/test_api.py::test_health
+tests/test_tracking.py::test_options_change_the_run
+  C:\Users\user\Documents\ChatGPT\marwa\TP\TP6\.venv\Lib\site-packages\mlflow\types\utils.py:440: UserWarning: Hint: Inferred schema contains integer column(s). Integer columns in Python cannot represent missing values. If your input data contains missing values at inference time, it will be encoded as floats and will cause a schema enforcement error. The best way to avoid this problem is to infer the model schema based on a realistic data sample (training dataset) that includes missing values. Alternatively, you can declare integer columns as doubles (float64) whenever these columns may have missing values. See `Handling Integers With Missing Values <https://www.mlflow.org/docs/latest/models.html#handling-integers-with-missing-values>`_ for more details.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_docker.py::test_compose_mounts_the_model_and_names_the_api
+FAILED tests/test_docker.py::test_ui_reads_the_api_url_from_the_environment
+============ 2 failed, 36 passed, 4 warnings in 330.52s (0:05:30) =============
+=== Premier build ===
+> docker build --progress=plain -t maintai:0.4.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile:
+#1 transferring dockerfile: 377B 0.0s done
+#1 DONE 0.4s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 185B 0.0s done
+#3 DONE 0.2s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+#4 resolve docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79 0.4s done
+#4 DONE 0.5s
+
+#5 [2/6] WORKDIR /app
+#5 CACHED
+
+#6 [internal] load build context
+#6 transferring context: 22.31kB 0.0s done
+#6 DONE 0.3s
+
+#7 [3/6] COPY requirements-docker.txt .
+#7 DONE 3.6s
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements-docker.txt
+#8 63.92 Collecting numpy==2.4.4 (from -r requirements-docker.txt (line 3))
+#8 64.27   Downloading numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#8 65.40 Collecting pandas==3.0.2 (from -r requirements-docker.txt (line 4))
+#8 65.45   Downloading pandas-3.0.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+#8 65.49      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 4.2 MB/s eta 0:00:00
+#8 66.50 Collecting scikit-learn==1.8.0 (from -r requirements-docker.txt (line 5))
+#8 66.60   Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+#8 67.06 Collecting joblib==1.5.3 (from -r requirements-docker.txt (line 6))
+#8 67.16   Downloading joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+#8 68.03 Collecting fastapi==0.141.1 (from -r requirements-docker.txt (line 7))
+#8 68.08   Downloading fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+#8 68.64 Collecting uvicorn==0.54.0 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 68.68   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#8 69.07 Collecting httpx==0.28.1 (from -r requirements-docker.txt (line 9))
+#8 69.13   Downloading httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+#8 70.09 Collecting streamlit==1.66.1 (from -r requirements-docker.txt (line 10))
+#8 70.13   Downloading streamlit-1.66.1-py3-none-any.whl.metadata (10 kB)
+#8 70.95 Collecting python-dateutil>=2.8.2 (from pandas==3.0.2->-r requirements-docker.txt (line 4))
+#8 70.99   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#8 72.14 Collecting scipy>=1.10.0 (from scikit-learn==1.8.0->-r requirements-docker.txt (line 5))
+#8 72.17   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 72.19      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 18.4 MB/s eta 0:00:00
+#8 72.37 Collecting threadpoolctl>=3.2.0 (from scikit-learn==1.8.0->-r requirements-docker.txt (line 5))
+#8 72.41   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#8 72.99 Collecting starlette>=0.46.0 (from fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 73.03   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#8 75.30 Collecting pydantic>=2.9.0 (from fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 75.37   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#8 75.51      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 1.1 MB/s eta 0:00:00
+#8 75.81 Collecting typing-extensions>=4.8.0 (from fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 75.84   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 76.06 Collecting typing-inspection>=0.4.2 (from fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 76.11   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 76.26 Collecting annotated-doc>=0.0.2 (from fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 76.29   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#8 76.67 Collecting click>=7.0 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 76.71   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#8 76.86 Collecting h11>=0.8 (from uvicorn==0.54.0->uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 76.92   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 77.39 Collecting anyio (from httpx==0.28.1->-r requirements-docker.txt (line 9))
+#8 77.43   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 77.63 Collecting certifi (from httpx==0.28.1->-r requirements-docker.txt (line 9))
+#8 77.67   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#8 77.88 Collecting httpcore==1.* (from httpx==0.28.1->-r requirements-docker.txt (line 9))
+#8 77.92   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#8 78.10 Collecting idna (from httpx==0.28.1->-r requirements-docker.txt (line 9))
+#8 78.15   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#8 78.62 Collecting altair!=5.4.0,!=5.4.1,<7,>=5.0.0 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 78.66   Downloading altair-6.4.0-py3-none-any.whl.metadata (9.7 kB)
+#8 78.80 Requirement already satisfied: packaging>=20 in /usr/local/lib/python3.11/site-packages (from streamlit==1.66.1->-r requirements-docker.txt (line 10)) (26.3)
+#8 80.69 Collecting pillow<14,>=9.2.0 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 80.76   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#8 80.91 Collecting pydeck<1,>=0.8.0b4 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 81.04   Downloading pydeck-0.9.3-py2.py3-none-any.whl.metadata (4.2 kB)
+#8 82.28 Collecting protobuf<8,>=5.26.1 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 82.33   Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+#8 83.17 Collecting pyarrow!=25.0.0,<27,>=10.0.1 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 83.22   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+#8 83.52 Collecting requests<3,>=2.27 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 83.56   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#8 84.20 Collecting python-multipart<1,>=0.0.10 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 84.25   Downloading python_multipart-0.0.34-py3-none-any.whl.metadata (6.3 kB)
+#8 86.03 Collecting websockets<18,>=12.0.0 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 86.06   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#8 86.14 Collecting itsdangerous<3,>=2.1.2 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 86.20   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#8 86.79 Collecting watchdog<7,>=2.1.5 (from streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 86.84   Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl.metadata (44 kB)
+#8 86.85      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.3/44.3 kB 23.6 MB/s eta 0:00:00
+#8 87.21 Collecting httptools>=0.8.0 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 87.24   Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+#8 87.36 Collecting python-dotenv>=0.13 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 87.41   Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+#8 87.80 Collecting pyyaml>=5.1 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 87.85   Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+#8 88.20 Collecting uvloop>=0.15.1 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 88.37   Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (4.9 kB)
+#8 89.10 Collecting watchfiles>=0.20 (from uvicorn[standard]==0.54.0->-r requirements-docker.txt (line 8))
+#8 89.14   Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+#8 89.59 Collecting jinja2 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 89.63   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#8 90.02 Collecting jsonschema>=4.18.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 90.07   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#8 91.13 Collecting narwhals>=2.4.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 91.18   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#8 91.84 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 91.88   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 100.8 Collecting pydantic-core==2.50.5 (from pydantic>=2.9.0->fastapi==0.141.1->-r requirements-docker.txt (line 7))
+#8 100.9   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#8 101.2 Collecting tzdata (from python-dateutil>=2.8.2->pandas==3.0.2->-r requirements-docker.txt (line 4))
+#8 101.3   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#8 102.8 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 102.9   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#8 102.9      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 3.0 MB/s eta 0:00:00
+#8 103.4 Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 103.5   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#8 105.7 Collecting MarkupSafe>=2.0 (from jinja2->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 105.9   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#8 106.5 Collecting attrs>=22.2.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 106.6   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#8 107.4 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 107.6   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#8 108.1 Collecting referencing>=0.28.4 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 108.1   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#8 114.3 Collecting rpds-py>=0.25.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit==1.66.1->-r requirements-docker.txt (line 10))
+#8 114.4   Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#8 116.5 Downloading numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#8 132.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 1.2 MB/s eta 0:00:00
+#8 132.1 Downloading pandas-3.0.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.3 MB)
+#8 138.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.3/11.3 MB 1.7 MB/s eta 0:00:00
+#8 139.0 Downloading scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+#8 144.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.1/9.1 MB 1.7 MB/s eta 0:00:00
+#8 144.3 Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+#8 144.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 309.1/309.1 kB 1.4 MB/s eta 0:00:00
+#8 144.6 Downloading fastapi-0.141.1-py3-none-any.whl (131 kB)
+#8 144.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 132.0/132.0 kB 2.1 MB/s eta 0:00:00
+#8 144.9 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#8 145.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.4/87.4 kB 1.1 MB/s eta 0:00:00
+#8 145.0 Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
+#8 145.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 782.5 kB/s eta 0:00:00
+#8 145.3 Downloading streamlit-1.66.1-py3-none-any.whl (10.4 MB)
+#8 153.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 1.4 MB/s eta 0:00:00
+#8 153.1 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#8 153.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 1.6 MB/s eta 0:00:00
+#8 153.2 Downloading altair-6.4.0-py3-none-any.whl (799 kB)
+#8 153.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 799.0/799.0 kB 2.9 MB/s eta 0:00:00
+#8 153.5 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#8 153.5 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 153.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 3.9 MB/s eta 0:00:00
+#8 153.6 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#8 153.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 1.7 MB/s eta 0:00:00
+#8 153.8 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 153.8 Downloading httptools-0.9.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (499 kB)
+#8 154.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 499.1/499.1 kB 1.8 MB/s eta 0:00:00
+#8 154.2 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#8 154.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.8/69.8 kB 923.4 kB/s eta 0:00:00
+#8 154.3 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#8 154.4 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#8 158.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.8 MB/s eta 0:00:00
+#8 158.4 Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+#8 158.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 1.4 MB/s eta 0:00:00
+#8 158.7 Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+#8 181.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 1.1 MB/s eta 0:00:00
+#8 181.8 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#8 181.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 9.9 MB/s eta 0:00:00
+#8 181.9 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#8 182.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 4.4 MB/s eta 0:00:00
+#8 182.4 Downloading pydeck-0.9.3-py2.py3-none-any.whl (11.4 MB)
+#8 184.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.4/11.4 MB 4.6 MB/s eta 0:00:00
+#8 184.8 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#8 184.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 15.1 MB/s eta 0:00:00
+#8 184.9 Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+#8 184.9 Downloading python_multipart-0.0.34-py3-none-any.whl (32 kB)
+#8 185.0 Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+#8 185.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 1.2 MB/s eta 0:00:00
+#8 185.7 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#8 185.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 1.7 MB/s eta 0:00:00
+#8 185.8 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#8 185.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 1.8 MB/s eta 0:00:00
+#8 186.0 Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#8 195.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 4.6 MB/s eta 0:00:00
+#8 195.5 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#8 195.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.6/80.6 kB 1.4 MB/s eta 0:00:00
+#8 195.7 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#8 195.7 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 195.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 3.3 MB/s eta 0:00:00
+#8 195.8 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 195.8 Downloading uvloop-0.24.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+#8 197.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 3.3 MB/s eta 0:00:00
+#8 197.1 Downloading watchdog-6.0.0-py3-none-manylinux2014_x86_64.whl (79 kB)
+#8 197.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.1/79.1 kB 1.7 MB/s eta 0:00:00
+#8 197.3 Downloading watchfiles-1.3.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (458 kB)
+#8 197.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 458.4/458.4 kB 1.8 MB/s eta 0:00:00
+#8 197.6 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#8 197.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 2.2 MB/s eta 0:00:00
+#8 197.7 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 197.8 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#8 197.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 3.5 MB/s eta 0:00:00
+#8 197.9 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#8 198.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 3.6 MB/s eta 0:00:00
+#8 198.0 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#8 198.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 2.7 MB/s eta 0:00:00
+#8 198.1 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#8 198.3    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.6/510.6 kB 2.6 MB/s eta 0:00:00
+#8 198.4 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#8 198.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 3.9 MB/s eta 0:00:00
+#8 198.4 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 198.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 5.9 MB/s eta 0:00:00
+#8 198.5 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#8 198.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 1.9 MB/s eta 0:00:00
+#8 198.6 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#8 198.7 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#8 198.8 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#8 198.8 Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+#8 199.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.4/375.4 kB 3.3 MB/s eta 0:00:00
+#8 207.7 Installing collected packages: websockets, watchdog, uvloop, urllib3, tzdata, typing-extensions, threadpoolctl, rpds-py, pyyaml, python-multipart, python-dotenv, pyarrow, protobuf, pillow, numpy, narwhals, MarkupSafe, joblib, itsdangerous, idna, httptools, h11, click, charset_normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, requests, referencing, python-dateutil, pydantic-core, jinja2, httpcore, anyio, watchfiles, starlette, scikit-learn, pydeck, pydantic, pandas, jsonschema-specifications, httpx, jsonschema, fastapi, altair, streamlit
+#8 415.1 Successfully installed MarkupSafe-3.0.4 altair-6.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 fastapi-0.141.1 h11-0.16.0 httpcore-1.0.9 httptools-0.9.0 httpx-0.28.1 idna-3.21 itsdangerous-2.2.0 jinja2-3.1.6 joblib-1.5.3 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.31.0 numpy-2.4.4 pandas-3.0.2 pillow-13.0.0 protobuf-7.36.2 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pydeck-0.9.3 python-dateutil-4.0.0 python-dotenv-1.2.4 python-multipart-0.0.34 pyyaml-6.0.4 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 scikit-learn-1.8.0 scipy-1.17.1 starlette-1.10.0 streamlit-1.66.1 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.54.0 uvloop-0.24.0 watchdog-6.0.0 watchfiles-1.3.0 websockets-17.4
+#8 415.1 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#8 418.5
+#8 418.5 [notice] A new release of pip is available: 24.0 -> 26.3
+#8 418.5 [notice] To update, run: pip install --upgrade pip
+#8 DONE 431.7s
+
+#9 [5/6] COPY maintai ./maintai
+#9 DONE 2.6s
+
+#10 [6/6] COPY ui ./ui
+#10 DONE 0.3s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 126.9s done
+#11 exporting manifest sha256:ed70e77904d18366e5d5d8d793432a613b338eab811883320701e936fae8b1f0 0.1s done
+#11 exporting config sha256:d589f039f66cfc234f7ac4dd3c00f817f7fdc7ed244992f67992e12bc93bb2a1 0.1s done
+#11 exporting attestation manifest sha256:f651a822a30c2c9eac7a16c2e6ba4e62051688f9193e647e713b53fc8848a706
+#11 exporting attestation manifest sha256:f651a822a30c2c9eac7a16c2e6ba4e62051688f9193e647e713b53fc8848a706 0.2s done
+#11 exporting manifest list sha256:e913c4637c373db65c807a8a1ad6f35440ebb0effa1d09494e0bf7a86ffa270d
+#11 exporting manifest list sha256:e913c4637c373db65c807a8a1ad6f35440ebb0effa1d09494e0bf7a86ffa270d 0.1s done
+#11 naming to docker.io/library/maintai:0.4.0
+#11 naming to docker.io/library/maintai:0.4.0 0.1s done
+#11 unpacking to docker.io/library/maintai:0.4.0
+#11 unpacking to docker.io/library/maintai:0.4.0 136.4s done
+#11 DONE 264.5s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/olis8brige1uprj08xkg6himm
+Duree du build : 626.57 s
+> docker images maintai:0.4.0
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+maintai:0.4.0   e913c4637c37       1.13GB          260MB
+> Modification du commentaire dans maintai/predict.py
+=== Second build après modification de predict.py ===
+> docker build --progress=plain -t maintai:0.4.0 .
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 377B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.5s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 185B 0.1s done
+#3 DONE 0.2s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+#4 resolve docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+#4 ...
+
+#5 [internal] load build context
+#5 transferring context: 1.86kB 0.1s done
+#5 DONE 0.2s
+
+#4 [1/6] FROM docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79
+#4 resolve docker.io/library/python:3.11-slim@sha256:65bd3d9f1d7fa268dd1909973ba7eb4bdf41f6dcf2cfbe76ba9528b170f3fd79 0.2s done
+#4 DONE 0.2s
+
+#6 [2/6] WORKDIR /app
+#6 CACHED
+
+#7 [3/6] COPY requirements-docker.txt .
+#7 CACHED
+
+#8 [4/6] RUN pip install --no-cache-dir -r requirements-docker.txt
+#8 CACHED
+
+#9 [5/6] COPY maintai ./maintai
+#9 DONE 2.5s
+
+#10 [6/6] COPY ui ./ui
+#10 DONE 11.6s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 2.9s done
+#11 exporting manifest sha256:3de6ec2d41dc5755b393ae779531446e03a38f13a739c498a62089056ab776f8 0.1s done
+#11 exporting config sha256:f5c92ec85d0a13425be45582900295001ad851e565d0a93c7289e063d34d75a3 0.1s done
+#11 exporting attestation manifest sha256:8f214cf1d1068bdf8d6ef6ae70fc31e7bb49cb25c62e19fdcf761f42a92d3919 0.1s done
+#11 exporting manifest list sha256:9ca7de1995b60537ab8bd4a7a4d90f7417c79178eeca6704e19eca518fac8658
+#11 exporting manifest list sha256:9ca7de1995b60537ab8bd4a7a4d90f7417c79178eeca6704e19eca518fac8658 0.1s done
+#11 naming to docker.io/library/maintai:0.4.0 done
+#11 unpacking to docker.io/library/maintai:0.4.0
+#11 unpacking to docker.io/library/maintai:0.4.0 0.2s done
+#11 DONE 3.6s
+
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/usykp8wt9o7unxitllw10vpdm
+Duree du build : 28.11 s
+> docker images maintai:0.4.0
+IMAGE           ID             DISK USAGE   CONTENT SIZE   EXTRA
+maintai:0.4.0   9ca7de1995b6       1.13GB          260MB
+> docker run -d --name maintai-api -p 8000:8000 --env-file .env --mount type=bind,source=<dossier local models>,target=/app/models,readonly maintai:0.4.0
+334d8968ac3f768fc4d4575630f74a7de66ef60b41a7575863f8da1e8a861fc2
+> docker ps --filter name=maintai-api
+CONTAINER ID   IMAGE           COMMAND                  CREATED          STATUS          PORTS                                         NAMES
+334d8968ac3f   maintai:0.4.0   "uvicorn maintai.api…"   15 seconds ago   Up 14 seconds   0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp   maintai-api
+> docker logs maintai-api
+INFO:     Started server process [1]
+INFO:     172.17.0.1:56422 - "GET /health HTTP/1.1" 200 OK
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+> GET /health
+HTTP 200 {"status":"ok","model_loaded":true}
+> GET /docs : HTTP 200
+> POST /v1/predict sans cle
+HTTP 401 {"detail":"Clé API absente ou invalide"}
+> POST /v1/predict avec cle de .env
+HTTP 200 {"failure_probability":0.9475,"alert":true,"threshold":0.3,"model_version":"2026-12-09T15:15:39Z"}
+> docker rm -f maintai-api
+maintai-api
+> docker run -d --name maintai-api -p 8000:8000 --env-file .env maintai:0.4.0
+0bce9be70463fa044c6584d591eed178270183bd6ce88ab7eb60ad9424650bc8
+> GET /health
+HTTP 200 {"status":"ok","model_loaded":false}
+> POST /v1/predict avec cle de .env
+HTTP 503 {"detail":"Modèle non chargé : lancez python -m maintai.train puis redémarrez l'API"}
+> docker rm -f maintai-api
+maintai-api
+> docker run -d --name tp6-test -p 8002:8000 maintai:0.4.0 uvicorn maintai.api.main:app --host 127.0.0.1 --port 8000
+1b0de30c52a22f5ed415491980f7c83dd2632e8fc821fee291c9e589f523c3ff
+> docker logs tp6-test
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+> GET http://127.0.0.1:8002/health
+Injoignable depuis le PC : An error occurred while sending the request.
+> docker rm -f tp6-test
+tp6-test
