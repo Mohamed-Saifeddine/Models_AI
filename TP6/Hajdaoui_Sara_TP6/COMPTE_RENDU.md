@@ -318,17 +318,13 @@ $ docker compose logs api | tail -1
 api-1  | INFO:     172.22.0.3:43892 - "POST /v1/predict HTTP/1.1" 200 OK
 ```
 
-Captures d'écran dans le navigateur, avec la pile lancée par `docker compose up -d` (interface publiée sur
-http://localhost:18501 et API sur http://localhost:18000, car 8501 et 8000 étaient occupés sur ce PC) :
+Vérifié ensuite dans le navigateur, avec la pile lancée par `docker compose up -d` (interface publiée sur
+http://localhost:18501 et API sur http://localhost:18000, car 8501 et 8000 étaient occupés sur ce PC) ; captures
+d'écran prises, non jointes au rendu :
 
-- la barre latérale affiche `http://api:8000`, et l'onglet « Données » montre 5000 relevés, un taux de panne de 13.6 % et une température moyenne de 59.8 °C :
-  ![Interface, onglet Données](docs/captures/ui-donnees.png)
-- les graphiques de l'onglet « Données » :
-  ![Interface, graphiques](docs/captures/ui-graphiques.png)
-- l'onglet « Prédiction » (72 °C, 6 mm/s, 85 %, 15000 h) affiche une probabilité de panne de **95 %** et « ALERTE : au-dessus du seuil 0.3 » :
-  ![Interface, prédiction](docs/captures/ui-prediction.png)
-- la documentation de l'API servie par le conteneur (`/docs`, MaintAI API 0.4.0) :
-  ![API /docs](docs/captures/api-docs.png)
+- la barre latérale affiche `http://api:8000`, et l'onglet « Données » montre 5000 relevés, un taux de panne de 13.6 % et une température moyenne de 59.8 °C, avec ses graphiques ;
+- l'onglet « Prédiction » (72 °C, 6 mm/s, 85 %, 15000 h) affiche une probabilité de panne de **95 %** et « ALERTE : au-dessus du seuil 0.3 » ;
+- la documentation de l'API servie par le conteneur (`/docs`, MaintAI API 0.4.0).
 
 Résultat des deux commandes `docker compose exec ui ...` (avec `api` puis avec `localhost`). Pourquoi la seconde échoue-t-elle ?
 
@@ -431,9 +427,10 @@ $ git status --ignored --short        (extrait)
 !! models/
 ```
 
-(Le travail a d'abord été fait dans un dépôt local, puis copié dans `TP6/Hajdaoui_Sara_TP6/` du dépôt du groupe
-(https://github.com/Mohamed-Saifeddine/Models_AI), branche `sara/tp6`, comme les TP précédents. `.env`, `models/`,
-`data/sensors.csv`, `mlflow.db` et `mlruns/` n'ont pas été copiés.)
+(Le travail a été fait dans un dépôt local contenant tout le projet, avec les 38 tests verts. Dans le dépôt du groupe
+(https://github.com/Mohamed-Saifeddine/Models_AI), `TP6/Hajdaoui_Sara_TP6/` ne contient que les fichiers rendus :
+`Dockerfile`, `requirements-docker.txt`, `.dockerignore`, `compose.yaml`, `ui/app.py`, `COMPTE_RENDU.md` et
+`docs/adr/005-image-docker.md`. `.env`, `models/`, `data/sensors.csv`, `mlflow.db` et `mlruns/` n'ont jamais été poussés.)
 
 ## 9. Ce qui reste flou
 
