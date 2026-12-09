@@ -409,8 +409,8 @@ pas de reconstruire l'image, et l'image peut être partagée sans exposer ni le 
 
 ## 8. Le rendu Git
 
-- Lien de la pull request : https://github.com/Mohamed-Saifeddine/Models_AI/pull/8 (branche `sara/tp6` → `main`, fusionnée le 09/12/2026)
-- Le tag `tp6` existe sur GitHub : **oui**, sur le commit `95d98fc` (fusion de la pull request #8 dans `main`)
+- Lien de la pull request : https://github.com/Mohamed-Saifeddine/Models_AI/pull/8 (branche `sara/tp6` → `main`, fusionnée le 09/12/2026) ; le dossier a ensuite été réduit aux fichiers rendus par la pull request https://github.com/Mohamed-Saifeddine/Models_AI/pull/10
+- Le tag `tp6` existe sur GitHub : **oui**, sur le commit de `main` qui contient ce rendu final (les fichiers rendus uniquement)
 - `git status` avant le commit : `.env`, `models/` ou `data/*.csv` apparaissaient-ils ? **non**
 
 ```
