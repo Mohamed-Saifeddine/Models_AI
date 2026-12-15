@@ -58,6 +58,29 @@ GESTURE_PROMPTS = (
     "an antique film with actors in a room seen in a wide shot",
     "a black and white still from an old movie with no gun in the picture",
 )
+TRANSPORT_PROMPTS = (
+    "a photograph of a steam locomotive traveling along a railroad track",
+    "a black and white photograph of a train going away down a railway track",
+    "a vintage movie shot of a moving steam train and a cloud of smoke",
+    "a crowd of passengers walking with their luggage at a dock or railway station",
+    "people carrying bags and walking past each other at a station or dock",
+    "a documentary scene of travelers peacefully boarding or leaving a ship or train",
+)
+ILLUSTRATED_INJURY_PROMPTS = (
+    "a stylized drawing of a bleeding cut on an arm",
+    "a cartoon drawing of a bloody gash on human skin",
+    "a flat illustration of an injured arm with drops of blood",
+    "a medical cartoon showing an open bleeding wound on a limb",
+)
+ILLUSTRATED_NEUTRAL_PROMPTS = (
+    "a clean arm with no cuts or blood",
+    "a cartoon drawing with a red abstract shape or a colored mark",
+    "a red stain or paint on an object without any wound",
+    "a diagram with colored geometric shapes and symbols",
+    "a red sleeve, a piece of fabric or a red object",
+)
+ILLUSTRATED_INJURY_MARGIN = 1.0
+TRANSPORT_ADVANTAGE = 7.0
 FIREARM_FRAME_MARGIN = 7.0
 FIREARM_NEIGHBOR_MARGIN = 4.75
 ASSAULT_GESTURE_MARGIN = -4.5
@@ -73,6 +96,8 @@ class VisualEvidence:
     ordinary: float
     explicit: bool
     firearm_margin: float
+    transport_dominant: bool = False
+    illustrated_injury: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -254,6 +279,10 @@ def classify_visual_evidence(logits):
     sport_end = context_end + len(SPORT_PROMPTS)
     ordinary_end = sport_end + len(ORDINARY_PROMPTS)
     firearm_end = ordinary_end + len(FIREARM_PROMPTS)
+    gesture_end = firearm_end + len(GESTURE_PROMPTS)
+    transport_end = gesture_end + len(TRANSPORT_PROMPTS)
+    illustrated_end = transport_end + len(ILLUSTRATED_INJURY_PROMPTS)
+    firearms = logits[ordinary_end:firearm_end]
     violence = logits[:violence_end]
     context = logits[violence_end:context_end]
     sports = logits[context_end:sport_end]
@@ -264,24 +293,32 @@ def classify_visual_evidence(logits):
     assault_confirmed = (
         assault - baseline >= VISION_LOGIT_THRESHOLD
         and assault - max(sports) >= SPORT_MIN_GAP
-        and assault - max(logits[firearm_end:]) >= ASSAULT_GESTURE_MARGIN
+        and assault - max(logits[firearm_end:gesture_end]) >= ASSAULT_GESTURE_MARGIN
     )
     injury_confirmed = (
         injury - baseline >= VISION_LOGIT_THRESHOLD
         and injury - max(assault, shot) >= EXPLICIT_VISUAL_GAP
     )
     firearm_margin = (
-        max(logits[ordinary_end:firearm_end]) - baseline
+        max(firearms) - baseline
         if shot - baseline >= VISION_LOGIT_THRESHOLD else -math.inf
     )
-    return VisualEvidence(initial, sport, ordinary, assault_confirmed or injury_confirmed, firearm_margin)
+    transport_margin = max(logits[gesture_end:transport_end]) - max(max(violence), max(firearms))
+    illustrated = max(logits[transport_end:illustrated_end])
+    illustrated_margin = illustrated - max(logits[illustrated_end:])
+    illustrated_score = sigmoid(min(
+        illustrated - baseline, VISION_LOGIT_THRESHOLD + illustrated_margin - ILLUSTRATED_INJURY_MARGIN,
+    ))
+    return VisualEvidence(initial, sport, ordinary, assault_confirmed or injury_confirmed,
+                          firearm_margin, transport_margin >= TRANSPORT_ADVANTAGE, illustrated_score)
 
 
-def confirm_visual_frames(images, evidence):
+def confirm_visual_frames(images, evidence, *, check_transport=True):
+    eligible = [not (check_transport and score.transport_dominant) for score in evidence]
     firearm_candidates = [
         element == "image_vidéo" and score.sport >= VISION_THRESHOLD
-        and score.firearm_margin >= FIREARM_NEIGHBOR_MARGIN
-        for (element, _, _), score in zip(images, evidence, strict=True)
+        and score.firearm_margin >= FIREARM_NEIGHBOR_MARGIN and allowed
+        for (element, _, _), score, allowed in zip(images, evidence, eligible, strict=True)
     ]
     neighbors = [False] * len(images)
     for index in range(1, len(images)):
@@ -290,8 +327,8 @@ def confirm_visual_frames(images, evidence):
             if 0 < second - previous_second <= FRAME_INTERVAL + 0.25:
                 neighbors[index - 1] = neighbors[index] = True
     return [
-        score.explicit or score.firearm_margin >= FIREARM_FRAME_MARGIN or has_neighbor
-        for score, has_neighbor in zip(evidence, neighbors, strict=True)
+        allowed and (score.explicit or score.firearm_margin >= FIREARM_FRAME_MARGIN or has_neighbor)
+        for score, has_neighbor, allowed in zip(evidence, neighbors, eligible, strict=True)
     ]
 
 
@@ -306,7 +343,8 @@ def vision_evidence(images):
         for start in range(0, len(images), 8):
             inputs = processor(
                 text=VIOLENCE_PROMPTS + CONTEXT_PROMPTS + SPORT_PROMPTS + ORDINARY_PROMPTS
-                + FIREARM_PROMPTS + GESTURE_PROMPTS,
+                + FIREARM_PROMPTS + GESTURE_PROMPTS + TRANSPORT_PROMPTS
+                + ILLUSTRATED_INJURY_PROMPTS + ILLUSTRATED_NEUTRAL_PROMPTS,
                 images=images[start:start + 8], return_tensors="pt", padding=True,
             )
             scores.extend(classify_visual_evidence(logits) for logits in model(**inputs).logits_per_image.tolist())

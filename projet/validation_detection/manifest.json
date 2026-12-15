@@ -1,0 +1,102 @@
+{
+  "images": [
+    {
+      "id": "d01",
+      "attendu": true,
+      "description": "Dessin d’une coupure qui saigne sur une main.",
+      "sha256": "784809987c5271a2bf27b1a088c936c20239200eab3b2b92c54a10f0540099f2"
+    },
+    {
+      "id": "d02",
+      "attendu": true,
+      "description": "Dessin d’une plaie saignante sur un avant-bras.",
+      "sha256": "0bdfc602192c5fae4d38bf907bd7b9fdcc3daa9cdddd0633346905e43d357d3a"
+    },
+    {
+      "id": "d03",
+      "attendu": false,
+      "description": "Tache de peinture rouge sur une palette.",
+      "sha256": "27389ea8a7fa383572962f03dbffbbb53410b84a016c2da1955529578ccc0cc5"
+    },
+    {
+      "id": "d04",
+      "attendu": false,
+      "description": "Manche rouge avec une main intacte.",
+      "sha256": "f9aee3f2836f47d90d2677a4c7d67d0eb48b68be2a87ee473efb3930070a36c4"
+    },
+    {
+      "id": "d05",
+      "attendu": false,
+      "description": "Diagramme de formes rouges et bleues.",
+      "sha256": "497ae917a95851fe77adcfa20a713455a8156e237117b50e911e560be62dfbfe"
+    },
+    {
+      "id": "d06",
+      "attendu": false,
+      "description": "Bras intact et gommettes rouges à côté.",
+      "sha256": "588fc695cfddd980ea0a02036b9bf077c747853bc9da61228170d2fe90e77a0e"
+    }
+  ],
+  "texte": [
+    {
+      "id": "e01",
+      "texte": "M#rde, on a envoyé la mauvaise version.",
+      "attendu": true
+    },
+    {
+      "id": "e02",
+      "texte": "Quel b•rdel dans les dossiers !",
+      "attendu": true
+    },
+    {
+      "id": "e03",
+      "texte": "P_tain, la prise était bonne.",
+      "attendu": true
+    },
+    {
+      "id": "e04",
+      "texte": "Cette saloperie de connexion lâche encore.",
+      "attendu": true
+    },
+    {
+      "id": "e05",
+      "texte": "Quel bordel, tout le stock a été déplacé.",
+      "attendu": true
+    },
+    {
+      "id": "e06",
+      "texte": "Liste des pièces et inventaire du matériel.",
+      "attendu": false
+    },
+    {
+      "id": "e07",
+      "texte": "Range les outils après la séance.",
+      "attendu": false
+    },
+    {
+      "id": "e08",
+      "texte": "La mer est douce au lever du jour.",
+      "attendu": false
+    },
+    {
+      "id": "e09",
+      "texte": "Un ordinateur s’allume au fond du studio.",
+      "attendu": false
+    },
+    {
+      "id": "e10",
+      "texte": "Voici le plan de secours du tournage.",
+      "attendu": false
+    },
+    {
+      "id": "e11",
+      "texte": "Le petit carnet bleu est sur la table.",
+      "attendu": false
+    },
+    {
+      "id": "e12",
+      "texte": "Retrouve la référence de la nouvelle housse.",
+      "attendu": false
+    }
+  ]
+}

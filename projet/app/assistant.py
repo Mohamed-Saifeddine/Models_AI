@@ -40,14 +40,19 @@ def corpus():
     return sources, vectorizer, matrix
 
 
+def alert_source(category, element):
+    sources, _, _ = corpus()
+    fallback = "langage-frequence" if category == "langage_grossier" else "violence-contexte"
+    source_id = ALERT_SOURCE.get((category, element), fallback)
+    return next(row for row in sources if row["id"] == source_id)
+
+
 def answer(question, category=None, element=None):
     sources, vectorizer, matrix = corpus()
     question_tokens = set(keywords(question))
     alert_question = not question_tokens.difference({"alert", "alerte", "signale", "signaler", "passage", "regle"})
     if category and alert_question:
-        fallback = "langage-frequence" if category == "langage_grossier" else "violence-contexte"
-        source_id = ALERT_SOURCE.get((category, element), fallback)
-        chosen = [row for row in sources if row["id"] == source_id]
+        chosen = [alert_source(category, element)]
     else:
         similarities = (matrix @ vectorizer.transform([question]).T).toarray().ravel()
         order = similarities.argsort()[::-1]

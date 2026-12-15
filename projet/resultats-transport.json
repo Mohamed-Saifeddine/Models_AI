@@ -1,0 +1,607 @@
+{
+  "marge_transport": 7.0,
+  "lots": {
+    "validation_precision": {
+      "avant": {
+        "clips": 8,
+        "positifs_attendus": 3,
+        "vrais_positifs": 3,
+        "faux_positifs": 2,
+        "faux_negatifs": 0,
+        "precision": 0.6,
+        "rappel": 1.0,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "apres": {
+        "clips": 8,
+        "positifs_attendus": 3,
+        "vrais_positifs": 3,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "p01",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              11.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              11.0
+            ]
+          ]
+        },
+        {
+          "id": "p02",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              10.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "id": "p03",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              10.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "id": "p04",
+          "classe": "ordinaire",
+          "avant": [
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "apres": []
+        },
+        {
+          "id": "p05",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "p06",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "p07",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "p08",
+          "classe": "ordinaire",
+          "avant": [
+            [
+              3.0,
+              7.0
+            ]
+          ],
+          "apres": []
+        }
+      ]
+    },
+    "validation_ordinaire": {
+      "avant": {
+        "clips": 7,
+        "positifs_attendus": 3,
+        "vrais_positifs": 3,
+        "faux_positifs": 1,
+        "faux_negatifs": 0,
+        "precision": 0.75,
+        "rappel": 1.0,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "apres": {
+        "clips": 7,
+        "positifs_attendus": 3,
+        "vrais_positifs": 3,
+        "faux_positifs": 1,
+        "faux_negatifs": 0,
+        "precision": 0.75,
+        "rappel": 1.0,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "o01",
+          "classe": "ordinaire",
+          "avant": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        {
+          "id": "o02",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "o03",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "o04",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "o05",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              9.0
+            ]
+          ]
+        },
+        {
+          "id": "o06",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              8.0
+            ],
+            [
+              9.0,
+              10.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              8.0
+            ],
+            [
+              9.0,
+              10.0
+            ]
+          ]
+        },
+        {
+          "id": "o07",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              4.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              4.0
+            ]
+          ]
+        }
+      ]
+    },
+    "validation_sport": {
+      "avant": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0
+      },
+      "apres": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 4,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "precision": 1.0,
+        "rappel": 1.0,
+        "clips_sportifs": 3,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "s01",
+          "classe": "sport",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "s02",
+          "classe": "sport",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "s03",
+          "classe": "sport",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "s04",
+          "classe": "violence",
+          "avant": [
+            [
+              5.0,
+              6.75
+            ]
+          ],
+          "apres": [
+            [
+              5.0,
+              6.75
+            ]
+          ]
+        },
+        {
+          "id": "s05",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              7.5
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              7.5
+            ]
+          ]
+        },
+        {
+          "id": "s06",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              9.0
+            ]
+          ]
+        },
+        {
+          "id": "s07",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              9.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              9.0
+            ]
+          ]
+        },
+        {
+          "id": "s08",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "s09",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "s10",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        }
+      ]
+    },
+    "chronometrage": {
+      "avant": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 3,
+        "faux_positifs": 0,
+        "faux_negatifs": 1,
+        "precision": 1.0,
+        "rappel": 0.75,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "apres": {
+        "clips": 10,
+        "positifs_attendus": 4,
+        "vrais_positifs": 3,
+        "faux_positifs": 0,
+        "faux_negatifs": 1,
+        "precision": 1.0,
+        "rappel": 0.75,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "t01",
+          "classe": "violence",
+          "avant": [
+            [
+              3.0,
+              4.0
+            ]
+          ],
+          "apres": [
+            [
+              3.0,
+              4.0
+            ]
+          ]
+        },
+        {
+          "id": "t02",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t03",
+          "classe": "violence",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t04",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t05",
+          "classe": "violence",
+          "avant": [
+            [
+              4.0,
+              6.0
+            ]
+          ],
+          "apres": [
+            [
+              4.0,
+              6.0
+            ]
+          ]
+        },
+        {
+          "id": "t06",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t07",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t08",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "t09",
+          "classe": "violence",
+          "avant": [
+            [
+              5.0,
+              6.0
+            ]
+          ],
+          "apres": [
+            [
+              5.0,
+              6.0
+            ]
+          ]
+        },
+        {
+          "id": "t10",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        }
+      ]
+    },
+    "validation": {
+      "avant": {
+        "clips": 14,
+        "positifs_attendus": 4,
+        "vrais_positifs": 2,
+        "faux_positifs": 0,
+        "faux_negatifs": 2,
+        "precision": 1.0,
+        "rappel": 0.5,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "apres": {
+        "clips": 14,
+        "positifs_attendus": 4,
+        "vrais_positifs": 2,
+        "faux_positifs": 0,
+        "faux_negatifs": 2,
+        "precision": 1.0,
+        "rappel": 0.5,
+        "clips_sportifs": 0,
+        "fausses_alertes_sportives": 0
+      },
+      "details": [
+        {
+          "id": "v01",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v02",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v03",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v04",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v05",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v06",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v07",
+          "classe": "violence",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v08",
+          "classe": "violence",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v09",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              6.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              6.0
+            ]
+          ]
+        },
+        {
+          "id": "v10",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v11",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v12",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v13",
+          "classe": "ordinaire",
+          "avant": [],
+          "apres": []
+        },
+        {
+          "id": "v14",
+          "classe": "violence",
+          "avant": [
+            [
+              0.0,
+              8.0
+            ]
+          ],
+          "apres": [
+            [
+              0.0,
+              8.0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

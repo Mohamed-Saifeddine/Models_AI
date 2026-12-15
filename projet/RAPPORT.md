@@ -2,7 +2,7 @@
 
 Projet de développement et déploiement d’applications intelligentes  
 Groupe · Mohamed Saifeddine, Sara Hajdaoui, Ilyas Edhoum et Marwa Khabarate  
-Version précision visuelle · 1er décembre 2026
+Version contexte de transport · 15 décembre 2026
 
 ## 1 Contexte et utilisateurs
 
@@ -123,6 +123,47 @@ L’analyse des passages intègre une vérification propre aux altercations, ble
 | Test indépendant, 8 extraits de 3 œuvres | 37,5 % | 60 % | 3 sur 3 | 5 → 2 |
 
 La précision de **60 %** du test indépendant reste sous l’objectif de **70 %**. Les deux faux signalements restants portent sur une locomotive et des passagers sur un quai. Les trois scènes positives du nouveau lot proviennent d’un même western, et certains intervalles précédemment signalés ont été retirés, y compris dans des clips positifs. Le rappel est mesuré par clip. [Protocole et crédits](validation_precision/README.md) · [Mesures et minutages](resultats-precision.json)
+
+### Contrôle du contexte de transport
+
+Le modèle compare les descriptions de transport aux descriptions de violence et d’armes visibles. Un écart d’au moins 7 points en faveur du transport empêche l’image vidéo de confirmer l’alerte du passage.
+
+| Lot vidéo | Extraits | Faux signalements avant → après | Scènes de violence détectées avant et après |
+|---|---:|---:|---:|
+| Lot de réglage du contexte de transport | 8 | 2 → 0 | 3 sur 3 |
+| Scènes ordinaires | 7 | 1 → 1 | 3 sur 3 |
+| Contrôle sportif | 10 | 0 → 0 | 4 sur 4 |
+| Test chronométré | 10 | 0 → 0 | 3 sur 4 |
+| Calibration, piste vidéo seule | 14 | 0 → 0 | 2 sur 4 |
+
+La précision passe de **60 % à 100 %** sur les huit extraits qui ont servi au réglage du contexte de transport. Sur les **41 autres extraits**, les alertes restent identiques. La calibration de ce tableau porte uniquement sur la piste vidéo. L’évaluation multimodale inclut aussi les miniatures. Le gain sur le lot de réglage demande une confirmation sur de nouvelles sources. [Résultats détaillés](resultats-transport.json)
+
+### Relecture et export avant publication
+
+Le créateur voit les alertes à vérifier, le minutage des passages, les vignettes disponibles et la source YouTube associée. Il confirme ou écarte les alertes dans l’onglet, puis peut télécharger son rapport en HTML ou en JSON avec ses décisions.
+
+Dans le rapport, le créateur filtre les alertes par statut et élément et passe à la prochaine alerte visible à vérifier. Il peut ajouter une note par passage, incluse dans les exports HTML et JSON.
+
+L’interface présente le formulaire et le rapport en deux colonnes sur ordinateur et en une colonne sur téléphone. Le lecteur accède aux contrôles, aux compteurs de relecture et à l’assistant depuis la même page.
+
+### Validation du rapport
+
+| Canal | Précision | Rappel | Résultat sur les huit clips |
+|---|---:|---:|---|
+| Titres | 66,7 % | 100 % | 2 détections et 1 fausse alerte |
+| Audio | 100 % | 100 % | 2 détections sur 2 |
+| Texte à l’image | 100 % | 100 % | 2 détections sur 2 |
+| Violence visuelle | 100 % | 50 % | 1 détection sur 2 |
+
+Les huit créations évaluent la version courante sans modifier les seuils. Le modèle de texte a signalé à tort le titre « Inventaire des outils ». L’image de blessure stylisée a été manquée. Ces résultats portent sur des illustrations et des voix synthétiques. [Protocole](validation_publication/README.md) · [Mesures détaillées](resultats-publication.json)
+
+### Détection écrite et blessures illustrées
+
+Le seuil du modèle statistique pour le texte écrit passe à 0,62. Les jurons explicites et certaines graphies masquées disposent d’une règle lexicale. La détection visuelle ajoute des descriptions de blessures illustrées et des motifs rouges ordinaires comme contre-exemples.
+
+#### Résultats de la nouvelle détection
+
+Sur douze formulations nouvelles, les cas de langage grossier détectés passent de **3 sur 5 à 5 sur 5**, avec zéro fausse alerte. Sur 64 vidéos déjà livrées, les seuls nouveaux intervalles signalés correspondent aux blessures annotées des clips f06 et t03. Sur six miniatures nouvelles, les deux blessures sont signalées par les deux versions. La manche rouge et le bras intact avec gommettes restent deux fausses alertes. [Comparaison détaillée](resultats-detection.json) · [Pilote écrit](resultats-texte-detection.json)
 
 ## 6 Architecture prévue et réalisée
 

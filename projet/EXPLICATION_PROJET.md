@@ -12,7 +12,7 @@ Avant de publier une vidéo, un créateur doit relire plusieurs éléments qui p
 
 Nous avons développé une application web locale qui accepte un titre, une description, une miniature et un clip MP4. Au moins un élément suffit pour lancer une analyse. Cette première version porte sur **le langage grossier en français** et **la violence visuelle potentielle**, pour des clips de **60 secondes maximum**.
 
-Le rapport indique où chaque signal a été détecté et, pour la vidéo ou l’audio, à quel moment le retrouver. Le créateur peut ouvrir le passage dans le lecteur, confirmer ou écarter l’alerte, puis exporter son rapport en JSON. Il garde la décision de modifier ou de publier le contenu.
+Le rapport indique où chaque signal a été détecté et, pour la vidéo ou l’audio, à quel moment le retrouver. Le créateur peut ouvrir le passage dans le lecteur, confirmer ou écarter l’alerte, puis exporter son rapport en HTML ou JSON. Il garde la décision de modifier ou de publier le contenu.
 
 L’**assistant documentaire** répond aux questions sur les thèmes couverts et explique une alerte à partir de fiches qui renvoient à l’aide officielle de YouTube. Par exemple, un créateur qui voit une alerte sur son titre peut cliquer sur **Pourquoi cette alerte ?** pour consulter la fiche sur le langage grossier dans les titres. [Aide officielle YouTube sur les contenus adaptés aux annonceurs](https://support.google.com/youtube/answer/6162278?hl=fr)
 
@@ -27,7 +27,7 @@ L’**assistant documentaire** répond aux questions sur les thèmes couverts et
 
 ### Ce qui est livré et vérifié
 
-Le projet comprend le code, l’interface, la documentation de l’API, les jeux de données, quatre clips avec leurs miniatures, les résultats et le rapport de conception. Les **dix-huit tests automatisés** ont réussi. Le démarrage avec Docker Compose et le traitement multimédia sous Docker ont également été vérifiés. Le lot indépendant de 14 clips comprend 12 créations du projet et deux extraits externes crédités. Ce premier lot a servi à comprendre les erreurs. Sur dix nouveaux clips chronométrés, la version améliorée récupère davantage d’alertes audio et d’événements visuels. Sur un nouveau test de dix extraits externes, la prise en compte du contexte sportif élimine la fausse alerte sportive observée et conserve les quatre détections de violence. L’analyse vidéo confirme désormais les alertes à l’aide d’indices plus précis. Sur huit nouveaux extraits, la précision passe de **37,5 % à 60 %** et les trois scènes de violence restent détectées. [Mesure de précision](resultats-precision.json) · [Test du contexte ordinaire](resultats-contexte-ordinaire.json) · [Première validation](resultats-validation.json) · [Comparaison chronométrée](resultats-chronometrage.json) · [Validation sportive](resultats-sport.json)
+Le projet comprend le code, l’interface, la documentation de l’API, les jeux de données, quatre clips avec leurs miniatures, les résultats et le rapport de conception. Les **vingt et un tests automatisés** ont réussi. Le démarrage avec Docker Compose et le traitement multimédia sous Docker ont également été vérifiés. Le lot indépendant de 14 clips comprend 12 créations du projet et deux extraits externes crédités. Ce premier lot a servi à comprendre les erreurs. Sur dix nouveaux clips chronométrés, la version améliorée récupère davantage d’alertes audio et d’événements visuels. Sur un nouveau test de dix extraits externes, la prise en compte du contexte sportif élimine la fausse alerte sportive observée et conserve les quatre détections de violence. La confirmation visuelle avait fait passer la précision de **37,5 % à 60 %** sur huit extraits. Le contrôle du contexte de transport écarte les deux faux signalements restants sur ce même lot, avec **trois scènes de violence sur trois** toujours détectées. [Contrôle du transport](resultats-transport.json) · [Mesure de précision](resultats-precision.json) · [Test du contexte ordinaire](resultats-contexte-ordinaire.json) · [Première validation](resultats-validation.json) · [Comparaison chronométrée](resultats-chronometrage.json) · [Validation sportive](resultats-sport.json)
 
 ## Partie 2 — Fonctionnement détaillé
 
@@ -78,6 +78,12 @@ Une alerte vidéo candidate doit comporter au moins une image corroborée. Pour 
 
 Le rapport conserve le score maximal, le minutage d’origine et l’éventuelle mention de contexte d’un passage confirmé. La miniature utilise sa règle sur une seule image.
 
+#### Précision du texte et blessures illustrées
+
+Pour le titre, la description et le texte OCR, le seuil statistique est passé de 0,56 à 0,62. Une liste de jurons explicites et trois formes partiellement masquées peuvent aussi déclencher une alerte écrite. Les résultats audio continuent de passer par la transcription et leur propre règle.
+
+Pour une blessure illustrée, CLIP compare le score de descriptions de plaies dessinées au contexte général et à des descriptions de formes ou d’objets rouges ordinaires. L’écart requis face à ces motifs neutres est de 1 point brut. Le même contrôle de contexte de transport s’applique aux nouveaux signaux. [Protocole de détection](validation_detection/README.md)
+
 ### 3. Comment l’assistant utilise ses sources
 
 1. Le corpus comprend **huit fiches**. Chacune contient un thème, un résumé rédigé pour le projet et un lien officiel.
@@ -101,7 +107,7 @@ Le mode génératif reçoit uniquement le sujet et le résumé de la fiche séle
 
 Les routes sous `/api` exigent une clé Bearer d’au moins 16 caractères côté serveur. L’application accepte un MP4 jusqu’à **30 Mio**, une miniature statique PNG, JPEG ou WebP jusqu’à **5 Mio**, un titre jusqu’à **200 caractères** et une description jusqu’à **3 000 caractères**. Elle traite une analyse multimédia à la fois et renvoie une réponse d’attente si le serveur est déjà occupé.
 
-Le serveur supprime le dossier temporaire de traitement après la demande. Le navigateur conserve le rapport pour la relecture de la session et le télécharge uniquement sur demande. Le monitoring garde des compteurs agrégés en mémoire, dont les analyses partielles, les alertes et les avis. Ces compteurs repartent de zéro au redémarrage. Un export peut contenir des extraits de texte ou de paroles à protéger s’ils identifient quelqu’un. [Code de l’API](app/main.py) · [Schémas de données](app/schemas.py) · [Étude des risques](RAPPORT.md)
+Le serveur supprime le dossier temporaire de traitement après la demande. Le navigateur conserve le rapport pour la relecture de la session et le télécharge uniquement sur demande. Le monitoring garde des compteurs agrégés en mémoire, dont les analyses partielles, les alertes et les avis. Ces compteurs repartent de zéro au redémarrage. Un export peut contenir des extraits de texte, de paroles et des images échantillonnées. [Code de l’API](app/main.py) · [Schémas de données](app/schemas.py) · [Étude des risques](RAPPORT.md)
 
 ### 5. Données, tests et résultats
 
@@ -111,7 +117,7 @@ Le serveur supprime le dossier temporaire de traitement après la demande. Le na
 | Classificateur de texte | 80 phrases d’entraînement et 12 phrases fictives distinctes de test | **5 cas sur 6 détectés** · précision 100 % · rappel 83,3 % · F1 90,9 %. |
 | Chaîne multimodale | 4 clips fictifs encodés et 4 miniatures | Le seul cas de langage à l’écran, le seul cas dans les paroles et les deux cas de violence visuelle ont été retrouvés au niveau des clips. |
 | Recherche documentaire | 10 questions couvertes et 2 hors corpus | **10 sources attendues sur 10** et **2 abstentions sur 2**. |
-| Tests de l’application | 18 tests automatisés, dont certains utilisent des sorties simulées des modèles | **18 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
+| Tests de l’application | 21 tests automatisés, dont certains utilisent des sorties simulées des modèles | **21 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
 
 La **précision** mesure la part des alertes justes. Le **rappel** mesure la part des cas annotés qui ont été détectés. Le **F1** combine ces deux mesures. Sur les 12 phrases, le classificateur a manqué un mot grossier cité dans un contexte pédagogique. Les quatre clips multimédias ont servi au développement et à la démonstration. Cette première évaluation de démonstration mesure la détection au niveau du clip. [Résultats textuels et documentaires](resultats.json) · [Résultats multimédias](resultats-medias.json) · [Annotations de la démo](demo/manifest.json) · [Tests automatisés](tests/test_app.py)
 
@@ -162,7 +168,7 @@ Les 10 extraits de test proviennent de 8 sources distinctes des 3 vidéos de cal
 
 Dans la version qui affichait uniquement la mention, la précision était de **42,9 %** sur ce lot avec un rappel de **100 %**. Le filtre simulé aurait marqué deux scènes ordinaires et une scène de tir fictif pour le retrait. À cette étape, le rapport ajoutait la mention aux alertes concernées et les laissait toutes visibles. La précision reste sous l’objectif de **70 %** sur ce petit lot. [Protocole et crédits](validation_ordinaire/README.md) · [Résultats du contrôle](resultats-contexte-ordinaire.json)
 
-#### Confirmation des alertes sur un lot indépendant
+#### Résultats de la confirmation visuelle avant le réglage du transport
 
 | Lot | Précision avant | Précision après | Scènes de violence détectées avant et après | Faux signalements avant → après |
 |---|---:|---:|---:|---:|
@@ -172,9 +178,50 @@ Dans la version qui affichait uniquement la mention, la précision était de **4
 
 La précision de **60 %** du test indépendant reste sous l’objectif de **70 %**. Les deux faux signalements restants portent sur une locomotive et des passagers sur un quai. Les trois scènes positives du nouveau lot proviennent d’un même western, et certains intervalles précédemment signalés ont été retirés, y compris dans des clips positifs. Le rappel est mesuré par clip. [Protocole et crédits](validation_precision/README.md) · [Mesures et minutages](resultats-precision.json)
 
+#### Contexte de transport
+
+Six descriptions de trains, de quais et de voyageurs servent à distinguer des situations ordinaires de certains signaux d’altercation ou de tir. Une image vidéo ne peut pas confirmer une alerte si le meilleur score de transport dépasse d’au moins **7 points bruts CLIP** tous les scores de violence et de présence d’une arme. Elle ne peut pas non plus servir de seconde image pour corroborer un tir à proximité. Un passage reste signalé si une autre image du passage confirme le signal. La miniature conserve sa règle de décision.
+
+| Lot vidéo | Extraits | Faux signalements avant → après | Scènes de violence détectées avant et après |
+|---|---:|---:|---:|
+| Lot de réglage du contexte de transport | 8 | 2 → 0 | 3 sur 3 |
+| Scènes ordinaires | 7 | 1 → 1 | 3 sur 3 |
+| Contrôle sportif | 10 | 0 → 0 | 4 sur 4 |
+| Test chronométré | 10 | 0 → 0 | 3 sur 4 |
+| Calibration, piste vidéo seule | 14 | 0 → 0 | 2 sur 4 |
+
+La précision passe de **60 % à 100 %** sur les huit extraits qui ont servi au réglage du contexte de transport. Sur les **41 autres extraits**, les alertes restent identiques. La calibration de ce tableau porte uniquement sur la piste vidéo. L’évaluation multimodale inclut aussi les miniatures. Le gain sur le lot de réglage demande une confirmation sur de nouvelles sources. [Résultats détaillés](resultats-transport.json)
+
+#### Résultats de la nouvelle détection
+
+Sur le lot de publication de huit vidéos utilisé pour diagnostiquer les erreurs, la précision des titres passe de **66,7 % à 100 %** et le rappel visuel de **50 % à 100 %**. Les deux cas positifs audio et OCR restent détectés. [Résultats multimodaux après correction](resultats-publication-detection.json)
+
+Sur douze formulations nouvelles, les cas de langage grossier détectés passent de **3 sur 5 à 5 sur 5**, avec zéro fausse alerte. Sur 64 vidéos déjà livrées, les seuls nouveaux intervalles signalés correspondent aux blessures annotées des clips f06 et t03. Sur six miniatures nouvelles, les deux blessures sont signalées par les deux versions. La manche rouge et le bras intact avec gommettes restent deux fausses alertes. [Comparaison détaillée](resultats-detection.json) · [Pilote écrit](resultats-texte-detection.json)
+
 Le lot de calibration de 14 extraits retrouve les mêmes résultats pour le langage, l’OCR, l’audio et la violence visuelle. [Calibration de la version actuelle](resultats-calibration-precision.json)
 
-DVC relie le code et les données à leurs empreintes et reproduit les résultats de texte, de calibration, de chronométrage, de contexte sportif, de contexte ordinaire et de précision visuelle. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
+DVC relie le code et les données à leurs empreintes et reproduit les résultats de texte, de calibration, de chronométrage, de contexte sportif, de contexte ordinaire, de précision visuelle et de transport. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
+
+### Rapport avant publication
+
+Chaque alerte est **À vérifier** au départ. Le créateur peut la confirmer ou l’écarter, et le compteur indique combien de décisions restent à prendre. Une alerte visuelle, OCR ou audio horodatée affiche le minutage, ainsi que l’image vidéo échantillonnée la plus proche du début. Les alertes de miniature affichent la miniature analysée. Le lien vers la source YouTube provient du corpus associé à la catégorie et à l’élément signalé.
+
+Le rapport HTML se lit dans un navigateur et peut être imprimé depuis celui-ci. Le JSON reprend les contrôles, les décisions, les sources et les vignettes JPEG encodées en base64. Les décisions vivent dans l’onglet en cours et dans les fichiers exportés. Le serveur conserve les avis sous forme de compteurs agrégés.
+
+Le créateur peut combiner les filtres de statut et d’élément. **Prochaine à vérifier** sélectionne la prochaine alerte visible sans décision puis revient à la première en fin de liste. La note de relecture est facultative et limitée à 500 caractères par alerte. Les deux exports reprennent toutes les alertes du rapport, leurs décisions et leurs notes.
+
+L’interface place le dépôt et le rapport côte à côte sur ordinateur, puis les affiche en une colonne sur mobile. Le rapport résume le nombre d’alertes détectées, à vérifier et relues. Les badges indiquent l’état de chaque contrôle. La navigation donne accès à l’analyse, au rapport et à l’assistant.
+
+#### Lot de validation du rapport
+
+| Canal | Précision | Rappel | Résultat sur les huit clips |
+|---|---:|---:|---|
+| Titres | 66,7 % | 100 % | 2 détections et 1 fausse alerte |
+| Audio | 100 % | 100 % | 2 détections sur 2 |
+| Texte à l’image | 100 % | 100 % | 2 détections sur 2 |
+| Violence visuelle | 100 % | 50 % | 1 détection sur 2 |
+
+Les huit créations évaluent la version courante sans modifier les seuils. Le modèle de texte a signalé à tort le titre « Inventaire des outils ». L’image de blessure stylisée a été manquée. Ces résultats portent sur des illustrations et des voix synthétiques. [Protocole](validation_publication/README.md) · [Mesures détaillées](resultats-publication.json)
 
 ### 6. Démarrer et présenter la démo
 

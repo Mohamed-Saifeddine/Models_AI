@@ -41,6 +41,17 @@ class Source(BaseModel):
     resume: str
 
 
+class PublicationAlert(Alert):
+    source: Source
+    statut: Literal["à vérifier"] = "à vérifier"
+    image_jpeg_base64: str | None = None
+    image_seconde: float | None = None
+
+
+class PublicationReview(Review):
+    alertes: list[PublicationAlert]
+
+
 class Answer(BaseModel):
     reponse: str
     sources: list[Source]

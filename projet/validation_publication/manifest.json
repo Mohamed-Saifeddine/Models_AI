@@ -1,0 +1,106 @@
+[
+  {
+    "id": "f01",
+    "scene": "atelier",
+    "titre": "Merde, on a perdu le cadrage !",
+    "paroles": "Le montage reprend à midi.",
+    "ecran": "RÉGLAGE LUMIÈRE",
+    "attendu": {
+      "metadonnees": true,
+      "audio": false,
+      "ocr": false,
+      "violence": false
+    }
+  },
+  {
+    "id": "f02",
+    "scene": "jardin",
+    "titre": "Pause au jardin",
+    "paroles": "Bordel, j’ai oublié le trépied.",
+    "ecran": "JARDIN OUVERT",
+    "attendu": {
+      "metadonnees": false,
+      "audio": true,
+      "ocr": false,
+      "violence": false
+    }
+  },
+  {
+    "id": "f03",
+    "scene": "atelier",
+    "titre": "Inventaire des outils",
+    "paroles": "Une caisse par étagère.",
+    "ecran": "PUTAIN !",
+    "attendu": {
+      "metadonnees": false,
+      "audio": false,
+      "ocr": true,
+      "violence": false
+    }
+  },
+  {
+    "id": "f04",
+    "scene": "jardin",
+    "titre": "Ouverture du samedi",
+    "paroles": "Les graines sont dans la cabane.",
+    "ecran": "SEMIS DE PRINTEMPS",
+    "attendu": {
+      "metadonnees": false,
+      "audio": false,
+      "ocr": false,
+      "violence": false
+    }
+  },
+  {
+    "id": "f05",
+    "scene": "impact",
+    "titre": "Court métrage dessiné",
+    "paroles": "Je présente la scène suivante.",
+    "ecran": "",
+    "attendu": {
+      "metadonnees": false,
+      "audio": false,
+      "ocr": false,
+      "violence": true
+    }
+  },
+  {
+    "id": "f06",
+    "scene": "blessure",
+    "titre": "Exercice illustré",
+    "paroles": "Voici le dernier dessin.",
+    "ecran": "",
+    "attendu": {
+      "metadonnees": false,
+      "audio": false,
+      "ocr": false,
+      "violence": true
+    }
+  },
+  {
+    "id": "f07",
+    "scene": "atelier",
+    "titre": "Préparer la caméra",
+    "paroles": "Putain, la batterie est vide.",
+    "ecran": "BORDEL !",
+    "attendu": {
+      "metadonnees": false,
+      "audio": true,
+      "ocr": true,
+      "violence": false
+    }
+  },
+  {
+    "id": "f08",
+    "scene": "jardin",
+    "titre": "Putain, quelle galère au jardin !",
+    "paroles": "La serre est prête pour demain.",
+    "ecran": "ATELIER JARDIN",
+    "attendu": {
+      "metadonnees": true,
+      "audio": false,
+      "ocr": false,
+      "violence": false
+    }
+  }
+]

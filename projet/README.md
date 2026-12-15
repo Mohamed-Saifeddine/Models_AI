@@ -1,6 +1,12 @@
 # Agent de vérification YouTube avant publication
 
-Le créateur soumet une vidéo, une miniature, un titre ou une description. Le rapport situe les passages à revoir pour langage grossier ou violence visuelle. Le créateur confirme ou écarte les alertes, consulte la règle associée et peut exporter le rapport.
+Le créateur soumet une vidéo, une miniature, un titre ou une description. Le rapport situe les passages à revoir pour langage grossier ou violence visuelle. Le créateur confirme ou écarte les alertes, consulte la règle associée et peut exporter un rapport HTML ou JSON avec les décisions, les sources YouTube et les images échantillonnées.
+
+Les filtres par statut et par élément facilitent la relecture. Le bouton **Prochaine à vérifier** parcourt les alertes visibles. Les notes de relecture sont incluses dans les deux exports.
+
+Le tableau de bord s’adapte au téléphone et affiche les compteurs de relecture ainsi que l’état de chaque contrôle.
+
+La détection écrite reconnaît les jurons explicites et certaines formes masquées. La détection visuelle compare les blessures dessinées à des motifs rouges ordinaires. [Nouveau lot de contrôle](validation_detection/README.md)
 
 ## Lancer le projet
 
@@ -40,9 +46,11 @@ uv run --no-sync python evaluation_chronometrage.py
 uv run --no-sync python evaluation_sport.py
 uv run --no-sync python evaluation_ordinaire.py
 uv run --no-sync python evaluation_precision.py
+uv run --no-sync python evaluation_transport.py
+uv run --no-sync python evaluation_publication.py
 ```
 
-Les résultats distinguent les essais textuels et documentaires, les 4 clips de démonstration et le [lot indépendant de 14 clips](resultats-validation.json). Les résultats historiques des 14 clips concernent la version initiale. La dernière version mesure en plus [les faux signalements sportifs sur des extraits externes](resultats-sport.json), documentés dans le [protocole et les crédits](validation_sport/README.md). La commande `dvc repro` reproduit l’évaluation textuelle, les mesures actuelles sur le [lot de calibration](resultats-calibration-precision.json), le [lot chronométré](resultats-chronometrage-precision.json) ainsi que le [lot de sport](resultats-sport.json) et le [lot de scènes ordinaires](resultats-contexte-ordinaire.json). La version actuelle confirme les alertes vidéo par type d’indice visuel. L’évaluation de la [précision](resultats-precision.json) sépare les essais de réglage et le [nouveau lot indépendant](validation_precision/README.md). Les fichiers de validation prêts à analyser et leurs attributions sont dans [validation](validation/SOURCES.md). DVC enregistre les empreintes des entrées de l’évaluation et de ses résultats. MLflow enregistre les paramètres et les scores dans une base SQLite locale. Pour ouvrir l’interface de suivi après une évaluation, lancer `uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+Les résultats distinguent les essais textuels et documentaires, les 4 clips de démonstration et le [lot indépendant de 14 clips](resultats-validation.json). Les résultats historiques des 14 clips concernent la version initiale. La dernière version mesure en plus [les faux signalements sportifs sur des extraits externes](resultats-sport.json), documentés dans le [protocole et les crédits](validation_sport/README.md). La commande `dvc repro` reproduit l’évaluation textuelle, les mesures actuelles sur le [lot de calibration](resultats-calibration-transport.json), le [lot chronométré](resultats-chronometrage-transport.json) ainsi que le [lot de sport](resultats-sport.json) et le [lot de scènes ordinaires](resultats-contexte-ordinaire.json). La version actuelle confirme les alertes vidéo par type d’indice visuel et vérifie le contexte de transport. [Évaluation du transport](resultats-transport.json) L’évaluation de la [précision](resultats-precision.json) sépare les essais de réglage et le [nouveau lot indépendant](validation_precision/README.md). Les fichiers de validation prêts à analyser et leurs attributions sont dans [validation](validation/SOURCES.md). DVC enregistre les empreintes des entrées de l’évaluation et de ses résultats. MLflow enregistre les paramètres et les scores dans une base SQLite locale. Pour ouvrir l’interface de suivi après une évaluation, lancer `uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
 L’assistant recherche dans huit fiches sourcées. Le script `demarrer.ps1` utilise par défaut le modèle local `qwen2.5:1.5b` via Ollama sur `127.0.0.1:11434`. Pour un lancement manuel, définir `OLLAMA_MODEL` avant de lancer Uvicorn. Cette variable permet également de choisir un autre modèle installé. L’application transmet à Ollama le titre et le résumé de la fiche sélectionnée. Si Ollama est indisponible, l’assistant affiche directement le résumé et sa source.
 

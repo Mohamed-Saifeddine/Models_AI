@@ -1,4 +1,5 @@
 import math
+from base64 import b64decode
 from io import BytesIO
 
 import pytest
@@ -45,6 +46,9 @@ def test_text_report(client):
     assert response.status_code == 200
     alert = response.json()["alertes"][0]
     assert (alert["categorie"], alert["element"], alert["debut_s"]) == ("langage_grossier", "titre", None)
+    assert alert["statut"] == "à vérifier"
+    assert alert["source"]["id"] == "langage-titre"
+    assert alert["image_jpeg_base64"] is None
     assert response.headers["Cache-Control"] == "no-store"
     assert not analyze(client, "Bienvenue à la réunion.").json()["alertes"]
 
@@ -75,6 +79,11 @@ def test_image_and_audio_report(client, monkeypatch):
     assert response.status_code == 200
     alerts = response.json()["alertes"]
     assert len(alerts) == 5
+    visual, = [alert for alert in alerts if alert["categorie"] == "violence_visuelle" and alert["element"] == "image_vidéo"]
+    assert visual["source"]["id"] == "violence-contexte"
+    assert visual["image_seconde"] == 2.0
+    with Image.open(BytesIO(b64decode(visual["image_jpeg_base64"]))) as preview:
+        assert preview.format == "JPEG"
     assert any((alert["element"], alert["debut_s"], alert["fin_s"]) == ("audio", 1.0, 1.7) for alert in alerts)
     assert any((alert["categorie"], alert["debut_s"], alert["fin_s"]) == ("violence_visuelle", 2.0, 6.0)
                for alert in alerts)
@@ -123,3 +132,10 @@ def test_uncertain_ordinary_context_keeps_alert_and_adds_hint(client, monkeypatc
     alert, = report["alertes"]
     assert (alert["categorie"], alert["contexte"]) == ("violence_visuelle", "ordinaire_possible")
     assert alert["score"] == 0.94
+
+
+def test_written_alerts_distinguish_masked_profanity_from_inventory(client):
+    assert not analyze(client, "Inventaire des outils").json()["alertes"]
+    for title in ("M#rde, on a envoyé la mauvaise version.", "Quel b•rdel !", "P_tain !"):
+        alerts = analyze(client, title).json()["alertes"]
+        assert any(alert["element"] == "titre" for alert in alerts)

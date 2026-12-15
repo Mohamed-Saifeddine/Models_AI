@@ -10,12 +10,18 @@ from sklearn.pipeline import make_pipeline
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "donnees"
 TEXT_THRESHOLD = 0.56
+WRITTEN_THRESHOLD = 0.62
 AUDIO_THRESHOLD = 0.74
 EXPLICIT_SPEECH = re.compile(
     r"\b(?:bordel|merde|putain|saloperie|chi(?:er|ant|ante|ants|antes)|"
     r"conneries?|encul(?:é|ée|és|ées)|connard(?:s)?|connasse(?:s)?|"
     r"emmerd(?:e|es|er|ant|ante|ement)s?)\b",
     re.IGNORECASE,
+)
+
+
+MASKED_PROFANITY = re.compile(
+    r"(?:\bm[\*#•_]rde\b|\bp[\*#•_]tain\b|\bb[\*#•_]rdel\b)", re.IGNORECASE,
 )
 
 
@@ -36,6 +42,14 @@ def text_model():
 
 def text_scores(texts):
     return text_model().predict_proba(texts)[:, 1] if texts else []
+
+
+def written_scores(texts):
+    scores = text_scores(texts)
+    return [
+        1.0 if EXPLICIT_SPEECH.search(text) or MASKED_PROFANITY.search(text) else float(score)
+        for text, score in zip(texts, scores, strict=True)
+    ]
 
 
 def audio_alert_candidates(segments):

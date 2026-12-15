@@ -10,28 +10,36 @@
 <body>
   <header class="top">
     <div class="wrap masthead">
-      <span class="brand">Revue vidéo</span>
+      <span class="brand"><span class="brand-mark" aria-hidden="true">▶</span> Revue vidéo</span>
+      <nav class="top-nav" aria-label="Navigation de la page">
+        <a href="#upload-heading">Analyse</a>
+        <a href="#report-heading">Rapport</a>
+        <a href="#assistant-heading">Assistant</a>
+      </nav>
       <a href="/docs">Documentation API <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="wrap introduction">
-      <h1>Vérification avant<br>publication YouTube</h1>
-      <p>Repérez le langage grossier et les images potentiellement violentes. Examinez les passages signalés et les règles associées.</p>
     </div>
   </header>
   <main class="wrap">
+    <div class="introduction">
+      <h1>Vérification avant publication</h1>
+      <p>Analyse une vidéo YouTube et retrouve les passages à examiner avant de publier.</p>
+    </div>
     <form id="access" class="access">
       <div class="access-info">
         <label for="api-key">Clé d’accès</label>
         <span id="access-status" class="secondary" role="status">Saisissez la clé du serveur pour analyser.</span>
       </div>
       <div class="access-actions">
-        <input id="api-key" name="api-key" type="password" autocomplete="off" minlength="16" required>
+        <input id="api-key" name="api-key" type="password" placeholder="Clé du serveur" autocomplete="off" minlength="16" required>
         <button type="submit" class="outline">Connecter</button>
       </div>
     </form>
     <div class="workspace">
       <section class="panel" aria-labelledby="upload-heading">
-        <h2 id="upload-heading">Vidéo et métadonnées</h2>
+        <div class="section-heading">
+          <span class="section-icon" aria-hidden="true">↑</span>
+          <h2 id="upload-heading">Contenu à analyser</h2>
+        </div>
         <form id="upload">
           <div class="file-field">
             <label for="video">Vidéo</label>
@@ -45,9 +53,9 @@
             <small id="thumbnail-help">PNG, JPEG ou WebP · 5 Mio maximum</small>
           </div>
           <label for="title">Titre</label>
-          <input id="title" name="titre" maxlength="200">
+          <input id="title" name="titre" maxlength="200" placeholder="Titre de la vidéo">
           <label for="description">Description</label>
-          <textarea id="description" name="description" maxlength="3000" rows="3"></textarea>
+          <textarea id="description" name="description" maxlength="3000" rows="3" placeholder="Description de la vidéo"></textarea>
           <div class="form-actions">
             <button class="primary" id="analyze" type="submit">Analyser</button>
             <button class="outline" id="example" type="button">Exemple texte</button>
@@ -58,15 +66,58 @@
       <div class="right">
         <section class="panel" aria-labelledby="report-heading">
           <div class="panel-heading">
-            <h2 id="report-heading">Rapport</h2>
-            <button type="button" id="export" class="outline" hidden>Exporter JSON</button>
+            <div class="section-heading">
+              <span class="section-icon" aria-hidden="true">≡</span>
+              <h2 id="report-heading">Rapport</h2>
+            </div>
+            <div class="report-actions">
+              <button type="button" id="export-html" class="outline" hidden>Exporter le rapport</button>
+              <button type="button" id="export" class="outline" hidden>JSON</button>
+            </div>
           </div>
-          <p class="secondary" id="summary">Lancez une analyse pour afficher les contrôles et les alertes.</p>
+          <div id="report-empty" class="report-empty">
+            <span class="empty-icon" aria-hidden="true"><span></span></span>
+            <p id="report-empty-title">Aucune analyse pour le moment</p>
+            <p class="secondary" id="report-empty-detail">Ajoute un fichier ou du texte, puis lance l’analyse.</p>
+          </div>
+          <dl id="report-metrics" class="report-metrics" hidden>
+            <div><dt>Alertes</dt><dd id="alert-total">0</dd></div>
+            <div><dt>À vérifier</dt><dd id="alert-pending">0</dd></div>
+            <div><dt>Relues</dt><dd id="alert-reviewed">0</dd></div>
+          </dl>
+          <p class="secondary" id="summary" aria-live="polite" hidden></p>
           <ul id="checks" class="checks" hidden></ul>
+          <div id="review-tools" class="review-tools" hidden>
+            <div>
+              <label for="filter-status">Statut</label>
+              <select id="filter-status">
+                <option value="">Tous les statuts</option>
+                <option value="à vérifier">À vérifier</option>
+                <option value="confirmée">Confirmées</option>
+                <option value="écartée">Écartées</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-element">Élément</label>
+              <select id="filter-element">
+                <option value="">Tous les éléments</option>
+                <option value="titre">Titre</option>
+                <option value="description">Description</option>
+                <option value="miniature">Miniature</option>
+                <option value="image_vidéo">Image vidéo</option>
+                <option value="audio">Audio</option>
+              </select>
+            </div>
+            <button type="button" id="next-alert" class="outline">Prochaine à vérifier</button>
+          </div>
+          <p id="filtered-alerts" class="secondary" role="status" hidden></p>
           <ul id="alerts" class="alerts" hidden></ul>
         </section>
         <section class="panel" id="assistant" aria-labelledby="assistant-heading">
-          <h2 id="assistant-heading">Assistant documentaire</h2>
+          <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">?</span>
+            <h2 id="assistant-heading">Assistant documentaire</h2>
+          </div>
           <form id="ask">
             <label for="question">Question sur les règles YouTube</label>
             <div class="ask-row">

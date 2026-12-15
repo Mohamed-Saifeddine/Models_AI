@@ -21,7 +21,7 @@ def analyze(lot, row):
     evidence = media.vision_evidence([image for _, image in frames])
     result = {"id": row["id"], "classe": row["label"], "source": row["source"]}
     for name, confirm in (("avant", False), ("apres", True)):
-        alerts = visual_alerts(images, evidence, duration, require_confirmation=confirm)
+        alerts = visual_alerts(images, evidence, duration, require_confirmation=confirm, check_transport=False, check_illustrated_injury=False)
         result[name] = [[alert.debut_s, alert.fin_s] for alert in alerts]
     return result
 

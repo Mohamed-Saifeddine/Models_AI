@@ -19,7 +19,7 @@ from starlette.staticfiles import StaticFiles
 from .assistant import answer
 from .media import InvalidMedia
 from .review import review
-from .schemas import Answer, Feedback, Question, Review
+from .schemas import Answer, Feedback, PublicationReview, Question
 from .text_model import ROOT
 
 MAX_UPLOAD = 30 * 1024 * 1024
@@ -69,7 +69,7 @@ async def response_headers(request, call_next):
     if request.url.path == "/":
         response.headers["Content-Security-Policy"] = (
             "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
-            "form-action 'self'; media-src 'self' blob:"
+            "form-action 'self'; media-src 'self' blob:; img-src 'self' data:"
         )
     return response
 
@@ -122,7 +122,7 @@ UPLOAD_SCHEMA = {
 }
 
 
-@app.post("/api/analyser", response_model=Review, dependencies=auth, openapi_extra=UPLOAD_SCHEMA)
+@app.post("/api/analyser", response_model=PublicationReview, dependencies=auth, openapi_extra=UPLOAD_SCHEMA)
 async def analyze(request: Request):
     size = content_length(request)
     if size is None:
@@ -151,7 +151,7 @@ async def analyze(request: Request):
                 )
                 if not any((title, description, video, thumbnail)):
                     raise HTTPException(422, "Ajoutez un titre, une description ou un fichier.")
-                result = await run_in_threadpool(review, title, description, video, thumbnail)
+                result = await run_in_threadpool(review, title, description, video, thumbnail, publication=True)
         with metric_lock:
             counts["analyses"] += 1
             counts["alertes"] += len(result.alertes)

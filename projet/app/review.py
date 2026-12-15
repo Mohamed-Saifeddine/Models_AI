@@ -1,23 +1,33 @@
 import logging
+from base64 import b64encode
+from io import BytesIO
+
+from .assistant import alert_source
 
 from . import media
-from .schemas import Alert, Check, Review
-from .text_model import TEXT_THRESHOLD, audio_alert_candidates, text_scores
+from .schemas import Alert, Check, PublicationAlert, PublicationReview, Review
+from .text_model import WRITTEN_THRESHOLD, audio_alert_candidates, written_scores
 
 LOGGER = logging.getLogger(__name__)
 VISUAL_EVIDENCE = "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
 
 
-def visual_alerts(images, evidence, duration, *, require_confirmation=True):
+def visual_alerts(images, evidence, duration, *, require_confirmation=True, check_transport=True,
+                  check_illustrated_injury=True):
     start = last = None
     peak = 0.0
     ordinary_context = False
     confirmed = False
-    confirmations = media.confirm_visual_frames(images, evidence)
+    confirmations = media.confirm_visual_frames(images, evidence, check_transport=check_transport)
     for (element, timestamp, _), entry, corroborated in zip(images, evidence, confirmations, strict=True):
-        score = entry.sport
+        illustrated_injury = (
+            check_illustrated_injury and not entry.transport_dominant
+            and entry.illustrated_injury >= media.VISION_THRESHOLD
+        )
+        score = max(entry.sport, entry.illustrated_injury) if illustrated_injury else entry.sport
+        corroborated = corroborated or illustrated_injury
         match = score >= media.VISION_THRESHOLD
-        ordinary_frame = entry.ordinary < media.VISION_THRESHOLD
+        ordinary_frame = not illustrated_injury and entry.ordinary < media.VISION_THRESHOLD
         if element == "miniature":
             if match:
                 yield Alert(categorie="violence_visuelle", element=element,
@@ -48,7 +58,30 @@ def visual_interval(start, end, score, ordinary_context):
                  contexte="ordinaire_possible" if ordinary_context else None)
 
 
-def review(title, description, video_path, thumbnail_path, *, audio_trace=None):
+def publication_alerts(alerts, images):
+    thumbnails = [image for element, _, image in images if element == "miniature"]
+    frames = [(second, image) for element, second, image in images if element == "image_vidéo"]
+    encoded = {}
+    for alert in alerts:
+        timestamp = picture = None
+        if alert.element == "miniature" and thumbnails:
+            picture = thumbnails[0]
+        elif alert.debut_s is not None and frames:
+            timestamp, picture = min(frames, key=lambda sample: abs(sample[0] - alert.debut_s))
+        if picture is not None and timestamp not in encoded:
+            thumbnail = picture.copy()
+            thumbnail.thumbnail((320, 180))
+            with BytesIO() as buffer:
+                thumbnail.save(buffer, format="JPEG", quality=65)
+                encoded[timestamp] = b64encode(buffer.getvalue()).decode("ascii")
+        yield PublicationAlert(
+            **alert.model_dump(), source=alert_source(alert.categorie, alert.element),
+            image_jpeg_base64=encoded.get(timestamp) if picture is not None else None,
+            image_seconde=timestamp,
+        )
+
+
+def review(title, description, video_path, thumbnail_path, *, audio_trace=None, publication=False):
     inputs = [
         (element, text, None, None)
         for element, text in (("titre", title), ("description", description))
@@ -108,11 +141,14 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None):
         note = "Le MP4 ne contient pas de piste audio." if video_path else None
         checks.append(Check(nom="Paroles", statut="non_fourni", note=note))
 
-    for (element, text, start, end), score in zip(inputs, text_scores([row[1] for row in inputs]), strict=True):
-        if score >= TEXT_THRESHOLD:
+    for (element, text, start, end), score in zip(inputs, written_scores([row[1] for row in inputs]), strict=True):
+        if score >= WRITTEN_THRESHOLD:
             alerts.append(Alert(
                 categorie="langage_grossier", element=element, debut_s=start, fin_s=end,
                 score=round(float(score), 3), preuve=text[:500],
             ))
     alerts.sort(key=lambda alert: (alert.debut_s is not None, alert.debut_s or 0, alert.categorie))
-    return Review(alertes=alerts, controles=checks, duree_s=round(duration, 2) if duration else None)
+    duration = round(duration, 2) if duration else None
+    if publication:
+        return PublicationReview(alertes=list(publication_alerts(alerts, images)), controles=checks, duree_s=duration)
+    return Review(alertes=alerts, controles=checks, duree_s=duration)

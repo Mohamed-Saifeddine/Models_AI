@@ -9,7 +9,7 @@ from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 from app.assistant import answer
 from app.review import review
-from app.text_model import DATA, ROOT, TEXT_THRESHOLD, read_examples, text_scores
+from app.text_model import DATA, ROOT, WRITTEN_THRESHOLD, read_examples, written_scores
 from baseline_text import KEYWORDS
 
 
@@ -93,7 +93,7 @@ def main():
     examples = read_examples(test)
     targets = [row["a_signaler"] for row in examples]
     texts = [row["texte"] for row in examples]
-    predictions = [bool(score >= TEXT_THRESHOLD) for score in text_scores(texts)]
+    predictions = [bool(score >= WRITTEN_THRESHOLD) for score in written_scores(texts)]
     questions = json.loads((DATA / "questions.json").read_text(encoding="utf-8"))
     source_checks = []
     for item in questions:
@@ -106,7 +106,7 @@ def main():
         "provenance": "Exemples originaux fictifs et questions de référence du projet",
         "texte": {
             "exemples_entrainement": len(read_examples(train)), "exemples_test": len(examples),
-            "seuil": TEXT_THRESHOLD,
+            "seuil": WRITTEN_THRESHOLD,
             "reference_mots_cles": metrics(targets, [bool(KEYWORDS.search(text)) for text in texts]),
             "classificateur": metrics(targets, predictions),
             "erreurs": [row["id"] for row, found in zip(examples, predictions, strict=True) if row["a_signaler"] != found],
@@ -131,7 +131,7 @@ def main():
         mlflow.set_tracking_uri(f"sqlite:///{(ROOT / 'mlflow.db').as_posix()}")
         mlflow.set_experiment("verification-youtube")
         with mlflow.start_run():
-            mlflow.log_params({"seuil_texte": TEXT_THRESHOLD, "exemples_test": len(examples),
+            mlflow.log_params({"seuil_texte": WRITTEN_THRESHOLD, "exemples_test": len(examples),
                                "sha256_entrainement": results["texte"]["sha256_entrainement"]})
             if "medias" in results:
                 mlflow.log_param("sha256_manifeste_media", results["medias"]["sha256_manifeste"])

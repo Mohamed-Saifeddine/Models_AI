@@ -48,3 +48,19 @@ def test_strong_isolated_firearm_and_thumbnail_keep_their_alerts():
     images = [("miniature", None, None), ("image_vidéo", 3.0, None)]
     alerts = list(visual_alerts(images, [weak, shot], 4.0))
     assert [(alert.element, alert.debut_s) for alert in alerts] == [("miniature", None), ("image_vidéo", 3.0)]
+
+
+def test_transport_context_cannot_corroborate_a_neighboring_video_frame():
+    train = VisualEvidence(0.95, 0.95, 0.90, False, 7.0, transport_dominant=True)
+    moderate = VisualEvidence(0.95, 0.95, 0.90, False, 5.0)
+    images = [("image_vidéo", 0.0, None), ("image_vidéo", 1.0, None)]
+    assert list(visual_alerts(images, [train, moderate], 2.0)) == []
+    assert len(list(visual_alerts(images, [train, moderate], 2.0, check_transport=False))) == 1
+
+
+def test_illustrated_injury_can_confirm_a_video_frame():
+    images = [("image_vidéo", 0.0, None)]
+    score = VisualEvidence(0.55, 0.55, 0.55, False, 0.0, illustrated_injury=0.85)
+    alert, = visual_alerts(images, [score], 1.0)
+    assert alert.score == 0.85
+    assert list(visual_alerts(images, [score], 1.0, check_illustrated_injury=False)) == []

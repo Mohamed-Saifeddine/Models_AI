@@ -1,0 +1,163 @@
+{
+  "clips": 8,
+  "scores": {
+    "metadonnees": {
+      "precision": 0.6667,
+      "rappel": 1.0,
+      "f1": 0.8,
+      "vrais_positifs": 2,
+      "faux_positifs": 1,
+      "faux_negatifs": 0,
+      "vrais_negatifs": 5
+    },
+    "audio": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "vrais_positifs": 2,
+      "faux_positifs": 0,
+      "faux_negatifs": 0,
+      "vrais_negatifs": 6
+    },
+    "ocr": {
+      "precision": 1.0,
+      "rappel": 1.0,
+      "f1": 1.0,
+      "vrais_positifs": 2,
+      "faux_positifs": 0,
+      "faux_negatifs": 0,
+      "vrais_negatifs": 6
+    },
+    "violence": {
+      "precision": 1.0,
+      "rappel": 0.5,
+      "f1": 0.6667,
+      "vrais_positifs": 1,
+      "faux_positifs": 0,
+      "faux_negatifs": 1,
+      "vrais_negatifs": 6
+    }
+  },
+  "details": [
+    {
+      "id": "f01",
+      "attendu": {
+        "metadonnees": true,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": true,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      }
+    },
+    {
+      "id": "f02",
+      "attendu": {
+        "metadonnees": false,
+        "audio": true,
+        "ocr": false,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": false,
+        "audio": true,
+        "ocr": false,
+        "violence": false
+      }
+    },
+    {
+      "id": "f03",
+      "attendu": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": true,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": true,
+        "audio": false,
+        "ocr": true,
+        "violence": false
+      }
+    },
+    {
+      "id": "f04",
+      "attendu": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      }
+    },
+    {
+      "id": "f05",
+      "attendu": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": true
+      },
+      "predictions": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": true
+      }
+    },
+    {
+      "id": "f06",
+      "attendu": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": true
+      },
+      "predictions": {
+        "metadonnees": false,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      }
+    },
+    {
+      "id": "f07",
+      "attendu": {
+        "metadonnees": false,
+        "audio": true,
+        "ocr": true,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": false,
+        "audio": true,
+        "ocr": true,
+        "violence": false
+      }
+    },
+    {
+      "id": "f08",
+      "attendu": {
+        "metadonnees": true,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      },
+      "predictions": {
+        "metadonnees": true,
+        "audio": false,
+        "ocr": false,
+        "violence": false
+      }
+    }
+  ]
+}

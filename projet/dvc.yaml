@@ -15,7 +15,7 @@ stages:
       - resultats.json:
           cache: false
   calibration:
-    cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-precision.json
+    cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-transport.json
     deps:
       - app/assistant.py
       - app/media.py
@@ -33,10 +33,10 @@ stages:
       - validation/sha256.json
       - uv.lock
     metrics:
-      - resultats-calibration-precision.json:
+      - resultats-calibration-transport.json:
           cache: false
   chronometrage:
-    cmd: python evaluation_chronometrage.py --output resultats-chronometrage-precision.json
+    cmd: python evaluation_chronometrage.py --output resultats-chronometrage-transport.json
     deps:
       - app/media.py
       - app/review.py
@@ -48,7 +48,7 @@ stages:
       - chronometrage/medias
       - uv.lock
     metrics:
-      - resultats-chronometrage-precision.json:
+      - resultats-chronometrage-transport.json:
           cache: false
   controle_sport:
     cmd: python evaluation_sport.py
@@ -99,4 +99,73 @@ stages:
       - uv.lock
     metrics:
       - resultats-precision.json:
+          cache: false
+  controle_transport:
+    cmd: python evaluation_transport.py
+    deps:
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - evaluation_transport.py
+      - evaluation_sport.py
+      - validation_precision/manifest.json
+      - validation_precision/medias
+      - validation_ordinaire/manifest.json
+      - validation_ordinaire/medias
+      - validation_sport/manifest.json
+      - validation_sport/medias
+      - chronometrage/annotations.json
+      - chronometrage/medias
+      - validation/manifest.json
+      - validation/medias
+      - uv.lock
+    metrics:
+      - resultats-transport.json:
+          cache: false
+  controle_publication:
+    cmd: python evaluation_publication.py --output resultats-publication-detection.json
+    deps:
+      - app/assistant.py
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - donnees/entrainement-texte.jsonl
+      - donnees/politiques.json
+      - evaluation.py
+      - evaluation_publication.py
+      - validation_publication/manifest.json
+      - validation_publication/medias
+      - validation_publication/sha256.json
+      - uv.lock
+    metrics:
+      - resultats-publication-detection.json:
+          cache: false
+  controle_detection:
+    cmd: python evaluation_detection.py
+    deps:
+      - app/assistant.py
+      - app/media.py
+      - app/review.py
+      - app/schemas.py
+      - app/text_model.py
+      - evaluation.py
+      - evaluation_detection.py
+      - donnees/entrainement-texte.jsonl
+      - demo/altercation.mp4
+      - demo/blessure.mp4
+      - demo/langage.mp4
+      - demo/neutre.mp4
+      - validation_publication/medias
+      - validation_detection/manifest.json
+      - validation_detection/images
+      - validation/medias
+      - validation_ordinaire/medias
+      - validation_precision/medias
+      - validation_sport/medias
+      - chronometrage/medias
+      - uv.lock
+    metrics:
+      - resultats-detection.json:
           cache: false
