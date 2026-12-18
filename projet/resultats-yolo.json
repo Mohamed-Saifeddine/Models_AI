@@ -1,0 +1,118 @@
+{
+  "modele": "yolox_s.onnx",
+  "sha256_modele": "c5c2d13e59ae883e6af3b45daea64af4833a4951c92d116ec270d9ddbe998063",
+  "seuil_confiance": 0.35,
+  "images": 6,
+  "scores": {
+    "couteau": {
+      "precision": 1.0,
+      "rappel": 0.6667,
+      "f1": 0.8,
+      "vrais_positifs": 2,
+      "faux_positifs": 0,
+      "faux_negatifs": 1,
+      "vrais_negatifs": 3
+    },
+    "ciseaux": {
+      "precision": 0.5,
+      "rappel": 1.0,
+      "f1": 0.6667,
+      "vrais_positifs": 1,
+      "faux_positifs": 1,
+      "faux_negatifs": 0,
+      "vrais_negatifs": 4
+    },
+    "objet_cible": {
+      "precision": 1.0,
+      "rappel": 0.75,
+      "f1": 0.8571,
+      "vrais_positifs": 3,
+      "faux_positifs": 0,
+      "faux_negatifs": 1,
+      "vrais_negatifs": 2
+    }
+  },
+  "details": [
+    {
+      "id": "couteau",
+      "attendu": [
+        "couteau"
+      ],
+      "detections": [
+        {
+          "classe": "ciseaux",
+          "score": 0.698,
+          "cadre": [
+            0.021085412800312044,
+            0.04912341213965601,
+            0.9545342996716499,
+            0.9482586054838905
+          ]
+        },
+        {
+          "classe": "couteau",
+          "score": 0.558,
+          "cadre": [
+            0.013492105901241303,
+            0.05277642242668211,
+            0.9564412102103234,
+            0.9372588253760523
+          ]
+        }
+      ]
+    },
+    {
+      "id": "couteau2",
+      "attendu": [
+        "couteau"
+      ],
+      "detections": [
+        {
+          "classe": "couteau",
+          "score": 0.631,
+          "cadre": [
+            0.083186674118042,
+            0.06845347385428907,
+            0.9649844646453858,
+            0.8583113673711075
+          ]
+        }
+      ]
+    },
+    {
+      "id": "couteau3",
+      "attendu": [
+        "couteau"
+      ],
+      "detections": []
+    },
+    {
+      "id": "ciseaux",
+      "attendu": [
+        "ciseaux"
+      ],
+      "detections": [
+        {
+          "classe": "ciseaux",
+          "score": 0.959,
+          "cadre": [
+            0.06697195172309875,
+            0.1724421162625928,
+            0.9154298603534698,
+            0.8238297148700401
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formes",
+      "attendu": [],
+      "detections": []
+    },
+    {
+      "id": "paysage",
+      "attendu": [],
+      "detections": []
+    }
+  ]
+}

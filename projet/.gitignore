@@ -7,3 +7,5 @@ mlflow.db
 mlflow.db-*
 demo/*.mp4
 demo/*.png
+
+stockage/

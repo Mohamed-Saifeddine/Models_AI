@@ -61,7 +61,10 @@ def evaluate(legacy_root=None):
     if legacy_root:
         sys.path.insert(0, str(legacy_root))
     from app import media, text_model
-    from app.review import review
+    if legacy_root:
+        from app.review import review
+    else:
+        from app.evaluation_worker import review_for_evaluation as review
 
     if legacy_root:
         # Reuse the transcription already computed by the legacy analysis.

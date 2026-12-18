@@ -1,14 +1,18 @@
+import hashlib
 import json
 import re
 from functools import lru_cache
 from pathlib import Path
 
+import sklearn
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "donnees"
+TEXT_MODEL_PATH = ROOT / "modeles" / "texte.joblib"
+TEXT_MODEL_METADATA = ROOT / "modeles" / "texte.json"
 TEXT_THRESHOLD = 0.56
 WRITTEN_THRESHOLD = 0.62
 AUDIO_THRESHOLD = 0.74
@@ -30,14 +34,36 @@ def read_examples(path):
         return [json.loads(line) for line in stream if line.strip()]
 
 
-@lru_cache(maxsize=1)
-def text_model():
-    examples = read_examples(DATA / "entrainement-texte.jsonl")
-    model = make_pipeline(
+def make_text_model():
+    return make_pipeline(
         TfidfVectorizer(analyzer="char", ngram_range=(2, 5), sublinear_tf=True),
         LogisticRegression(C=8, random_state=7),
     )
-    return model.fit([row["texte"] for row in examples], [row["a_signaler"] for row in examples])
+
+
+def model_signature():
+    return {
+        "sklearn": sklearn.__version__,
+        "sha256_donnees": hashlib.sha256((DATA / "entrainement-texte.jsonl").read_bytes()).hexdigest(),
+        "sha256_code": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    }
+
+
+def fit_text_model():
+    examples = read_examples(DATA / "entrainement-texte.jsonl")
+    return make_text_model().fit([row["texte"] for row in examples], [row["a_signaler"] for row in examples])
+
+
+@lru_cache(maxsize=1)
+def text_model():
+    if TEXT_MODEL_PATH.exists() and TEXT_MODEL_METADATA.exists():
+        import joblib
+
+        metadata = json.loads(TEXT_MODEL_METADATA.read_text(encoding="utf-8"))
+        if (metadata["signature"] == model_signature()
+                and metadata["sha256_modele"] == hashlib.sha256(TEXT_MODEL_PATH.read_bytes()).hexdigest()):
+            return joblib.load(TEXT_MODEL_PATH)
+    return fit_text_model()
 
 
 def text_scores(texts):

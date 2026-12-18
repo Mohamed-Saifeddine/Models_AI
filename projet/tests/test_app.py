@@ -6,7 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app import media
+from app import media, objects
 from app.main import MAX_REQUEST, app
 
 KEY = "test-key-1234567890"
@@ -14,7 +14,9 @@ AUTH = {"Authorization": f"Bearer {KEY}"}
 
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
+    monkeypatch.setenv("MONITORING_DB", str(tmp_path / "monitoring.sqlite3"))
+    monkeypatch.setattr(objects, "detect", lambda image: [])
     monkeypatch.setenv("APP_API_KEY", KEY)
     monkeypatch.delenv("OLLAMA_MODEL", raising=False)
     with TestClient(app) as client:
@@ -139,3 +141,21 @@ def test_written_alerts_distinguish_masked_profanity_from_inventory(client):
     for title in ("M#rde, on a envoyé la mauvaise version.", "Quel b•rdel !", "P_tain !"):
         alerts = analyze(client, title).json()["alertes"]
         assert any(alert["element"] == "titre" for alert in alerts)
+
+def test_yolo_alert_has_localization_and_can_be_reviewed(client, monkeypatch):
+    monkeypatch.setattr(objects, "detect", lambda image: [
+        objects.Detection("couteau", 0.8, (0.1, 0.2, 0.7, 0.8)),
+    ])
+    monkeypatch.setattr(media, "visible_text", lambda image: "")
+    monkeypatch.setattr(media, "vision_evidence", lambda images: [
+        media.VisualEvidence(0.1, 0.1, 0.1, False, 0.0) for _ in images
+    ])
+    png = BytesIO()
+    Image.new("RGB", (40, 40), "white").save(png, format="PNG")
+    report = analyze(client, miniature=("image.png", png.getvalue(), "image/png")).json()
+    alert, = report["alertes"]
+    assert alert["categorie"] == "objet_sensible"
+    assert alert["objets"][0]["cadre"] == [0.1, 0.2, 0.7, 0.8]
+    assert alert["image_jpeg_base64"]
+    assert client.post("/api/avis", headers=AUTH,
+                       json={"categorie": "objet_sensible", "choix": "écartée"}).status_code == 204

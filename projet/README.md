@@ -8,6 +8,12 @@ Le tableau de bord s’adapte au téléphone et affiche les compteurs de relectu
 
 La détection écrite reconnaît les jurons explicites et certaines formes masquées. La détection visuelle compare les blessures dessinées à des motifs rouges ordinaires. [Nouveau lot de contrôle](validation_detection/README.md)
 
+## Modèles et exigences du cours
+
+YOLOX-S localise les couteaux et ciseaux sur les miniatures et les images échantillonnées. Chaque objet détecté déclenche une alerte de contexte à vérifier avec une vignette encadrée. Le classificateur texte entraîné est livré avec ses poids. Le monitoring enregistre les métriques et compare deux fenêtres successives.
+
+[Correspondance avec les consignes du professeur](CONFORMITE_PROF.md) · [Modèles](modeles/README.md) · [Validation YOLO](validation_yolo/README.md)
+
 ## Lancer le projet
 
 Depuis le dossier extrait avec Python 3.12 et `uv` disponibles, lancer `demarrer.cmd` dans l’invite de commandes Windows. Sous PowerShell, lancer `./demarrer.ps1`. Le script installe les dépendances de l’application et affiche la clé locale. Pour installer aussi les outils d’évaluation et lancer le serveur manuellement :
@@ -22,7 +28,7 @@ uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-access-l
 
 Ouvrir [l’interface locale](http://127.0.0.1:8000), connecter la clé et choisir **Exemple texte** ou charger un MP4. La [documentation OpenAPI](http://127.0.0.1:8000/docs) décrit aussi les opérations de l’assistant, des avis et du monitoring.
 
-Au premier traitement d’un média, l’application télécharge les poids de CLIP et de Whisper, soit environ 1,1 Go au total. Garder une connexion Internet pour ce premier chargement. Les médias et les transcriptions restent sur le serveur. L’OCR essaie de lire le texte français et peut se tromper sur les accents ou les polices décoratives.
+Les poids YOLOX et le classificateur texte sont inclus dans le dossier modeles. Au premier traitement d’un média, l’application télécharge les poids de CLIP et de Whisper, soit environ 1,1 Go au total. En cas de limite de mémoire, Whisper Base peut être utilisé et le rapport indique la variante. Garder une connexion Internet pour ce premier chargement. Les médias et les transcriptions restent sur le serveur. L’OCR essaie de lire le texte français et peut se tromper sur les accents ou les polices décoratives.
 
 ## Démonstration
 
@@ -47,10 +53,12 @@ uv run --no-sync python evaluation_sport.py
 uv run --no-sync python evaluation_ordinaire.py
 uv run --no-sync python evaluation_precision.py
 uv run --no-sync python evaluation_transport.py
-uv run --no-sync python evaluation_publication.py
+uv run --no-sync python evaluation_publication.py --output resultats-publication-final.json
+uv run --no-sync python evaluation_yolo.py
+uv run --no-sync dvc repro entrainement_texte
 ```
 
-Les résultats distinguent les essais textuels et documentaires, les 4 clips de démonstration et le [lot indépendant de 14 clips](resultats-validation.json). Les résultats historiques des 14 clips concernent la version initiale. La dernière version mesure en plus [les faux signalements sportifs sur des extraits externes](resultats-sport.json), documentés dans le [protocole et les crédits](validation_sport/README.md). La commande `dvc repro` reproduit l’évaluation textuelle, les mesures actuelles sur le [lot de calibration](resultats-calibration-transport.json), le [lot chronométré](resultats-chronometrage-transport.json) ainsi que le [lot de sport](resultats-sport.json) et le [lot de scènes ordinaires](resultats-contexte-ordinaire.json). La version actuelle confirme les alertes vidéo par type d’indice visuel et vérifie le contexte de transport. [Évaluation du transport](resultats-transport.json) L’évaluation de la [précision](resultats-precision.json) sépare les essais de réglage et le [nouveau lot indépendant](validation_precision/README.md). Les fichiers de validation prêts à analyser et leurs attributions sont dans [validation](validation/SOURCES.md). DVC enregistre les empreintes des entrées de l’évaluation et de ses résultats. MLflow enregistre les paramètres et les scores dans une base SQLite locale. Pour ouvrir l’interface de suivi après une évaluation, lancer `uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+Les résultats distinguent les essais textuels et documentaires, les 4 clips de démonstration et le [lot indépendant de 14 clips](resultats-validation.json). Les résultats historiques des 14 clips concernent la version initiale. La dernière version mesure en plus [les faux signalements sportifs sur des extraits externes](resultats-sport.json), documentés dans le [protocole et les crédits](validation_sport/README.md). La commande `dvc repro` reproduit l’évaluation textuelle, les mesures actuelles sur le [lot de calibration](resultats-calibration-final.json), le [mesures chronométrées précédentes](resultats-chronometrage-transport.json) ainsi que le [lot de sport](resultats-sport.json) et le [lot de scènes ordinaires](resultats-contexte-ordinaire.json). La version actuelle confirme les alertes vidéo par type d’indice visuel et vérifie le contexte de transport. [Évaluation du transport](resultats-transport.json) L’évaluation de la [précision](resultats-precision.json) sépare les essais de réglage et le [nouveau lot indépendant](validation_precision/README.md). Les fichiers de validation prêts à analyser et leurs attributions sont dans [validation](validation/SOURCES.md). DVC enregistre les empreintes des entrées de l’évaluation et de ses résultats. MLflow enregistre les paramètres et les scores dans une base SQLite locale. Pour ouvrir l’interface de suivi après une évaluation, lancer `uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
 L’assistant recherche dans huit fiches sourcées. Le script `demarrer.ps1` utilise par défaut le modèle local `qwen2.5:1.5b` via Ollama sur `127.0.0.1:11434`. Pour un lancement manuel, définir `OLLAMA_MODEL` avant de lancer Uvicorn. Cette variable permet également de choisir un autre modèle installé. L’application transmet à Ollama le titre et le résumé de la fiche sélectionnée. Si Ollama est indisponible, l’assistant affiche directement le résumé et sa source.
 

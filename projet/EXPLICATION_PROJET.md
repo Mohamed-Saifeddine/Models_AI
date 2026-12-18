@@ -57,12 +57,12 @@ Une alerte contient sa catégorie, son emplacement, un score et un élément à 
 
 | Traitement | Implémentation | Résultat utilisé |
 |---|---|---|
-| Titre et description | Le modèle apprend sur 80 phrases annotées. TF-IDF représente le texte par des suites de 2 à 5 caractères. Une régression logistique attribue un score à la classe « à signaler ». | Une alerte est créée à partir d’un score de **0,56**. Les mêmes étapes s’appliquent aux paroles et au texte reconnu dans les images. |
+| Titre et description | Le modèle apprend sur 80 phrases annotées. TF-IDF représente le texte par des suites de 2 à 5 caractères. Une régression logistique attribue un score à la classe « à signaler ». | Une alerte est créée à partir d’un score de **0,62**. Les mêmes étapes s’appliquent aux paroles et au texte reconnu dans les images. |
 | Texte à l’image | PyAV échantillonne le clip environ toutes les **secondes**. RapidOCR lit la miniature et les images sélectionnées. Les lignes ayant un score OCR d’au moins **0,45** sont réunies en texte. | Le classificateur examine le texte reconnu. Un même texte répété sur des images successives ne déclenche qu’une première analyse dans cette série. |
 | Paroles | PyAV prépare la piste audio en mono à **16 kHz**. Faster Whisper Small transcrit les paroles en français sur le processeur et produit un début et une fin pour les mots et les segments. | Une règle signale les mots grossiers reconnus avec leur propre minutage. Le classificateur examine les autres segments avec un seuil audio de **0,74**. |
 | Violence visuelle | CLIP compare la miniature et les images échantillonnées à quatre descriptions violentes et quatre descriptions de contexte, dont le sport et la répétition. Le score dérive de l’écart entre les deux meilleures descriptions de ces groupes. | Une alerte est créée à partir d’un score de **0,80**. Les images successives signalées donnent un début et une borne de fin estimée. |
 
-Le modèle de texte s’entraîne à la première utilisation et reste chargé en mémoire. CLIP et Whisper utilisent des poids préentraînés dont les révisions sont fixées dans le code. Ils se chargent au premier besoin. Les seuils servent à déclencher des alertes et ne mesurent pas la probabilité d’une sanction YouTube. [Code du modèle de texte](app/text_model.py) · [Code des traitements multimédias](app/media.py)
+Le modèle de texte est entraîné par entrainer_modele.py, enregistré dans modeles/texte.joblib et chargé par l’application. La pipeline peut être réentraînée si le code ou les données changent. CLIP et Whisper utilisent des poids préentraînés dont les révisions sont fixées dans le code. Whisper Base constitue un repli en cas de mémoire insuffisante pour Whisper Small. Ils se chargent au premier besoin. Les seuils servent à déclencher des alertes et ne mesurent pas la probabilité d’une sanction YouTube. [Code du modèle de texte](app/text_model.py) · [Code des traitements multimédias](app/media.py)
 
 #### Prise en compte du contexte sportif
 
@@ -83,6 +83,14 @@ Le rapport conserve le score maximal, le minutage d’origine et l’éventuelle
 Pour le titre, la description et le texte OCR, le seuil statistique est passé de 0,56 à 0,62. Une liste de jurons explicites et trois formes partiellement masquées peuvent aussi déclencher une alerte écrite. Les résultats audio continuent de passer par la transcription et leur propre règle.
 
 Pour une blessure illustrée, CLIP compare le score de descriptions de plaies dessinées au contexte général et à des descriptions de formes ou d’objets rouges ordinaires. L’écart requis face à ces motifs neutres est de 1 point brut. Le même contrôle de contexte de transport s’applique aux nouveaux signaux. [Protocole de détection](validation_detection/README.md)
+
+#### Détection d’objets YOLOX-S et entraînement du modèle
+
+YOLOX-S utilise une image mise au format 640 × 640, produit des scores par classe et des boîtes. Le post-traitement conserve les classes couteau et ciseaux au-dessus de 0,35, supprime les boîtes redondantes et regroupe les détections temporelles. La vignette du passage contient les rectangles de localisation. Les boîtes normalisées sont incluses dans le JSON.
+
+Sur six images annotées, YOLOX retrouve trois des quatre images avec objet cible, sans alerter les deux images neutres. Le modèle manque un couteau et prédit aussi ciseaux sur une photo de couteau. La précision de présence d’un objet cible atteint 100 % et le rappel 75 %. [Évaluation YOLO](resultats-yolo.json)
+
+La validation croisée à cinq plis sur les 80 phrases d’entraînement donne un F1 moyen de 0,86 pour la régression logistique, 0,8084 pour Naive Bayes et 0,86 pour le SVM linéaire. La régression logistique est retenue pour ses scores continus compatibles avec les seuils d’alerte. [Modèle](modeles/texte.json)
 
 ### 3. Comment l’assistant utilise ses sources
 
@@ -107,7 +115,7 @@ Le mode génératif reçoit uniquement le sujet et le résumé de la fiche séle
 
 Les routes sous `/api` exigent une clé Bearer d’au moins 16 caractères côté serveur. L’application accepte un MP4 jusqu’à **30 Mio**, une miniature statique PNG, JPEG ou WebP jusqu’à **5 Mio**, un titre jusqu’à **200 caractères** et une description jusqu’à **3 000 caractères**. Elle traite une analyse multimédia à la fois et renvoie une réponse d’attente si le serveur est déjà occupé.
 
-Le serveur supprime le dossier temporaire de traitement après la demande. Le navigateur conserve le rapport pour la relecture de la session et le télécharge uniquement sur demande. Le monitoring garde des compteurs agrégés en mémoire, dont les analyses partielles, les alertes et les avis. Ces compteurs repartent de zéro au redémarrage. Un export peut contenir des extraits de texte, de paroles et des images échantillonnées. [Code de l’API](app/main.py) · [Schémas de données](app/schemas.py) · [Étude des risques](RAPPORT.md)
+Le serveur supprime le dossier temporaire de traitement après la demande. Le navigateur conserve le rapport pour la relecture de la session et le télécharge uniquement sur demande. Le monitoring conserve les compteurs agrégés dans SQLite et les 100 dernières analyses sans médias ni transcriptions. Il compare deux fenêtres de 20 analyses sur les taux d’alerte et les contrôles indisponibles. Un export peut contenir des extraits de texte, de paroles et des images échantillonnées. [Code de l’API](app/main.py) · [Schémas de données](app/schemas.py) · [Étude des risques](RAPPORT.md)
 
 ### 5. Données, tests et résultats
 
@@ -117,7 +125,7 @@ Le serveur supprime le dossier temporaire de traitement après la demande. Le na
 | Classificateur de texte | 80 phrases d’entraînement et 12 phrases fictives distinctes de test | **5 cas sur 6 détectés** · précision 100 % · rappel 83,3 % · F1 90,9 %. |
 | Chaîne multimodale | 4 clips fictifs encodés et 4 miniatures | Le seul cas de langage à l’écran, le seul cas dans les paroles et les deux cas de violence visuelle ont été retrouvés au niveau des clips. |
 | Recherche documentaire | 10 questions couvertes et 2 hors corpus | **10 sources attendues sur 10** et **2 abstentions sur 2**. |
-| Tests de l’application | 21 tests automatisés, dont certains utilisent des sorties simulées des modèles | **21 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
+| Tests de l’application | 24 tests automatisés, dont certains utilisent des sorties simulées des modèles | **24 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
 
 La **précision** mesure la part des alertes justes. Le **rappel** mesure la part des cas annotés qui ont été détectés. Le **F1** combine ces deux mesures. Sur les 12 phrases, le classificateur a manqué un mot grossier cité dans un contexte pédagogique. Les quatre clips multimédias ont servi au développement et à la démonstration. Cette première évaluation de démonstration mesure la détection au niveau du clip. [Résultats textuels et documentaires](resultats.json) · [Résultats multimédias](resultats-medias.json) · [Annotations de la démo](demo/manifest.json) · [Tests automatisés](tests/test_app.py)
 
@@ -200,7 +208,7 @@ Sur douze formulations nouvelles, les cas de langage grossier détectés passent
 
 Le lot de calibration de 14 extraits retrouve les mêmes résultats pour le langage, l’OCR, l’audio et la violence visuelle. [Calibration de la version actuelle](resultats-calibration-precision.json)
 
-DVC relie le code et les données à leurs empreintes et reproduit les résultats de texte, de calibration, de chronométrage, de contexte sportif, de contexte ordinaire, de précision visuelle et de transport. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
+DVC relie le code, les modèles et les données à leurs empreintes. Le pipeline reproduit l’entraînement du classificateur et les évaluations textuelles, multimodales et YOLO. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
 
 ### Rapport avant publication
 
@@ -222,6 +230,12 @@ L’interface place le dépôt et le rapport côte à côte sur ordinateur, puis
 | Violence visuelle | 100 % | 50 % | 1 détection sur 2 |
 
 Les huit créations évaluent la version courante sans modifier les seuils. Le modèle de texte a signalé à tort le titre « Inventaire des outils ». L’image de blessure stylisée a été manquée. Ces résultats portent sur des illustrations et des voix synthétiques. [Protocole](validation_publication/README.md) · [Mesures détaillées](resultats-publication.json)
+
+[Correspondance avec les consignes du professeur](CONFORMITE_PROF.md)
+
+#### Résultats actuels des contrôles multimédias
+
+Le recalcul sur les 14 clips de calibration a utilisé Whisper Base sur cette machine. Les contrôles annotés ont tous été exécutés. Le langage grossier obtient une précision de 100 % et un rappel de 83,3 % tous canaux confondus. Le texte à l’image atteint 100 % de précision et de rappel. L’audio atteint 100 % de précision et 80 % de rappel. La violence visuelle atteint 100 % de précision et 75 % de rappel. [Résultats actuels](resultats-calibration-final.json)
 
 ### 6. Démarrer et présenter la démo
 

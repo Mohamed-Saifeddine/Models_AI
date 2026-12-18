@@ -1,14 +1,28 @@
+import gc
 import logging
+import os
 from base64 import b64encode
 from io import BytesIO
 
 from .assistant import alert_source
 
-from . import media
-from .schemas import Alert, Check, PublicationAlert, PublicationReview, Review
+from . import media, objects
+from .schemas import Alert, Check, ObjectBox, PublicationAlert, PublicationReview, Review
 from .text_model import WRITTEN_THRESHOLD, audio_alert_candidates, written_scores
 
 LOGGER = logging.getLogger(__name__)
+
+
+def low_memory():
+    return os.getenv("APP_LOW_MEMORY", "1" if os.name == "nt" else "0") == "1"
+
+
+def release(*functions):
+    if low_memory():
+        for function in functions:
+            function.cache_clear()
+        gc.collect()
+
 VISUAL_EVIDENCE = "Image rapprochée des exemples de violence par le modèle. Vérifier le contexte."
 
 
@@ -81,6 +95,33 @@ def publication_alerts(alerts, images):
         )
 
 
+def object_alerts(images, duration):
+    from PIL import ImageDraw
+
+    for element, start, end, sample, picture, detections in objects.passages(images, duration):
+        thumbnail = picture.copy()
+        thumbnail.thumbnail((640, 360))
+        draw = ImageDraw.Draw(thumbnail)
+        width, height = thumbnail.size
+        for detection in detections:
+            x1, y1, x2, y2 = detection.box
+            draw.rectangle((x1 * width, y1 * height, x2 * width, y2 * height),
+                           outline="#ffae00", width=3)
+        with BytesIO() as buffer:
+            thumbnail.save(buffer, format="JPEG", quality=80)
+            encoded = b64encode(buffer.getvalue()).decode("ascii")
+        first = detections[0]
+        yield PublicationAlert(
+            categorie="objet_sensible", element=element, debut_s=start, fin_s=end,
+            score=round(first.confidence, 3),
+            preuve=f"YOLOX a localisé un objet de type {first.label}. Examiner son usage et le contexte.",
+            source=alert_source("objet_sensible", element),
+            image_jpeg_base64=encoded, image_seconde=sample,
+            objets=[ObjectBox(classe=box.label, confiance=round(box.confidence, 3),
+                              cadre=tuple(round(value, 4) for value in box.box)) for box in detections],
+        )
+
+
 def review(title, description, video_path, thumbnail_path, *, audio_trace=None, publication=False):
     inputs = [
         (element, text, None, None)
@@ -98,6 +139,27 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
         images.extend(("image_vidéo", timestamp, image) for timestamp, image in frames)
 
     alerts = []
+    if has_audio:
+        release(media.clip, media.ocr_engine, objects.session)
+        try:
+            segments = media.transcribe(video_path, duration)
+            if audio_trace is not None:
+                audio_trace.extend(segments)
+            for start, end, text, score in audio_alert_candidates(segments):
+                alerts.append(Alert(
+                    categorie="langage_grossier", element="audio", debut_s=start, fin_s=end,
+                    score=round(score, 3), preuve=text[:500],
+                ))
+            checks.append(Check(nom="Paroles", statut="analysé", note=f"{len(segments)} segments transcrits. Whisper {media.speech_model_variant}."))
+        except Exception:
+            LOGGER.warning("Transcription indisponible")
+            checks.append(Check(nom="Paroles", statut="indisponible"))
+        finally:
+            release(media.whisper_model)
+    else:
+        note = "Le MP4 ne contient pas de piste audio." if video_path else None
+        checks.append(Check(nom="Paroles", statut="non_fourni", note=note))
+
     if images:
         try:
             ocr_inputs = []
@@ -123,24 +185,6 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
     else:
         checks.extend(Check(nom=name, statut="non_fourni") for name in ("Texte à l’image", "Violence visuelle"))
 
-    if has_audio:
-        try:
-            segments = media.transcribe(video_path, duration)
-            if audio_trace is not None:
-                audio_trace.extend(segments)
-            for start, end, text, score in audio_alert_candidates(segments):
-                alerts.append(Alert(
-                    categorie="langage_grossier", element="audio", debut_s=start, fin_s=end,
-                    score=round(score, 3), preuve=text[:500],
-                ))
-            checks.append(Check(nom="Paroles", statut="analysé", note=f"{len(segments)} segments transcrits."))
-        except Exception:
-            LOGGER.warning("Transcription indisponible")
-            checks.append(Check(nom="Paroles", statut="indisponible"))
-    else:
-        note = "Le MP4 ne contient pas de piste audio." if video_path else None
-        checks.append(Check(nom="Paroles", statut="non_fourni", note=note))
-
     for (element, text, start, end), score in zip(inputs, written_scores([row[1] for row in inputs]), strict=True):
         if score >= WRITTEN_THRESHOLD:
             alerts.append(Alert(
@@ -150,5 +194,20 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
     alerts.sort(key=lambda alert: (alert.debut_s is not None, alert.debut_s or 0, alert.categorie))
     duration = round(duration, 2) if duration else None
     if publication:
-        return PublicationReview(alertes=list(publication_alerts(alerts, images)), controles=checks, duree_s=duration)
+        enriched = list(publication_alerts(alerts, images))
+        if images:
+            try:
+                localized = list(object_alerts(images, duration))
+                enriched.extend(localized)
+                checks.append(Check(nom="Objets sensibles (YOLO)", statut="analysé",
+                                    note=f"{len(images)} images examinées. Couteaux et ciseaux."))
+            except Exception:
+                LOGGER.exception("Détecteur YOLO indisponible")
+                checks.append(Check(nom="Objets sensibles (YOLO)", statut="indisponible"))
+        else:
+            checks.append(Check(nom="Objets sensibles (YOLO)", statut="non_fourni"))
+        release(media.clip, media.ocr_engine, objects.session)
+        enriched.sort(key=lambda alert: (alert.debut_s is not None, alert.debut_s or 0, alert.categorie))
+        return PublicationReview(alertes=enriched, controles=checks, duree_s=duration)
+    release(media.clip, media.ocr_engine)
     return Review(alertes=alerts, controles=checks, duree_s=duration)

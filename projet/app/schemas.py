@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-Category = Literal["langage_grossier", "violence_visuelle"]
+Category = Literal["langage_grossier", "violence_visuelle", "objet_sensible"]
 Element = Literal["titre", "description", "miniature", "image_vidéo", "audio"]
 
 
@@ -41,11 +41,18 @@ class Source(BaseModel):
     resume: str
 
 
+class ObjectBox(BaseModel):
+    classe: Literal["couteau", "ciseaux"]
+    confiance: float
+    cadre: tuple[float, float, float, float]
+
+
 class PublicationAlert(Alert):
     source: Source
     statut: Literal["à vérifier"] = "à vérifier"
     image_jpeg_base64: str | None = None
     image_seconde: float | None = None
+    objets: list[ObjectBox] = Field(default_factory=list)
 
 
 class PublicationReview(Review):

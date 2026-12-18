@@ -1,4 +1,6 @@
+import logging
 import math
+import os
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -11,6 +13,8 @@ VISION_THRESHOLD = 0.80
 CLIP_ID = "laion/CLIP-ViT-B-32-laion2B-s34B-b79K"
 CLIP_REVISION = "1a25a446712ba5ee05982a381eed697ef9b435cf"
 WHISPER_REVISION = "536b0662742c02347bc0e980a01041f333bce120"
+WHISPER_BASE_REVISION = "ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66"
+speech_model_variant = "base" if os.getenv("APP_WHISPER_MODEL") == "base" else "small"
 VIOLENCE_PROMPTS = (
     "a physical assault, an intentional punch, kick or blow",
     "a person being struck or knocked down during a fight",
@@ -187,7 +191,16 @@ def visible_text(image):
 def whisper_model():
     from faster_whisper import WhisperModel
 
-    return WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4, revision=WHISPER_REVISION)
+    global speech_model_variant
+    if speech_model_variant == "small":
+        try:
+            return WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=2, revision=WHISPER_REVISION)
+        except RuntimeError as error:
+            if not any(word in str(error).lower() for word in ("memory", "mkl_malloc", " allocation")):
+                raise
+            logging.getLogger(__name__).warning("Mémoire insuffisante pour Whisper Small. Utilisation de Whisper Base.")
+            speech_model_variant = "base"
+    return WhisperModel("base", device="cpu", compute_type="int8", cpu_threads=2, revision=WHISPER_BASE_REVISION)
 
 
 def transcribe(path, duration):

@@ -10,7 +10,7 @@ let previewUrl = null;
 let videoChanged = false;
 let reviewCursor = -1;
 
-const categories = {langage_grossier: "Langage grossier", violence_visuelle: "Violence visuelle"};
+const categories = {langage_grossier: "Langage grossier", violence_visuelle: "Violence visuelle", objet_sensible: "Objet sensible (YOLO)"};
 const elements = {titre: "Titre", description: "Description", miniature: "Miniature", "image_vidéo": "Image vidéo", audio: "Audio"};
 const states = {"analysé": "analysé", non_fourni: "non fourni", indisponible: "indisponible"};
 
@@ -53,6 +53,7 @@ $("access").addEventListener("submit", async (event) => {
     input.value = "";
     $("access").classList.add("connected");
     status($("access-status"), "Accès connecté pour cet onglet.");
+    refreshMonitoring();
   } catch (error) {
     status($("access-status"), error.message, true);
   } finally {
@@ -101,6 +102,7 @@ upload.addEventListener("submit", async (event) => {
     $("filter-element").value = "";
     renderReport();
     status($("upload-status"), "Rapport disponible.");
+    refreshMonitoring();
   } catch (error) {
     status($("upload-status"), error.message, true);
   } finally {
@@ -203,6 +205,10 @@ function evidence(alert, item) {
   const timestamp = alert.debut_s === null ? "" : " · " + alert.debut_s.toFixed(1) + end + " s";
   item.append(node("strong", categories[alert.categorie] + " · " + elements[alert.element] + timestamp));
   item.append(node("p", alert.preuve));
+  if (alert.objets?.length) {
+    const text = alert.objets.map((object) => object.classe + " · " + Math.round(object.confiance * 100) + " %").join(" / ");
+    item.append(node("p", text, "secondary"));
+  }
   if (alert.contexte === "ordinaire_possible") {
     item.append(node("p", "Contexte ordinaire possible. Examiner le passage avant de décider.", "secondary"));
   }
@@ -379,6 +385,44 @@ async function ask(payload) {
     }
   } catch (error) {
     target.replaceChildren(node("p", error.message, "error"));
+  } finally {
+    button.disabled = false;
+  }
+}
+
+$("monitor-refresh").addEventListener("click", refreshMonitoring);
+
+async function refreshMonitoring() {
+  const button = $("monitor-refresh");
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const data = await api("/api/monitoring");
+    $("monitor-metrics").hidden = false;
+    $("monitor-count").textContent = data.compteurs.analyses || 0;
+    $("monitor-alerts").textContent = data.compteurs.alertes || 0;
+    $("monitor-latency").textContent = data.latence_mediane_s == null ? "—" : data.latence_mediane_s + " s";
+    const drift = data.derive;
+    const list = $("monitor-indicators");
+    list.replaceChildren();
+    list.hidden = !drift.indicateurs.length;
+    const percentage = (number) => Math.round(number * 100) + " %";
+    for (const indicator of drift.indicateurs) {
+      const item = node("li", "");
+      item.append(node("span", categories[indicator.indicateur] || "Analyses partielles"),
+        node("span", percentage(indicator.reference) + " → " + percentage(indicator.recent), "check-state"));
+      item.dataset.state = indicator.variation ? "indisponible" : "analysé";
+      list.append(item);
+    }
+    const labels = {
+      données_insuffisantes: "La comparaison nécessite 40 analyses terminées.",
+      stable: "Taux d’alertes stables sur les deux dernières fenêtres.",
+      variation_detectee: "Variation détectée. Examiner les exemples et les seuils.",
+    };
+    $("monitor-drift").textContent = labels[drift.statut];
+    status($("monitor-status"), "Métriques enregistrées localement.");
+  } catch (error) {
+    status($("monitor-status"), error.message, true);
   } finally {
     button.disabled = false;
   }

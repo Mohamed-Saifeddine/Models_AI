@@ -8,7 +8,7 @@ from pathlib import Path
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 from app.assistant import answer
-from app.review import review
+from app.evaluation_worker import review_for_evaluation as review
 from app.text_model import DATA, ROOT, WRITTEN_THRESHOLD, read_examples, written_scores
 from baseline_text import KEYWORDS
 

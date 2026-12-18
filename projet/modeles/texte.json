@@ -1,0 +1,25 @@
+{
+  "modele": "regression_logistique",
+  "exemples": 80,
+  "signature": {
+    "sklearn": "1.9.1",
+    "sha256_donnees": "572e0c85a88c612f5a5ca467c1bd21919faa6bce5b2a394d721e0718e0ca622a",
+    "sha256_code": "70a9b830c993a752454020faa2d70bf12bbd2352d68d26b8dccdb16160d43c83"
+  },
+  "sha256_modele": "548feb69d46f9a35a9ab83126db6ff2b541af1bcf6d0b68fb9fa1c3614669d91",
+  "comparaison_validation_croisee": {
+    "regression_logistique": {
+      "f1_moyen": 0.86,
+      "ecart_type": 0.0302
+    },
+    "naive_bayes": {
+      "f1_moyen": 0.8084,
+      "ecart_type": 0.0168
+    },
+    "svm_lineaire": {
+      "f1_moyen": 0.86,
+      "ecart_type": 0.0302
+    }
+  },
+  "choix": "Régression logistique retenue pour son score continu compatible avec les seuils existants."
+}

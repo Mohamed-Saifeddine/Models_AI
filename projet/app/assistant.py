@@ -19,6 +19,7 @@ ALERT_SOURCE = {
     ("langage_grossier", "titre"): "langage-titre",
     ("langage_grossier", "miniature"): "langage-miniature",
     ("violence_visuelle", "miniature"): "violence-miniature",
+    ("objet_sensible", "miniature"): "violence-miniature",
 }
 
 

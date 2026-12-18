@@ -4,9 +4,7 @@ import shutil
 import tempfile
 import threading
 import time
-from collections import Counter, deque
 from pathlib import Path
-from statistics import median
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
@@ -18,6 +16,7 @@ from starlette.staticfiles import StaticFiles
 
 from .assistant import answer
 from .media import InvalidMedia
+from . import monitoring as metrics
 from .review import review
 from .schemas import Answer, Feedback, PublicationReview, Question
 from .text_model import ROOT
@@ -33,9 +32,6 @@ app = FastAPI(title="Vérification YouTube", version="0.1.0", description=(
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 bearer = HTTPBearer(auto_error=False)
 review_slot = threading.BoundedSemaphore(1)
-metric_lock = threading.Lock()
-counts = Counter()
-latencies = deque(maxlen=100)
 
 
 def require_key(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
@@ -152,21 +148,17 @@ async def analyze(request: Request):
                 if not any((title, description, video, thumbnail)):
                     raise HTTPException(422, "Ajoutez un titre, une description ou un fichier.")
                 result = await run_in_threadpool(review, title, description, video, thumbnail, publication=True)
-        with metric_lock:
-            counts["analyses"] += 1
-            counts["alertes"] += len(result.alertes)
-            counts["analyses_partielles"] += any(check.statut == "indisponible" for check in result.controles)
-            for category in {alert.categorie for alert in result.alertes}:
-                counts[f"analyses_avec_alerte_{category}"] += 1
-            latencies.append(time.perf_counter() - started)
+        categories = {alert.categorie for alert in result.alertes}
+        partial = any(check.statut == "indisponible" for check in result.controles)
+        metrics.record({"analyses": 1, "alertes": len(result.alertes), "analyses_partielles": int(partial),
+                        **{f"analyses_avec_alerte_{category}": 1 for category in categories}},
+                       duration=time.perf_counter() - started, partial=partial, categories=categories)
         return result
     except InvalidMedia as error:
-        with metric_lock:
-            counts["medias_refuses"] += 1
+        metrics.record({"medias_refuses": 1})
         raise HTTPException(422, str(error)) from error
     except Exception:
-        with metric_lock:
-            counts["erreurs"] += 1
+        metrics.record({"erreurs": 1})
         raise
     finally:
         review_slot.release()
@@ -179,15 +171,9 @@ def ask(question: Question):
 
 @app.post("/api/avis", status_code=204, dependencies=auth)
 def feedback(event: Feedback):
-    with metric_lock:
-        counts[f"avis_{event.categorie}_{event.choix}"] += 1
+    metrics.record({f"avis_{event.categorie}_{event.choix}": 1})
 
 
 @app.get("/api/monitoring", dependencies=auth)
 def monitoring():
-    with metric_lock:
-        return {
-            "compteurs": dict(counts),
-            "latence_mediane_s": round(median(latencies), 3) if latencies else None,
-            "fenetre_latence": len(latencies),
-        }
+    return metrics.snapshot()

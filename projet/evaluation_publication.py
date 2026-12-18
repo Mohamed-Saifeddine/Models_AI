@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from app.review import review
+from app.evaluation_worker import review_for_evaluation as review
 from evaluation import metrics
 
 HERE = Path(__file__).resolve().parent

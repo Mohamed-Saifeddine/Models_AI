@@ -18,6 +18,7 @@ RUN install -d -o reviewer -g reviewer /home/reviewer/.cache
 COPY app ./app
 COPY web ./web
 COPY donnees ./donnees
+COPY modeles ./modeles
 USER reviewer
 EXPOSE 8000
 HEALTHCHECK --interval=20s --timeout=8s --start-period=75s \

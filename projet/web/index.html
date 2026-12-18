@@ -15,6 +15,7 @@
         <a href="#upload-heading">Analyse</a>
         <a href="#report-heading">Rapport</a>
         <a href="#assistant-heading">Assistant</a>
+        <a href="#monitor-heading">Monitoring</a>
       </nav>
       <a href="/docs">Documentation API <span aria-hidden="true">↗</span></a>
     </div>
@@ -126,6 +127,23 @@
             </div>
           </form>
           <div id="answer" class="answer" aria-live="polite"></div>
+        </section>
+        <section class="panel" aria-labelledby="monitor-heading">
+          <div class="panel-heading">
+            <div class="section-heading">
+              <span class="section-icon" aria-hidden="true">↗</span>
+              <h2 id="monitor-heading">Monitoring</h2>
+            </div>
+            <button type="button" id="monitor-refresh" class="outline">Actualiser</button>
+          </div>
+          <p id="monitor-status" class="secondary" role="status">Connecte la clé pour consulter les métriques.</p>
+          <dl class="report-metrics" id="monitor-metrics" hidden>
+            <div><dt>Analyses</dt><dd id="monitor-count">0</dd></div>
+            <div><dt>Alertes</dt><dd id="monitor-alerts">0</dd></div>
+            <div><dt>Latence médiane</dt><dd id="monitor-latency">—</dd></div>
+          </dl>
+          <p id="monitor-drift" class="secondary" aria-live="polite"></p>
+          <ul id="monitor-indicators" class="checks" hidden></ul>
         </section>
       </div>
     </div>

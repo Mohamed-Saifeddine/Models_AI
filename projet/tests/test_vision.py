@@ -64,3 +64,24 @@ def test_illustrated_injury_can_confirm_a_video_frame():
     alert, = visual_alerts(images, [score], 1.0)
     assert alert.score == 0.85
     assert list(visual_alerts(images, [score], 1.0, check_illustrated_injury=False)) == []
+
+def test_yolo_groups_consecutive_detections_and_keeps_best_frame(monkeypatch):
+    from app import objects
+
+    first, best, empty = object(), object(), object()
+    detections = {
+        first: [objects.Detection("couteau", 0.4, (0.1, 0.2, 0.4, 0.6))],
+        best: [objects.Detection("couteau", 0.8, (0.2, 0.3, 0.5, 0.7))],
+        empty: [],
+    }
+    monkeypatch.setattr(objects, "detect", lambda image: detections[image])
+    passages = objects.passages([
+        ("image_vidéo", 0.0, first),
+        ("image_vidéo", 1.0, best),
+        ("image_vidéo", 2.0, empty),
+        ("image_vidéo", 3.0, first),
+    ], 4.0)
+    assert [(start, end, sample) for _, start, end, sample, _, _ in passages] == [
+        (0.0, 2.0, 1.0), (3.0, 4.0, 3.0),
+    ]
+    assert passages[0][-1][0].confidence == 0.8

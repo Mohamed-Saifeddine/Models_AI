@@ -1,9 +1,11 @@
 stages:
   evaluation:
-    cmd: python evaluation.py
+    cmd: python evaluation.py --output resultats-texte-final.json
     deps:
       - app/assistant.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - baseline_text.py
       - evaluation.py
       - donnees/entrainement-texte.jsonl
@@ -12,16 +14,19 @@ stages:
       - donnees/questions.json
       - uv.lock
     metrics:
-      - resultats.json:
+      - resultats-texte-final.json:
           cache: false
   calibration:
-    cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-transport.json
+    cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-final.json
     deps:
       - app/assistant.py
       - app/media.py
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - baseline_text.py
       - evaluation.py
       - donnees/entrainement-texte.jsonl
@@ -33,22 +38,25 @@ stages:
       - validation/sha256.json
       - uv.lock
     metrics:
-      - resultats-calibration-transport.json:
+      - resultats-calibration-final.json:
           cache: false
   chronometrage:
-    cmd: python evaluation_chronometrage.py --output resultats-chronometrage-transport.json
+    cmd: python evaluation_chronometrage.py --output resultats-chronometrage-final.json
     deps:
       - app/media.py
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - donnees/entrainement-texte.jsonl
       - evaluation_chronometrage.py
       - chronometrage/annotations.json
       - chronometrage/medias
       - uv.lock
     metrics:
-      - resultats-chronometrage-transport.json:
+      - resultats-chronometrage-final.json:
           cache: false
   controle_sport:
     cmd: python evaluation_sport.py
@@ -83,8 +91,11 @@ stages:
     deps:
       - app/media.py
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - evaluation_precision.py
       - evaluation_sport.py
       - validation_ordinaire/manifest.json
@@ -105,8 +116,11 @@ stages:
     deps:
       - app/media.py
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - evaluation_transport.py
       - evaluation_sport.py
       - validation_precision/manifest.json
@@ -124,13 +138,18 @@ stages:
       - resultats-transport.json:
           cache: false
   controle_publication:
-    cmd: python evaluation_publication.py --output resultats-publication-detection.json
+    cmd: python evaluation_publication.py --output resultats-publication-final.json
     deps:
       - app/assistant.py
       - app/media.py
+      - app/objects.py
+      - modeles/yolox_s.onnx
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - donnees/entrainement-texte.jsonl
       - donnees/politiques.json
       - evaluation.py
@@ -140,7 +159,7 @@ stages:
       - validation_publication/sha256.json
       - uv.lock
     metrics:
-      - resultats-publication-detection.json:
+      - resultats-publication-final.json:
           cache: false
   controle_detection:
     cmd: python evaluation_detection.py
@@ -148,8 +167,11 @@ stages:
       - app/assistant.py
       - app/media.py
       - app/review.py
+      - app/evaluation_worker.py
       - app/schemas.py
       - app/text_model.py
+      - modeles/texte.joblib
+      - modeles/texte.json
       - evaluation.py
       - evaluation_detection.py
       - donnees/entrainement-texte.jsonl
@@ -168,4 +190,31 @@ stages:
       - uv.lock
     metrics:
       - resultats-detection.json:
+          cache: false
+  controle_yolo:
+    cmd: python evaluation_yolo.py
+    deps:
+      - app/objects.py
+      - app/media.py
+      - evaluation.py
+      - evaluation_yolo.py
+      - modeles/yolox_s.onnx
+      - validation_yolo/manifest.json
+      - validation_yolo/images
+      - uv.lock
+    metrics:
+      - resultats-yolo.json:
+          cache: false
+  entrainement_texte:
+    cmd: python entrainer_modele.py
+    deps:
+      - app/text_model.py
+      - donnees/entrainement-texte.jsonl
+      - entrainer_modele.py
+      - uv.lock
+    outs:
+      - modeles/texte.joblib:
+          cache: false
+    metrics:
+      - modeles/texte.json:
           cache: false

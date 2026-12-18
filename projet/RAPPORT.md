@@ -2,7 +2,7 @@
 
 Projet de développement et déploiement d’applications intelligentes  
 Groupe · Mohamed Saifeddine, Sara Hajdaoui, Ilyas Edhoum et Marwa Khabarate  
-Version contexte de transport · 15 décembre 2026
+Version YOLOX et cycle ML · 18 décembre 2026
 
 ## 1 Contexte et utilisateurs
 
@@ -20,6 +20,7 @@ Le créateur ou le monteur d’une chaîne YouTube relit ses clips avant publica
 | Lire le texte à l’image | RapidOCR | Transforme les inscriptions de la miniature et des images vidéo en entrées pour le même classificateur. |
 | Examiner les paroles | Faster Whisper Small en français | Produit des mots et segments minutés. Une règle repère les termes explicites et le modèle de texte traite les autres segments avec un seuil audio dédié. |
 | Repérer des images à revoir | CLIP préentraîné et descriptions visuelles de référence | Compare des descriptions violentes aux scènes ordinaires et vérifie le contexte sportif avec un écart dédié. Les images sont échantillonnées toutes les secondes. |
+| Localiser des objets sensibles | YOLOX-S préentraîné sur COCO, ONNX Runtime | Boîtes et confiance pour couteaux et ciseaux. |
 | Expliquer une alerte | Recherche TF-IDF dans huit fiches officielles paraphrasées, réponse documentaire et mode génératif local | Le corpus restreint permet de relier chaque réponse à une source. Une recherche sans résultat pertinent déclenche une abstention. Le mode génératif reformule la fiche sélectionnée via Ollama. |
 
 ## 4 Données
@@ -34,6 +35,7 @@ Le créateur ou le monteur d’une chaîne YouTube relit ses clips avant publica
 | Contexte sportif | 13 MP4 externes, dont 10 en test | Sources CC BY, CC BY-SA et domaine public, créditées dans le manifeste | Images d’archives et de sport publiées |
 | Contexte ordinaire | 7 MP4 externes tirés de 4 œuvres | Domaine public selon les fiches sources du manifeste | Films historiques sans piste sonore |
 | Précision visuelle | 8 MP4 tirés de 3 œuvres | Domaine public ou CC BY 3.0 selon la copie, avec crédits dans le manifeste | Films historiques sans piste sonore |
+| Objets sensibles YOLO | 4 photographies et 2 créations | Domaine public, CC0, CC BY-SA selon le manifeste | Aucun visage identifié dans ce lot |
 | Corpus documentaire | 8 fiches et 12 questions | Résumés et liens vers l’aide officielle YouTube, consultée le 30 novembre 2026 | Aucune |
 
 Les fichiers de données, leur provenance et la procédure d’annotation sont livrés avec le projet. Le protocole regroupe les extraits d’une même vidéo source dans un seul lot. Le lot indépendant comprend 12 clips originaux avec une voix de synthèse française à plusieurs vitesses et deux extraits externes avec attribution. Les annotations sont au niveau du clip et ont été fixées avant l’évaluation. Ce premier lot constitue désormais une référence de calibration. Leurs sources et les empreintes du lot permettent d’identifier les entrées utilisées. [Sources et protocole du lot](validation/SOURCES.md)
@@ -164,6 +166,18 @@ Le seuil du modèle statistique pour le texte écrit passe à 0,62. Les jurons e
 #### Résultats de la nouvelle détection
 
 Sur douze formulations nouvelles, les cas de langage grossier détectés passent de **3 sur 5 à 5 sur 5**, avec zéro fausse alerte. Sur 64 vidéos déjà livrées, les seuls nouveaux intervalles signalés correspondent aux blessures annotées des clips f06 et t03. Sur six miniatures nouvelles, les deux blessures sont signalées par les deux versions. La manche rouge et le bras intact avec gommettes restent deux fausses alertes. [Comparaison détaillée](resultats-detection.json) · [Pilote écrit](resultats-texte-detection.json)
+
+### Évaluation de YOLOX-S et du modèle entraîné
+
+Sur six images, YOLOX retrouve 3 images avec objet cible sur 4 et reconnaît correctement les 2 images neutres. Un couteau est manqué et un autre reçoit également la classe ciseaux. Pour la présence globale d’un objet cible, la précision est de 100 % et le rappel de 75 %. [Résultats YOLO](resultats-yolo.json)
+
+La validation croisée sur 80 phrases compare régression logistique, Naive Bayes et SVM linéaire. Le F1 moyen atteint respectivement 0,86, 0,8084 et 0,86. La régression logistique est retenue et enregistrée comme modèle entraîné. [Comparaison et empreintes](modeles/texte.json)
+
+[Correspondance avec les exigences du professeur](CONFORMITE_PROF.md)
+
+### Résultats actuels des contrôles multimédias
+
+Le recalcul sur les 14 clips de calibration a utilisé Whisper Base sur cette machine. Les contrôles annotés ont tous été exécutés. Le langage grossier obtient une précision de 100 % et un rappel de 83,3 % tous canaux confondus. Le texte à l’image atteint 100 % de précision et de rappel. L’audio atteint 100 % de précision et 80 % de rappel. La violence visuelle atteint 100 % de précision et 75 % de rappel. [Résultats actuels](resultats-calibration-final.json)
 
 ## 6 Architecture prévue et réalisée
 

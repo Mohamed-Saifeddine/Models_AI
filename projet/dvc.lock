@@ -1,16 +1,16 @@
 schema: '2.0'
 stages:
   evaluation:
-    cmd: python evaluation.py
+    cmd: python evaluation.py --output resultats-texte-final.json
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: cc0089425e5308460c65442991b0c313
-      size: 3916
+      md5: f44589ae558e710bbad2beb881989d6c
+      size: 4090
     - path: app/text_model.py
       hash: md5
-      md5: cd70e950745c74d932bb3df4481ca4fb
-      size: 1835
+      md5: de472e7054c878d098adfd49346ab2dd
+      size: 3123
     - path: baseline_text.py
       hash: md5
       md5: e29cc89533c2b5ef1e3a0e92cf4c18c6
@@ -33,41 +33,53 @@ stages:
       size: 1175
     - path: evaluation.py
       hash: md5
-      md5: 5a5de8e07ef7198dc3b863334ca2385b
-      size: 7738
+      md5: f88278fd89cc679598a0119756a39d67
+      size: 7792
+    - path: modeles/texte.joblib
+      hash: md5
+      md5: b0dcd1ca748d278cfe7f34ad43882007
+      size: 34885
+    - path: modeles/texte.json
+      hash: md5
+      md5: 98768c77064139f1597d970f8673a6d6
+      size: 790
     - path: uv.lock
       hash: md5
       md5: 9eea9af2b1fbf3d779344874735ee319
       size: 287470
     outs:
-    - path: resultats.json
+    - path: resultats-texte-final.json
       hash: md5
-      md5: 61bd2c0ca843e554ccd7573e8bf20e0f
-      size: 2948
+      md5: 68e762232fc30ebe4866d0b4e32dba72
+      size: 2918
   calibration:
     cmd: python evaluation.py --media validation/medias --manifest 
-      validation/manifest.json --output resultats-calibration-transport.json
+      validation/manifest.json --output resultats-calibration-final.json
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: cc0089425e5308460c65442991b0c313
-      size: 3916
+      md5: f44589ae558e710bbad2beb881989d6c
+      size: 4090
+    - path: app/evaluation_worker.py
+      hash: md5
+      md5: b45e27902653a8853befc25f3a99b246
+      size: 2295
     - path: app/media.py
       hash: md5
-      md5: 8c8a8054cb2bf0011943ceb3680bf6dd
-      size: 13964
+      md5: de7cfb155ba1a4a6d9a6f70400053656
+      size: 15886
     - path: app/review.py
       hash: md5
-      md5: 6b0d9970b48320305dbdb827b7ec49bb
-      size: 5809
+      md5: db0f2f5397d681bcfcbd89be8f89b0b2
+      size: 10337
     - path: app/schemas.py
       hash: md5
-      md5: fb4e7e703bea4288002550bb9c603b74
-      size: 1212
+      md5: c274af0bc21557f1f459ec3998140617
+      size: 1700
     - path: app/text_model.py
       hash: md5
-      md5: cd70e950745c74d932bb3df4481ca4fb
-      size: 1835
+      md5: de472e7054c878d098adfd49346ab2dd
+      size: 3123
     - path: baseline_text.py
       hash: md5
       md5: e29cc89533c2b5ef1e3a0e92cf4c18c6
@@ -90,8 +102,16 @@ stages:
       size: 1175
     - path: evaluation.py
       hash: md5
-      md5: 5a5de8e07ef7198dc3b863334ca2385b
-      size: 7738
+      md5: f88278fd89cc679598a0119756a39d67
+      size: 7792
+    - path: modeles/texte.joblib
+      hash: md5
+      md5: b0dcd1ca748d278cfe7f34ad43882007
+      size: 34885
+    - path: modeles/texte.json
+      hash: md5
+      md5: 98768c77064139f1597d970f8673a6d6
+      size: 790
     - path: uv.lock
       hash: md5
       md5: 9eea9af2b1fbf3d779344874735ee319
@@ -110,10 +130,10 @@ stages:
       md5: db206af47062df5b27a11eeec42d2772
       size: 2301
     outs:
-    - path: resultats-calibration-transport.json
+    - path: resultats-calibration-final.json
       hash: md5
-      md5: 9aa7f99f6b643484f83971934f1e1995
-      size: 19213
+      md5: e7fef88846966f50e56e3e193f8ed09f
+      size: 18914
   chronometrage:
     cmd: python evaluation_chronometrage.py --output 
       resultats-chronometrage-transport.json
@@ -561,3 +581,72 @@ stages:
       hash: md5
       md5: 4c15bcd5bd6d766f547ac0eb551c202e
       size: 5064
+  controle_yolo:
+    cmd: python evaluation_yolo.py
+    deps:
+    - path: app/media.py
+      hash: md5
+      md5: de7cfb155ba1a4a6d9a6f70400053656
+      size: 15886
+    - path: app/objects.py
+      hash: md5
+      md5: 3cbc0585d5533d454234bae910f16a49
+      size: 4611
+    - path: evaluation.py
+      hash: md5
+      md5: f88278fd89cc679598a0119756a39d67
+      size: 7792
+    - path: evaluation_yolo.py
+      hash: md5
+      md5: 6f2508deba4a08156d6a99f8876f054d
+      size: 1698
+    - path: modeles/yolox_s.onnx
+      hash: md5
+      md5: 162fa8fdc3979a395018701b60ff02fe
+      size: 35858002
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation_yolo/images
+      hash: md5
+      md5: ce946c489d7e9a3b08134add61963486.dir
+      size: 840664
+      nfiles: 6
+    - path: validation_yolo/manifest.json
+      hash: md5
+      md5: e292a6459bc50798148e507e4078a60f
+      size: 1849
+    outs:
+    - path: resultats-yolo.json
+      hash: md5
+      md5: 793fd36eb34bf2f0ab2bb7bbe118eb1a
+      size: 2460
+  entrainement_texte:
+    cmd: python entrainer_modele.py
+    deps:
+    - path: app/text_model.py
+      hash: md5
+      md5: de472e7054c878d098adfd49346ab2dd
+      size: 3123
+    - path: donnees/entrainement-texte.jsonl
+      hash: md5
+      md5: 7fd61fd640b7d024284cb43964f726ae
+      size: 6190
+    - path: entrainer_modele.py
+      hash: md5
+      md5: 8698964440e05eb4fa8d8ab9482446d8
+      size: 2271
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    outs:
+    - path: modeles/texte.joblib
+      hash: md5
+      md5: b0dcd1ca748d278cfe7f34ad43882007
+      size: 34885
+    - path: modeles/texte.json
+      hash: md5
+      md5: 98768c77064139f1597d970f8673a6d6
+      size: 790
