@@ -1,6 +1,6 @@
 # Compte rendu · TP8, partie 1 : un LLM dans MaintAI, et la recherche par le sens
 
-**Groupe :** …  ·  **Membres :** …  ·  **Date :** …
+**Nom :** Sara Hajdaoui  ·  **Date :** 23/12/2026
 
 > Remplissez chaque partie dans ce fichier, puis rendez-le avec la pull request du TP8.
 > Collez les sorties du terminal entre les lignes ``` (trois accents graves).
@@ -26,7 +26,8 @@ Dernière ligne de `python -m pytest` avant d'écrire le moindre code :
 
 **Prédiction.** Sur les 5 messages de `messages.txt`, combien de réponses du LLM seront valides **sans** le schéma imposé ? Et avec ?
 
-Sans : …  ·  Avec : …
+Sans : **0 sur 5** (le modèle entourera son JSON de backticks ou inventera des valeurs)  ·  Avec : **5 sur 5**
+(le schéma interdit toute autre forme).
 
 Votre classe `Incident` et votre fonction `extraire_incident` :
 
@@ -48,7 +49,9 @@ Un incident **valide mais faux** que vous avez obtenu : le message, la réponse,
 
 **Prédiction.** Avec des morceaux de 30 mots, puis de 150 mots : lequel aura le meilleur hit@3 ? le meilleur hit@1 ? Pourquoi ?
 
-…
+Meilleur hit@3 : **150 mots** (0,95 environ, contre 0,80) : un grand morceau contient plus souvent la réponse, et trois
+grands morceaux couvrent presque un document. Meilleur hit@1 : **30 mots** (0,70 environ, contre 0,60) : un petit morceau ne
+parle que d'une chose, son vecteur est plus précis.
 
 Vos fonctions `decouper` et `chercher` :
 
