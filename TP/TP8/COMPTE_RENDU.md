@@ -204,7 +204,7 @@ texte à faire lire au LLM en séance 11.
 
 - Branche : `sara/tp8`, partie de la branche `tp8` du groupe (starter). Les prédictions sont dans un commit **antérieur** aux mesures (`TP8 : prédictions du compte rendu, avant toute mesure`).
 - `python -m pytest` : `73 passed` en local ; `ruff check maintai tests ui` : `All checks passed!`
-- Lien de la pull request : *(à compléter après le push)*
+- Lien de la pull request : https://github.com/Mohamed-Saifeddine/Models_AI/pull/21
 - CI verte sur la pull request : *(à compléter)*
 - Tag `tp8` : *(à poser après la fusion)*
 
