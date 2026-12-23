@@ -205,9 +205,11 @@ texte à faire lire au LLM en séance 11.
 - Branche : `sara/tp8`, partie de la branche `tp8` du groupe (starter). Les prédictions sont dans un commit **antérieur** aux mesures (`TP8 : prédictions du compte rendu, avant toute mesure`).
 - `python -m pytest` : `73 passed` en local ; `ruff check maintai tests ui` : `All checks passed!`
 - Lien de la pull request : https://github.com/Mohamed-Saifeddine/Models_AI/pull/21
-- CI verte sur la pull request : *(à compléter)*
-- Tag `tp8` : *(à poser après la fusion)*
+- CI verte sur la pull request : oui, `73 passed` et image Docker construite
+- Tag `tp8` : posé sur `main` après la fusion de la pull request
 
 ## 7. Ce qui reste flou
 
-*(à compléter)*
+- Comment savoir si 15 questions de test suffisent pour choisir une taille de morceaux ?
+- Comment empêcher le LLM d'obéir à une phrase piégée dans un document (`note_fournisseur_filtres.md`) ?
+- Comment repérer automatiquement un incident valide mais faux ?
