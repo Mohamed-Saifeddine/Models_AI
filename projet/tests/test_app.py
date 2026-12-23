@@ -159,3 +159,31 @@ def test_yolo_alert_has_localization_and_can_be_reviewed(client, monkeypatch):
     assert alert["image_jpeg_base64"]
     assert client.post("/api/avis", headers=AUTH,
                        json={"categorie": "objet_sensible", "choix": "écartée"}).status_code == 204
+
+def test_evaluation_worker_combines_audio_and_visual_reports(monkeypatch):
+    from app import evaluation_worker
+
+    monkeypatch.setenv("APP_EVALUATION_ISOLATED", "1")
+    calls = []
+
+    def simulate(request):
+        calls.append(request)
+        audio = request.get("analyse_visual") is False
+        category = "audio" if audio else "image_vidéo"
+        check = "Paroles" if audio else "Violence visuelle"
+        return {
+            "report": {"alertes": [{"categorie": "langage_grossier" if audio else "violence_visuelle",
+                                    "element": category, "debut_s": 2 if audio else 1,
+                                    "score": 0.9, "preuve": "test"}],
+                       "controles": [{"nom": "Métadonnées", "statut": "non_fourni"},
+                                     {"nom": check, "statut": "analysé"}], "duree_s": 4},
+            "trace": [{"start": 2, "end": 3, "text": "test", "words": []}] if audio else [],
+        }
+
+    monkeypatch.setattr(evaluation_worker, "run_worker", simulate)
+    trace = []
+    result = evaluation_worker.review_for_evaluation("titre", "", "clip.mp4", None, audio_trace=trace)
+    assert [alert.element for alert in result.alertes] == ["image_vidéo", "audio"]
+    assert [check.nom for check in result.controles] == ["Métadonnées", "Paroles", "Violence visuelle"]
+    assert len(trace) == 1
+    assert calls[0]["title"] == "" and calls[1]["title"] == "titre"

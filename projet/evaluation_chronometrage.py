@@ -64,7 +64,7 @@ def evaluate(legacy_root=None):
     if legacy_root:
         from app.review import review
     else:
-        from app.evaluation_worker import review_for_evaluation as review
+        from app.evaluation_worker import review_batch_for_evaluation
 
     if legacy_root:
         # Reuse the transcription already computed by the legacy analysis.
@@ -72,6 +72,9 @@ def evaluate(legacy_root=None):
         media.transcribe = lru_cache(maxsize=1)(load_transcript)
     records = json.loads((LOT / "annotations.json").read_text(encoding="utf-8"))
     rows = []
+    if not legacy_root:
+        jobs = [("", "", LOT / "medias" / (row["id"] + ".mp4"), None) for row in records]
+        results = iter(review_batch_for_evaluation(jobs, trace=True))
     for row in records:
         path = LOT / "medias" / (row["id"] + ".mp4")
         reference = row["transcription"]
@@ -81,8 +84,7 @@ def evaluate(legacy_root=None):
             hypothesis = " ".join(text for _, _, text in transcript)
             reference_alert = bool(text_model.text_scores([reference])[0] >= text_model.TEXT_THRESHOLD)
         else:
-            transcript = []
-            result = review("", "", path, None, audio_trace=transcript)
+            result, transcript = next(results)
             hypothesis = " ".join(segment.text for segment in transcript)
             ref_segment = media.SpeechSegment(0, float(result.duree_s), reference)
             reference_alert = any(text_model.audio_alert_candidates([ref_segment]))

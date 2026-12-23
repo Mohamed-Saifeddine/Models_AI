@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from app.evaluation_worker import review_for_evaluation as review
+from app.evaluation_worker import review_batch_for_evaluation
 from evaluation import metrics
 
 HERE = Path(__file__).resolve().parent
@@ -22,9 +22,9 @@ def main():
     args = parser.parse_args()
     manifest = json.loads((LOT / "manifest.json").read_text(encoding="utf-8"))
     details = []
-    for row in manifest:
-        path = LOT / "medias" / (row["id"] + ".mp4")
-        report = review(row["titre"], "", path, None, publication=True)
+    jobs = [(row["titre"], "", LOT / "medias" / (row["id"] + ".mp4"), None) for row in manifest]
+    results = review_batch_for_evaluation(jobs, publication=True)
+    for row, (report, _) in zip(manifest, results, strict=True):
         controls = {check.nom: check.statut for check in report.controles}
         decisions = {}
         for mode, (check, category, element) in MODES.items():

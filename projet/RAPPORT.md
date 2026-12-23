@@ -179,6 +179,12 @@ La validation croisée sur 80 phrases compare régression logistique, Naive Baye
 
 Le recalcul sur les 14 clips de calibration a utilisé Whisper Base sur cette machine. Les contrôles annotés ont tous été exécutés. Le langage grossier obtient une précision de 100 % et un rappel de 83,3 % tous canaux confondus. Le texte à l’image atteint 100 % de précision et de rappel. L’audio atteint 100 % de précision et 80 % de rappel. La violence visuelle atteint 100 % de précision et 75 % de rappel. [Résultats actuels](resultats-calibration-final.json)
 
+### Vérification des minutages après isolation des modèles
+
+Les dix clips du lot chronométré ont été réévalués avec Whisper Base. Les quatre intervalles de violence et les deux intervalles OCR sont retrouvés. Trois des quatre intervalles audio sont retrouvés. La précision des intervalles est de 100 % sur chacun des trois canaux. Les erreurs médianes de début sont respectivement 0,75 s, 0,625 s et 0,10 s. Le taux d’erreur de transcription (WER) est de 10,7 %.
+
+Le lot de publication de huit clips retrouve également les deux cas positifs par canal (titre, audio, OCR et violence) avec une précision et un rappel de 100 % sur ce lot synthétique. [Résultats chronométrés](resultats-chronometrage-final.json) · [Résultats de publication](resultats-publication-final.json)
+
 ## 6 Architecture prévue et réalisée
 
 L’interface envoie un formulaire à l’API FastAPI. L’API vérifie la clé, le format et la taille des entrées. PyAV décode une image environ toutes les secondes ainsi que la piste audio. Les modules de texte, de vision et d’audio produisent les alertes. Le navigateur présente le bilan de chaque contrôle, permet de revenir au minutage et exporte le rapport. Une indisponibilité de modèle est affichée dans le bilan. L’assistant consulte son propre corpus à partir de la question et, le cas échéant, de la catégorie et du type d’alerte.

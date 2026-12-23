@@ -125,7 +125,7 @@ Le serveur supprime le dossier temporaire de traitement après la demande. Le na
 | Classificateur de texte | 80 phrases d’entraînement et 12 phrases fictives distinctes de test | **5 cas sur 6 détectés** · précision 100 % · rappel 83,3 % · F1 90,9 %. |
 | Chaîne multimodale | 4 clips fictifs encodés et 4 miniatures | Le seul cas de langage à l’écran, le seul cas dans les paroles et les deux cas de violence visuelle ont été retrouvés au niveau des clips. |
 | Recherche documentaire | 10 questions couvertes et 2 hors corpus | **10 sources attendues sur 10** et **2 abstentions sur 2**. |
-| Tests de l’application | 24 tests automatisés, dont certains utilisent des sorties simulées des modèles | **24 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
+| Tests de l’application | 25 tests automatisés, dont certains utilisent des sorties simulées des modèles | **25 réussites**. Les tests couvrent notamment l’accès, les formats refusés, le rapport partiel, l’assistant et les avis. |
 
 La **précision** mesure la part des alertes justes. Le **rappel** mesure la part des cas annotés qui ont été détectés. Le **F1** combine ces deux mesures. Sur les 12 phrases, le classificateur a manqué un mot grossier cité dans un contexte pédagogique. Les quatre clips multimédias ont servi au développement et à la démonstration. Cette première évaluation de démonstration mesure la détection au niveau du clip. [Résultats textuels et documentaires](resultats.json) · [Résultats multimédias](resultats-medias.json) · [Annotations de la démo](demo/manifest.json) · [Tests automatisés](tests/test_app.py)
 
@@ -236,6 +236,14 @@ Les huit créations évaluent la version courante sans modifier les seuils. Le m
 #### Résultats actuels des contrôles multimédias
 
 Le recalcul sur les 14 clips de calibration a utilisé Whisper Base sur cette machine. Les contrôles annotés ont tous été exécutés. Le langage grossier obtient une précision de 100 % et un rappel de 83,3 % tous canaux confondus. Le texte à l’image atteint 100 % de précision et de rappel. L’audio atteint 100 % de précision et 80 % de rappel. La violence visuelle atteint 100 % de précision et 75 % de rappel. [Résultats actuels](resultats-calibration-final.json)
+
+### Vérification des minutages après isolation des modèles
+
+Les dix clips du lot chronométré ont été réévalués avec Whisper Base. Les quatre intervalles de violence et les deux intervalles OCR sont retrouvés. Trois des quatre intervalles audio sont retrouvés. La précision des intervalles est de 100 % sur chacun des trois canaux. Les erreurs médianes de début sont respectivement 0,75 s, 0,625 s et 0,10 s. Le taux d’erreur de transcription (WER) est de 10,7 %.
+
+Le lot de publication de huit clips retrouve également les deux cas positifs par canal (titre, audio, OCR et violence) avec une précision et un rappel de 100 % sur ce lot synthétique. [Résultats chronométrés](resultats-chronometrage-final.json) · [Résultats de publication](resultats-publication-final.json)
+
+Le pipeline DVC complet a été reproduit. Le conteneur Docker a été construit et testé avec le modèle YOLOX embarqué, l’analyse texte, le monitoring et Ollama. La persistance du compteur SQLite après redémarrage est vérifiée. [Vérification du déploiement](DEPLOIEMENT.md)
 
 ### 6. Démarrer et présenter la démo
 

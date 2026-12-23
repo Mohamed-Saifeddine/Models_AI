@@ -8,7 +8,7 @@ from pathlib import Path
 from sklearn.metrics import confusion_matrix, precision_recall_fscore_support
 
 from app.assistant import answer
-from app.evaluation_worker import review_for_evaluation as review
+from app.evaluation_worker import review_batch_for_evaluation
 from app.text_model import DATA, ROOT, WRITTEN_THRESHOLD, read_examples, written_scores
 from baseline_text import KEYWORDS
 
@@ -30,9 +30,10 @@ def evaluate_media(directory, manifest_path):
         "langage_audio": ("langage_grossier", {"audio"}, "Paroles"),
         "violence": ("violence_visuelle", {"image_vidéo", "miniature"}, "Violence visuelle"),
     }
-    for example in manifest:
-        stem = directory / example["id"]
-        result = review(example["titre"], "", stem.with_suffix(".mp4"), stem.with_suffix(".png"))
+    jobs = [(example["titre"], "", (directory / example["id"]).with_suffix(".mp4"),
+             (directory / example["id"]).with_suffix(".png")) for example in manifest]
+    results = review_batch_for_evaluation(jobs)
+    for example, (result, _) in zip(manifest, results, strict=True):
         checks = {check.nom: check.statut for check in result.controles}
         predictions = {
             key: any(a.categorie == category and a.element in elements for a in result.alertes)

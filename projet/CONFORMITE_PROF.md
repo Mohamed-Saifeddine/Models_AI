@@ -50,6 +50,12 @@ flowchart TD
 Le faible nombre de photographies YOLO limite les conclusions. Le monitoring détecte des variations de fréquence, qui demandent une vérification humaine avant une mise à jour des modèles. 
 
 
-## État des vérifications du 18 décembre 2026
+## État des vérifications finales
 
-Les 24 tests automatisés passent. Le classificateur entraîné, son évaluation textuelle, le lot de calibration de 14 clips et le détecteur YOLOX ont été reproduits avec DVC. Les contrôles audio de la calibration utilisent Whisper Base. Le recalcul de tous les anciens lots s’est interrompu au contrôle chronométré sur un arrêt natif du processus Windows. Les résultats précédents sont fournis avec le projet. La configuration Docker Compose a été validée et le moteur Docker était indisponible lors du contrôle de cette version.
+- Les 25 tests automatisés passent.
+- DVC reproduit toutes les étapes du pipeline. La commande dvc status confirme que les sorties et leurs dépendances sont à jour.
+- La calibration sur 14 clips, le contrôle chronométré sur 10 clips, la validation du rapport sur 8 clips et le lot YOLO sont reproduits. Les mesures audio utilisent Whisper Base sur cette machine.
+- Le conteneur Docker est construit et son contrôle de santé réussit. L’analyse de texte, le modèle local YOLOX sur une photographie et le monitoring ont été testés à l’intérieur du conteneur. L’assistant répond avec Ollama en mode génératif local et une source du corpus. Le compteur SQLite est conservé après redémarrage du conteneur.
+- Les résultats de détection et de minutage continuent de caractériser les lots de test annotés.
+
+[Mesures chronométrées](resultats-chronometrage-final.json) · [Rapport multimodal](resultats-publication-final.json) · [Procédure Docker](DEPLOIEMENT.md)

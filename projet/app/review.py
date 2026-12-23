@@ -122,7 +122,8 @@ def object_alerts(images, duration):
         )
 
 
-def review(title, description, video_path, thumbnail_path, *, audio_trace=None, publication=False):
+def review(title, description, video_path, thumbnail_path, *, audio_trace=None, publication=False,
+           analyse_audio=True, analyse_visual=True):
     inputs = [
         (element, text, None, None)
         for element, text in (("titre", title), ("description", description))
@@ -139,51 +140,53 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
         images.extend(("image_vidéo", timestamp, image) for timestamp, image in frames)
 
     alerts = []
-    if has_audio:
-        release(media.clip, media.ocr_engine, objects.session)
-        try:
-            segments = media.transcribe(video_path, duration)
-            if audio_trace is not None:
-                audio_trace.extend(segments)
-            for start, end, text, score in audio_alert_candidates(segments):
-                alerts.append(Alert(
-                    categorie="langage_grossier", element="audio", debut_s=start, fin_s=end,
-                    score=round(score, 3), preuve=text[:500],
-                ))
-            checks.append(Check(nom="Paroles", statut="analysé", note=f"{len(segments)} segments transcrits. Whisper {media.speech_model_variant}."))
-        except Exception:
-            LOGGER.warning("Transcription indisponible")
-            checks.append(Check(nom="Paroles", statut="indisponible"))
-        finally:
-            release(media.whisper_model)
-    else:
-        note = "Le MP4 ne contient pas de piste audio." if video_path else None
-        checks.append(Check(nom="Paroles", statut="non_fourni", note=note))
+    if analyse_audio:
+        if has_audio:
+            release(media.clip, media.ocr_engine, objects.session)
+            try:
+                segments = media.transcribe(video_path, duration)
+                if audio_trace is not None:
+                    audio_trace.extend(segments)
+                for start, end, text, score in audio_alert_candidates(segments):
+                    alerts.append(Alert(
+                        categorie="langage_grossier", element="audio", debut_s=start, fin_s=end,
+                        score=round(score, 3), preuve=text[:500],
+                    ))
+                checks.append(Check(nom="Paroles", statut="analysé", note=f"{len(segments)} segments transcrits. Whisper {media.speech_model_variant}."))
+            except Exception:
+                LOGGER.warning("Transcription indisponible")
+                checks.append(Check(nom="Paroles", statut="indisponible"))
+            finally:
+                release(media.whisper_model)
+        else:
+            note = "Le MP4 ne contient pas de piste audio." if video_path else None
+            checks.append(Check(nom="Paroles", statut="non_fourni", note=note))
 
-    if images:
-        try:
-            ocr_inputs = []
-            previous_video_text = None
-            for element, timestamp, image in images:
-                text = media.visible_text(image).strip()
-                if text and (element == "miniature" or text != previous_video_text):
-                    ocr_inputs.append((element, text, timestamp, None))
-                if element == "image_vidéo":
-                    previous_video_text = text
-            inputs.extend(ocr_inputs)
-            checks.append(Check(nom="Texte à l’image", statut="analysé", note=f"{len(images)} images examinées."))
-        except Exception:
-            LOGGER.warning("OCR indisponible")
-            checks.append(Check(nom="Texte à l’image", statut="indisponible"))
-        try:
-            scores = media.vision_evidence([image for _, _, image in images])
-            alerts.extend(visual_alerts(images, scores, duration))
-            checks.append(Check(nom="Violence visuelle", statut="analysé", note=f"{len(images)} images examinées."))
-        except Exception:
-            LOGGER.warning("Modèle visuel indisponible")
-            checks.append(Check(nom="Violence visuelle", statut="indisponible"))
-    else:
-        checks.extend(Check(nom=name, statut="non_fourni") for name in ("Texte à l’image", "Violence visuelle"))
+    if analyse_visual:
+        if images:
+            try:
+                ocr_inputs = []
+                previous_video_text = None
+                for element, timestamp, image in images:
+                    text = media.visible_text(image).strip()
+                    if text and (element == "miniature" or text != previous_video_text):
+                        ocr_inputs.append((element, text, timestamp, None))
+                    if element == "image_vidéo":
+                        previous_video_text = text
+                inputs.extend(ocr_inputs)
+                checks.append(Check(nom="Texte à l’image", statut="analysé", note=f"{len(images)} images examinées."))
+            except Exception:
+                LOGGER.warning("OCR indisponible")
+                checks.append(Check(nom="Texte à l’image", statut="indisponible"))
+            try:
+                scores = media.vision_evidence([image for _, _, image in images])
+                alerts.extend(visual_alerts(images, scores, duration))
+                checks.append(Check(nom="Violence visuelle", statut="analysé", note=f"{len(images)} images examinées."))
+            except Exception:
+                LOGGER.warning("Modèle visuel indisponible")
+                checks.append(Check(nom="Violence visuelle", statut="indisponible"))
+        else:
+            checks.extend(Check(nom=name, statut="non_fourni") for name in ("Texte à l’image", "Violence visuelle"))
 
     for (element, text, start, end), score in zip(inputs, written_scores([row[1] for row in inputs]), strict=True):
         if score >= WRITTEN_THRESHOLD:
@@ -195,17 +198,18 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
     duration = round(duration, 2) if duration else None
     if publication:
         enriched = list(publication_alerts(alerts, images))
-        if images:
-            try:
-                localized = list(object_alerts(images, duration))
-                enriched.extend(localized)
-                checks.append(Check(nom="Objets sensibles (YOLO)", statut="analysé",
-                                    note=f"{len(images)} images examinées. Couteaux et ciseaux."))
-            except Exception:
-                LOGGER.exception("Détecteur YOLO indisponible")
-                checks.append(Check(nom="Objets sensibles (YOLO)", statut="indisponible"))
-        else:
-            checks.append(Check(nom="Objets sensibles (YOLO)", statut="non_fourni"))
+        if analyse_visual:
+            if images:
+                try:
+                    localized = list(object_alerts(images, duration))
+                    enriched.extend(localized)
+                    checks.append(Check(nom="Objets sensibles (YOLO)", statut="analysé",
+                                        note=f"{len(images)} images examinées. Couteaux et ciseaux."))
+                except Exception:
+                    LOGGER.exception("Détecteur YOLO indisponible")
+                    checks.append(Check(nom="Objets sensibles (YOLO)", statut="indisponible"))
+            else:
+                checks.append(Check(nom="Objets sensibles (YOLO)", statut="non_fourni"))
         release(media.clip, media.ocr_engine, objects.session)
         enriched.sort(key=lambda alert: (alert.debut_s is not None, alert.debut_s or 0, alert.categorie))
         return PublicationReview(alertes=enriched, controles=checks, duree_s=duration)
