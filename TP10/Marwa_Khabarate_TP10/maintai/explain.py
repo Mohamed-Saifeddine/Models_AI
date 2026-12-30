@@ -21,8 +21,8 @@ from maintai.data import load_data, split
 
 def importance_globale(model) -> dict:
     """Le coefficient de chaque variable standardisée : l'effet d'un écart-type sur le logit."""
-    coefs = model.named_steps["clf"].coef_[0]
-    return {f: round(float(c), 3) for f, c in zip(FEATURES, coefs)}
+    coefficients = model.named_steps["clf"].coef_[0]
+    return {f: round(float(c), 3) for f, c in zip(FEATURES, coefficients, strict=True)}
 
 
 def importance_permutation(model, X, y, n_repeats: int = 10) -> dict:
@@ -35,15 +35,17 @@ def contributions(model, releve: dict) -> dict:
     """Valeurs SHAP exactes d'un relevé, sur l'échelle du logit."""
     clf = model.named_steps["clf"]
     z = model.named_steps["scale"].transform(pd.DataFrame([releve])[FEATURES])[0]
-    contribs = {f: float(c * v) for f, c, v in zip(FEATURES, clf.coef_[0], z)}
+    effets = dict(zip(FEATURES, clf.coef_[0] * z, strict=True))
     base = float(clf.intercept_[0])
-    logit = base + sum(contribs.values())
-    triees = sorted(contribs.items(), key=lambda fv: abs(fv[1]), reverse=True)
+    logit = base + math.fsum(effets.values())
+    ordre = sorted(effets, key=lambda f: abs(effets[f]), reverse=True)
+    t = math.exp(-abs(logit))
+    probabilite = 1 / (1 + t) if logit >= 0 else t / (1 + t)
     return {
         "base": round(base, 3),
-        "contributions": {f: round(v, 3) for f, v in triees},
+        "contributions": {f: round(float(effets[f]), 3) for f in ordre},
         "logit": round(logit, 3),
-        "probabilite": round(1 / (1 + math.exp(-logit)), 4),
+        "probabilite": round(probabilite, 4),
     }
 
 

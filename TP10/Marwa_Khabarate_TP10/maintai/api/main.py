@@ -123,10 +123,7 @@ def explain(reading: SensorReading) -> ExplicationOut:
     """TP10 : la probabilité, et ce que chaque variable y a contribué."""
     predictor = state.get("predictor")
     if predictor is None:
-        raise HTTPException(
-            status_code=503,
-            detail="Modèle non chargé : lancez python -m maintai.train puis redémarrez l'API",
-        )
+        raise HTTPException(status_code=503, detail="Modèle non chargé")
     return ExplicationOut(**contributions(predictor.model, reading.model_dump()))
 
 

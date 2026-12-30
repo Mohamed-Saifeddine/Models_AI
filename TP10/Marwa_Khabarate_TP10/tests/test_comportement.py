@@ -37,16 +37,15 @@ def test_qualite_minimale_au_seuil_choisi(model, trained_model):
 
 @pytest.mark.parametrize("variable", FEATURES)
 def test_plus_d_usure_ne_fait_jamais_baisser_le_risque(model, variable):
-    plus_use = {**NORMAL, variable: NORMAL[variable] + HAUSSES[variable]}
-    assert proba(model, plus_use) > proba(model, NORMAL)
+    modifie = {**NORMAL, variable: NORMAL[variable] + HAUSSES[variable]}
+    assert proba(model, modifie) > proba(model, NORMAL)
 
 
 def test_l_ordre_des_champs_ne_change_rien(model):
-    a_l_envers = dict(reversed(list(NORMAL.items())))
-    assert list(a_l_envers) != list(NORMAL)
-    assert proba(model, a_l_envers) == pytest.approx(proba(model, NORMAL))
+    inverse = dict(reversed(NORMAL.items()))
+    assert proba(model, inverse) == pytest.approx(proba(model, NORMAL))
 
 
 def test_une_machine_tres_usee_declenche_une_alerte(model):
-    usee = {"temperature_c": 85.0, "vibration_mm_s": 9.0, "load_pct": 95.0, "runtime_hours": 19000}
+    usee = {"temperature_c": 85, "vibration_mm_s": 9, "load_pct": 95, "runtime_hours": 19000}
     assert proba(model, usee) >= get_settings().threshold

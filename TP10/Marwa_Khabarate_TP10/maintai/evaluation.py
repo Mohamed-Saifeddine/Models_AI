@@ -18,26 +18,20 @@ SEUILS = [round(0.05 * i, 2) for i in range(1, 20)]      # 0,05 ; 0,10 ; ... ; 0
 def matrice_confusion(y_vrai, proba, seuil: float) -> dict:
     """Les quatre cases : vrais positifs, faux positifs, faux négatifs, vrais négatifs."""
     m = {"vp": 0, "fp": 0, "fn": 0, "vn": 0}
-    for y, p in zip(y_vrai, proba):
-        alerte = p >= seuil
-        if alerte and y == 1:
-            m["vp"] += 1
-        elif alerte:
-            m["fp"] += 1
-        elif y == 1:
-            m["fn"] += 1
+    for panne, probabilite in zip(y_vrai, proba, strict=True):
+        if probabilite >= seuil:
+            m["vp" if panne == 1 else "fp"] += 1
         else:
-            m["vn"] += 1
+            m["fn" if panne == 1 else "vn"] += 1
     return m
 
 
 def metriques(m: dict) -> dict:
     """Rappel, précision et F1 à partir de la matrice ; 0 quand la division est impossible."""
-    pannes, alertes = m["vp"] + m["fn"], m["vp"] + m["fp"]
-    rappel = m["vp"] / pannes if pannes else 0.0
-    precision = m["vp"] / alertes if alertes else 0.0
-    somme = rappel + precision
-    f1 = 2 * rappel * precision / somme if somme else 0.0
+    vp, fp, fn = m["vp"], m["fp"], m["fn"]
+    rappel = vp / (vp + fn) if vp + fn else 0.0
+    precision = vp / (vp + fp) if vp + fp else 0.0
+    f1 = 2 * vp / (2 * vp + fp + fn) if 2 * vp + fp + fn else 0.0
     return {"rappel": round(rappel, 3), "precision": round(precision, 3), "f1": round(f1, 3)}
 
 
@@ -62,8 +56,9 @@ def meilleur_seuil(lignes: list[dict]) -> dict:
 
 def seuil_theorique(cout_panne: float, cout_alerte: float) -> float:
     """Le seuil qui minimise le coût si les probabilités du modèle sont justes (bien calibrées)."""
-    # p × cout_panne > (1 - p) × cout_alerte  <=>  p > cout_alerte / (cout_alerte + cout_panne)
-    return cout_alerte / (cout_alerte + cout_panne)
+    if cout_panne < 0 or cout_alerte < 0 or cout_panne + cout_alerte == 0:
+        raise ValueError("Les coûts doivent être positifs ou nuls et leur somme strictement positive.")
+    return cout_alerte / (cout_panne + cout_alerte)
 
 
 def main(argv: list[str] | None = None) -> dict:
