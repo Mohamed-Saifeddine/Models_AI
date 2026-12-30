@@ -1,6 +1,6 @@
 # ADR 009 : le seuil d'alerte est choisi par le coût (0,15)
 
-Date : 30/12/2026
+Date : 30/12/2026 · Auteur : Marwa Khabarate
 
 ## Contexte
 Jusqu'ici, le seuil (0,3) venait d'un compromis jugé à l'œil. Le chef d'atelier trouve qu'il y a trop de pannes imprévues et veut un
