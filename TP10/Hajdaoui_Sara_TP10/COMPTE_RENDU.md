@@ -273,7 +273,3 @@ Branche, commits, lien de la pull request, état de la CI (verte ?), tag :
 - La CI du dépôt teste le projet indiqué dans son `ci.yml` (`TP10/Mohamed_Saifeddine_TP10`), pas ce dossier : la preuve pour mon code est
   `133 passed` en local.
 - Tag : `v1.0.0`, commun au groupe, déjà posé (section 4).
-
-## 8. Ce qui reste flou
-
-*(à compléter)*
