@@ -1,6 +1,6 @@
 # ADR 008 : trois morceaux, un seuil de 0,35, des sources vérifiées par le code
 
-Date : 30/12/2026 · Auteur : Sara Hajdaoui
+Date : 30/12/2026
 
 ## Contexte
 L'assistant répond aux techniciens avec un petit modèle (`qwen2.5:1.5b`) qui se trompe et qui peut inventer. Il faut décider ce
