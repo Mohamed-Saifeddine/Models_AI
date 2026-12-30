@@ -1,6 +1,6 @@
 # Fiche du modèle : MaintAI, prédiction de panne
 
-Version : 1.0.0 · Date : 30/12/2026 · Équipe : Sara Hajdaoui, Ilyass Edhoum, Mohamed Saifeddine, Marwa Khabarate
+Version : 1.0.0 · Date : 30/12/2026 · Équipe : Marwa Khabarate
 
 ## Ce que fait le modèle
 Le modèle reçoit un relevé de quatre capteurs d'une machine et rend une probabilité de panne, entre 0 et 1. Si elle atteint le seuil,
