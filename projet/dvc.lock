@@ -5,8 +5,12 @@ stages:
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: f44589ae558e710bbad2beb881989d6c
-      size: 4090
+      md5: 26fe94053d45f341b9096ca4e25ae159
+      size: 3584
+    - path: app/ollama.py
+      hash: md5
+      md5: ec70877be54d4e36cbd3a2c9ee086d3f
+      size: 1919
     - path: app/text_model.py
       hash: md5
       md5: de472e7054c878d098adfd49346ab2dd
@@ -58,20 +62,24 @@ stages:
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: f44589ae558e710bbad2beb881989d6c
-      size: 4090
+      md5: 26fe94053d45f341b9096ca4e25ae159
+      size: 3584
     - path: app/evaluation_worker.py
       hash: md5
       md5: 337a362ba483832731f950a4b717dba5
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
+    - path: app/ollama.py
+      hash: md5
+      md5: ec70877be54d4e36cbd3a2c9ee086d3f
+      size: 1919
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -144,12 +152,12 @@ stages:
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -190,15 +198,15 @@ stages:
     outs:
     - path: resultats-chronometrage-final.json
       hash: md5
-      md5: 69960627831f9894d6154c224e750da4
-      size: 9739
+      md5: 79ba0ad16e0aa653a157fc772b5d718e
+      size: 9745
   controle_sport:
     cmd: python evaluation_sport.py
     deps:
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: chronometrage/medias
       hash: md5
       md5: d260238cfd21f660e3790d0591798af8.dir
@@ -235,8 +243,8 @@ stages:
     deps:
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: evaluation_ordinaire.py
       hash: md5
       md5: f499501ea538d8a2eb29353c66377957
@@ -285,12 +293,12 @@ stages:
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -372,12 +380,12 @@ stages:
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -462,24 +470,28 @@ stages:
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: f44589ae558e710bbad2beb881989d6c
-      size: 4090
+      md5: 26fe94053d45f341b9096ca4e25ae159
+      size: 3584
     - path: app/evaluation_worker.py
       hash: md5
       md5: 337a362ba483832731f950a4b717dba5
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: app/objects.py
       hash: md5
       md5: 3cbc0585d5533d454234bae910f16a49
       size: 4611
+    - path: app/ollama.py
+      hash: md5
+      md5: ec70877be54d4e36cbd3a2c9ee086d3f
+      size: 1919
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -543,20 +555,24 @@ stages:
     deps:
     - path: app/assistant.py
       hash: md5
-      md5: f44589ae558e710bbad2beb881989d6c
-      size: 4090
+      md5: 26fe94053d45f341b9096ca4e25ae159
+      size: 3584
     - path: app/evaluation_worker.py
       hash: md5
       md5: 337a362ba483832731f950a4b717dba5
       size: 5466
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
+    - path: app/ollama.py
+      hash: md5
+      md5: ec70877be54d4e36cbd3a2c9ee086d3f
+      size: 1919
     - path: app/review.py
       hash: md5
-      md5: 90d4b49cce11b510b6cd7414f1a20ede
-      size: 10685
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
     - path: app/schemas.py
       hash: md5
       md5: c274af0bc21557f1f459ec3998140617
@@ -654,8 +670,8 @@ stages:
     deps:
     - path: app/media.py
       hash: md5
-      md5: de7cfb155ba1a4a6d9a6f70400053656
-      size: 15886
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
     - path: app/objects.py
       hash: md5
       md5: 3cbc0585d5533d454234bae910f16a49
@@ -718,3 +734,87 @@ stages:
       hash: md5
       md5: 98768c77064139f1597d970f8673a6d6
       size: 790
+  entrainement_v2:
+    cmd: python entrainer_v2.py
+    deps:
+    - path: app/audio.py
+      hash: md5
+      md5: 4c27151510aa78f6ddbcc20c68bb796e
+      size: 2020
+    - path: app/detection_v2.py
+      hash: md5
+      md5: 0db1f8292b5b190c0458c1dfc6636a6b
+      size: 2450
+    - path: app/media.py
+      hash: md5
+      md5: 34a87cd77c1f7b34c090d093a0a18bad
+      size: 16145
+    - path: app/review.py
+      hash: md5
+      md5: c62c2ee7f191d93c4638fcb4fbe706a9
+      size: 11166
+    - path: app/text_model.py
+      hash: md5
+      md5: de472e7054c878d098adfd49346ab2dd
+      size: 3123
+    - path: donnees/clip-v2.npz
+      hash: md5
+      md5: b3688c7a7ef19731d708d84a04e22558
+      size: 240150
+    - path: donnees/entrainement-texte.jsonl
+      hash: md5
+      md5: 7fd61fd640b7d024284cb43964f726ae
+      size: 6190
+    - path: donnees/texte-test-v2.jsonl
+      hash: md5
+      md5: cfb8f78c077d9df4fdcd33f2db69a413
+      size: 5245
+    - path: donnees/texte-train-v2.jsonl
+      hash: md5
+      md5: d84ef395c87e7251309ef06f98050778
+      size: 9405
+    - path: entrainer_v2.py
+      hash: md5
+      md5: f4d61e05c182420db1742e280c242273
+      size: 7689
+    - path: evaluation.py
+      hash: md5
+      md5: 042a931b634a7cc7939ccf0312b3ff4f
+      size: 7909
+    - path: extraire_clip.py
+      hash: md5
+      md5: 2d2cecadb611c9e9e4255453261238aa
+      size: 1614
+    - path: illustrations.py
+      hash: md5
+      md5: 1be2b4cd99c9a42978f871ef46b22b4f
+      size: 4463
+    - path: modeles/texte.joblib
+      hash: md5
+      md5: b0dcd1ca748d278cfe7f34ad43882007
+      size: 34885
+    - path: modeles/texte.json
+      hash: md5
+      md5: 98768c77064139f1597d970f8673a6d6
+      size: 790
+    - path: uv.lock
+      hash: md5
+      md5: 9eea9af2b1fbf3d779344874735ee319
+      size: 287470
+    - path: validation_detection/manifest.json
+      hash: md5
+      md5: 722c7463b142ae5d20deee992113af0c
+      size: 2724
+    outs:
+    - path: modeles/blessures-v2.joblib
+      hash: md5
+      md5: f3a1d1d5d1be5c978e32bf590e7be0e9
+      size: 140351
+    - path: modeles/detection-v2.json
+      hash: md5
+      md5: e6747351eab6e5334a6cc19933851c0b
+      size: 37736
+    - path: modeles/texte-v2.joblib
+      hash: md5
+      md5: 1de400e564c890992e41267cfed83dd1
+      size: 53628

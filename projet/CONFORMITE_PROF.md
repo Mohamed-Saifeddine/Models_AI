@@ -17,7 +17,7 @@ Application de contrôle avant publication de contenus YouTube. Le créateur vé
 | Réception et validation des entrées | Formulaire, API multipart, clé d’accès, validation des formats, taille, résolution et durée. [API](app/main.py) |
 | Prétraitement | Échantillonnage vidéo, conversion et extraction audio, OCR, représentation TF-IDF, mise au format YOLOX. [Vision](app/media.py) · [Objets](app/objects.py) |
 | Prédiction et post-traitement | Classification, scores, suppression des rectangles redondants, regroupement temporel et rapport. [Logique applicative](app/review.py) |
-| API REST documentée et sécurisée | FastAPI et OpenAPI sur /docs, authentification Bearer et limites de requêtes. |
+| API REST documentée et sécurisée | FastAPI et OpenAPI sur /docs, authentification Bearer et limites de requêtes. [Sécurité](SECURITE.md) |
 | Interface utilisateur | Formulaire, lecteur vidéo, filtres, alertes avec rectangles, avis, notes, exports, assistant et monitoring. [Interface](web/index.html) |
 | Tests | Tests pytest, essais multimédias reproductibles. [Tests](tests) |
 | Versionnement | Git, poids et empreintes, DVC et suivi MLflow. [Pipeline](dvc.yaml) |
@@ -52,10 +52,14 @@ Le faible nombre de photographies YOLO limite les conclusions. Le monitoring dé
 
 ## État des vérifications finales
 
-- Les 25 tests automatisés passent.
+- La version de référence a passé 25 tests automatisés. La version 2 a passé 31 tests avant le renforcement de la sécurité. La version avec sécurité a passé 38 tests. La version audio et montage compte 40 tests Python et 7 tests JavaScript. [Protocole](AUDIO.md)
 - DVC reproduit toutes les étapes du pipeline. La commande dvc status confirme que les sorties et leurs dépendances sont à jour.
 - La calibration sur 14 clips, le contrôle chronométré sur 10 clips, la validation du rapport sur 8 clips et le lot YOLO sont reproduits. Les mesures audio utilisent Whisper Base sur cette machine.
 - Le conteneur Docker est construit et son contrôle de santé réussit. L’analyse de texte, le modèle local YOLOX sur une photographie et le monitoring ont été testés à l’intérieur du conteneur. L’assistant répond avec Ollama en mode génératif local et une source du corpus. Le compteur SQLite est conservé après redémarrage du conteneur.
 - Les résultats de détection et de minutage continuent de caractériser les lots de test annotés.
 
 [Mesures chronométrées](resultats-chronometrage-final.json) · [Rapport multimodal](resultats-publication-final.json) · [Procédure Docker](DEPLOIEMENT.md)
+
+## Extension v2
+
+Le service intègre deux modèles supervisés entraînés sur des données originales, une correction assistée validée par le créateur et le suivi MLflow de chaque entraînement v2. Les mesures historiques restent disponibles pour la comparaison. [Protocole](DETECTION_V2.md) · [Tests des deux modèles](modeles/detection-v2.json)

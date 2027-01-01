@@ -8,9 +8,40 @@ Le tableau de bord s’adapte au téléphone et affiche les compteurs de relectu
 
 La détection écrite reconnaît les jurons explicites et certaines formes masquées. La détection visuelle compare les blessures dessinées à des motifs rouges ordinaires. [Nouveau lot de contrôle](validation_detection/README.md)
 
+## Version 2 — Deux classificateurs entraînés et correction assistée
+
+Le serveur utilise désormais les modèles de [détection v2](app/detection_v2.py). Les résultats antérieurs restent disponibles comme référence. Sur une alerte, choisir **Proposer une correction**, modifier le texte proposé si nécessaire, puis cliquer sur **Appliquer au formulaire** ou **Ignorer**. Relancer l’analyse pour mesurer le résultat. Pour les médias, l’agent indique l’intervention et le passage concerné. Le fichier vidéo reste intact.
+
+| Contrôle | Référence | Version 2 |
+|---|---|---|
+| 48 textes inédits | 13/24 positifs, 1 faux positif | 20/24 positifs, 0 faux positif |
+| 6 miniatures historiques | 2/2 blessures, 2 faux positifs | 2/2 blessures, 0 faux positif |
+| 24 dessins de réglage | 12/12 blessures, 12 faux positifs | 12/12 blessures, 1 faux positif |
+| 20 dessins réservés | 10/10 blessures, 10 faux positifs | 10/10 blessures, 0 faux positif |
+
+Les résultats concernent des exemples synthétiques. Les 40 tests Python et les 7 tests JavaScript passent et les six miniatures historiques ont été contrôlées directement via l’API. [Protocole, entraînement et limites](DETECTION_V2.md) · [Mesures par exemple](modeles/detection-v2.json)
+
+## Audio français et darija, éditeur de passages
+
+Charger un MP4, puis choisir **Français**, **Darija (arabe marocain)** ou **Détection automatique** sous **Langue des paroles**. Le mode darija utilise la transcription arabe de Whisper et des règles de repérage en arabe et en caractères latins. Le français reste le choix initial. Le rapport précise la variante Whisper et le mode choisi.
+
+Sur chaque alerte minutée, ouvrir **Éditer le passage**. Ajuster le début et la fin, écouter avec deux secondes de contexte de chaque côté et choisir une action. **Enregistrer dans le plan** ajoute une instruction au plan de montage. **Exporter CSV** fournit une liste chronologique. Les exports HTML et JSON incluent le plan. Les fichiers source restent intacts.
+
+[Protocole audio et comparaison MLflow](AUDIO.md) · [Origine des extraits](validation_audio/README.md)
+
+## Comparer deux analyses
+
+Après **Appliquer au formulaire**, relancer **Analyser**. L’option **Comparer la prochaine analyse à ce rapport** est cochée automatiquement. Pour une modification manuelle ou un nouveau média, cocher cette option avant la nouvelle analyse. Une analyse réussie réinitialise la case. Le rapport affiche les alertes disparues, persistantes, nouvelles et non comparables.
+
+La comparaison reste dans l’onglet et figure dans les exports HTML et JSON. **Effacer la comparaison** retire le bilan et conserve le rapport courant. Les tests du module s’exécutent avec `node --test tests/comparison.test.mjs`.
+
+## Sécurité de la session locale
+
+Les routes métier vérifient la clé avant de lire le contenu. Les requêtes sont limitées par adresse cliente et les téléversements sont contrôlés pendant la réception. Les refus et dépassements sont visibles dans **Monitoring → Sécurité de la session serveur**. La commande **Déconnecter et effacer** réinitialise l’onglet. [Guide de sécurité](SECURITE.md)
+
 ## Modèles et exigences du cours
 
-YOLOX-S localise les couteaux et ciseaux sur les miniatures et les images échantillonnées. Chaque objet détecté déclenche une alerte de contexte à vérifier avec une vignette encadrée. Le classificateur texte entraîné est livré avec ses poids. Le monitoring enregistre les métriques et compare deux fenêtres successives.
+YOLOX-S localise les couteaux et ciseaux sur les miniatures et les images échantillonnées. Chaque objet détecté déclenche une alerte de contexte à vérifier avec une vignette encadrée. Les deux classificateurs entraînés sont livrés avec leurs poids. Le monitoring enregistre les métriques et compare deux fenêtres successives.
 
 [Correspondance avec les consignes du professeur](CONFORMITE_PROF.md) · [Modèles](modeles/README.md) · [Validation YOLO](validation_yolo/README.md)
 
@@ -63,6 +94,25 @@ Les résultats distinguent les essais textuels et documentaires, les 4 clips de 
 L’assistant recherche dans huit fiches sourcées. Le script `demarrer.ps1` utilise par défaut le modèle local `qwen2.5:1.5b` via Ollama sur `127.0.0.1:11434`. Pour un lancement manuel, définir `OLLAMA_MODEL` avant de lancer Uvicorn. Cette variable permet également de choisir un autre modèle installé. L’application transmet à Ollama le titre et le résumé de la fiche sélectionnée. Si Ollama est indisponible, l’assistant affiche directement le résumé et sa source.
 
 L’[étude de conception](RAPPORT.md) contient les choix d’architecture, les critères d’acceptation et les huit questions de risques. La [procédure de déploiement](DEPLOIEMENT.md) décrit Docker et le monitoring.
+
+## Suivi des expériences avec MLflow
+
+Depuis le dossier du projet, installer les outils puis lancer le suivi. Pour entraîner les deux modèles et enregistrer automatiquement une expérience MLflow, exécuter `uv run --no-sync python entrainer_v2.py`. L’exécution `entrainement-v2` contient la comparaison avec la référence. Le bilan historique ci-dessous reste disponible séparément.
+
+```powershell
+uv sync --locked --group media --group tracking
+uv run --no-sync dvc status
+uv run --no-sync python suivi_mlflow.py
+uv run --no-sync mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+```
+
+Ouvrir [MLflow](http://127.0.0.1:5000), choisir l’expérience `verification-youtube` et ouvrir l’exécution `bilan-multimodal`. Chaque lancement crée une nouvelle exécution. Le script importe les résultats DVC existants. Si le pipeline est périmé, exécuter `uv run --no-sync dvc repro` avant de relancer le suivi.
+
+- **Metrics** rassemble les résultats du pilote, la validation croisée, la calibration, le minutage, la publication, YOLO et la recherche documentaire. Les préfixes distinguent les lots. Par exemple, `calibration_violence_rappel` mesure les clips et `chronometrage_audio_rappel_temporel` mesure les intervalles.
+- **Parameters** indique les seuils, les tailles des jeux et les empreintes du verrou DVC et des modèles.
+- **Artifacts** contient les six fichiers JSON, le classificateur texte et les deux fichiers DVC. Les résultats sont locaux dans `mlflow.db` et `mlruns/`.
+
+Pour recalculer le pilote texte et les questions documentaires dans une exécution distincte, utiliser `uv run --no-sync python evaluation.py --mlflow --output resultats.json`. Le tableau de bord MLflow sert à comparer les expériences. Le monitoring de l’application suit les analyses des utilisateurs.
 
 ## Annoter un clip
 

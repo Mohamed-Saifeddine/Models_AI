@@ -123,3 +123,45 @@ video { width: 100%; max-height: 265px; background: #171a35; border-radius: 9px;
   .checks { grid-template-columns: minmax(0, 1fr); }
 }
 
+
+.correction:not(:empty) { margin: 10px 0; padding: 12px; border-radius: 8px; background: var(--soft); }
+.correction textarea { width: 100%; margin-bottom: 8px; }
+.correction button { margin: 4px 6px 0 0; }
+
+.access.connected .access-actions { width: min(490px, 100%); flex-wrap: wrap; }
+.access.connected .access-actions input { flex: 1 1 145px; }
+#security-summary { margin: 12px 0; }
+#security-summary summary { cursor: pointer; font-size: .9rem; font-weight: 650; }
+#security-summary .report-metrics { margin-top: 10px; }
+#security-summary dt { overflow-wrap: anywhere; }
+
+.compare-option { display: flex; gap: 8px; align-items: center; margin-top: 14px; cursor: pointer; }
+.compare-option input { accent-color: var(--primary); width: 17px; height: 17px; margin: 0; }
+#comparison { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 12px 0; }
+.comparison-content h3 { margin: 0; font-size: 1rem; }
+.comparison-content p { margin: 6px 0; font-size: .88rem; }
+.comparison-counts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 10px 0; }
+.comparison-counts div { padding: 8px; border-radius: 8px; background: #f2f4f8; }
+.comparison-counts dt { font-size: .79rem; font-weight: 600; overflow-wrap: anywhere; }
+.comparison-counts dd { font-size: 1.25rem; font-weight: 750; margin: 2px 0 0; }
+.comparison-counts [data-group="disparues"] { color: #205d47; background: #e3f6ed; }
+.comparison-counts [data-group="persistantes"] { color: #79520f; background: #fff0ce; }
+.comparison-counts [data-group="nouvelles"] { color: #8e2346; background: #f9e5ee; }
+.comparison-list { padding-left: 19px; font-size: .86rem; line-height: 1.6; }
+#comparison button { margin-top: 8px; }
+@media (max-width: 950px) {
+  .comparison-counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+#speech-options select { margin-top: 5px; }
+.passage-editor, #edit-plan { background: #f6f7fc; border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 10px; }
+.passage-editor summary { cursor: pointer; color: var(--primary); font-size: .88rem; font-weight: 650; }
+.passage-fields { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin: 12px 0; }
+.passage-fields label { min-width: 0; }
+.passage-fields input, .passage-fields select { margin-top: 4px; }
+#edit-plan h3 { margin: 0; font-size: 1rem; }
+#edit-list { margin: 8px 0 0; padding-left: 20px; font-size: .87rem; line-height: 1.6; }
+@media (max-width: 480px) {
+  .passage-fields { grid-template-columns: 1fr 1fr; }
+  .passage-fields label:last-child { grid-column: span 2; }
+}

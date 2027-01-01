@@ -45,7 +45,7 @@
       "intervalles_retrouves": 3,
       "precision_temporelle": 1.0,
       "rappel_temporel": 0.75,
-      "erreur_mediane_debut_s": 0.1
+      "erreur_mediane_debut_s": 0.12
     }
   },
   "details": [
@@ -266,12 +266,12 @@
           ],
           "predits": [
             [
-              1.9,
-              2.5
+              1.88,
+              2.48
             ]
           ],
           "erreurs_debut_s": [
-            0.1
+            0.12
           ]
         }
       }
@@ -341,7 +341,7 @@
     {
       "id": "t09",
       "transcription_reference": "Ce bug me fait chier.",
-      "transcription_obtenue": "Ce burb me fait chier.",
+      "transcription_obtenue": "Ce beurre me fait chier.",
       "erreurs_mots": 1,
       "mots_reference": 5,
       "alerte_audio_sur_reference": true,

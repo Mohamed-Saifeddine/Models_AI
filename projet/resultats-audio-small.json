@@ -1,0 +1,2630 @@
+{
+  "modele": "small",
+  "revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "chargement_s": 4.858773099957034,
+  "details": [
+    {
+      "id": "t01",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "6a3398a808b52ef9a19c33c20a90ccdbcc3e16521be6e268e045d4ddcc0d8166",
+      "attendu": [
+        [
+          4,
+          6.104
+        ]
+      ],
+      "transcription": "Bordel, la lumière est tombée.",
+      "cible": "Bordel, la lumière est tombée.",
+      "erreurs_mots": 0,
+      "mots": 5,
+      "latence_s": 11.8163,
+      "segments": [
+        {
+          "start": 3.92,
+          "end": 6.1,
+          "text": "Bordel, la lumière est tombée.",
+          "words": [
+            {
+              "start": 3.92,
+              "end": 4.68,
+              "text": "Bordel,"
+            },
+            {
+              "start": 4.9,
+              "end": 5.06,
+              "text": "la"
+            },
+            {
+              "start": 5.06,
+              "end": 5.32,
+              "text": "lumière"
+            },
+            {
+              "start": 5.32,
+              "end": 5.72,
+              "text": "est"
+            },
+            {
+              "start": 5.72,
+              "end": 6.1,
+              "text": "tombée."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          3.92,
+          4.68
+        ]
+      ],
+      "ameliore": [
+        [
+          3.92,
+          4.68
+        ]
+      ]
+    },
+    {
+      "id": "t02",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "c35aea866b3b049900d168772a03973f840f98f596a822e368b30373a1c76796",
+      "attendu": [],
+      "transcription": "On répète le mouvement ensemble.",
+      "cible": "On répète le mouvement ensemble.",
+      "erreurs_mots": 0,
+      "mots": 5,
+      "latence_s": 11.5857,
+      "segments": [
+        {
+          "start": 2.3,
+          "end": 4.54,
+          "text": "On répète le mouvement ensemble.",
+          "words": [
+            {
+              "start": 2.3,
+              "end": 3.18,
+              "text": "On"
+            },
+            {
+              "start": 3.18,
+              "end": 3.56,
+              "text": "répète"
+            },
+            {
+              "start": 3.56,
+              "end": 3.68,
+              "text": "le"
+            },
+            {
+              "start": 3.68,
+              "end": 4.04,
+              "text": "mouvement"
+            },
+            {
+              "start": 4.04,
+              "end": 4.54,
+              "text": "ensemble."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "t03",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "6dc4d330f7234e1cfe054271f2d07b9d3650244a358cef95373fb84508ece14a",
+      "attendu": [],
+      "transcription": "Le maquillage est visible dans ce plan.",
+      "cible": "Le maquillage est visible dans ce plan.",
+      "erreurs_mots": 0,
+      "mots": 7,
+      "latence_s": 11.9701,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.4,
+          "text": "Le maquillage est visible dans ce plan.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.74,
+              "text": "Le"
+            },
+            {
+              "start": 0.74,
+              "end": 1.3,
+              "text": "maquillage"
+            },
+            {
+              "start": 1.3,
+              "end": 1.42,
+              "text": "est"
+            },
+            {
+              "start": 1.42,
+              "end": 1.78,
+              "text": "visible"
+            },
+            {
+              "start": 1.78,
+              "end": 1.98,
+              "text": "dans"
+            },
+            {
+              "start": 1.98,
+              "end": 2.14,
+              "text": "ce"
+            },
+            {
+              "start": 2.14,
+              "end": 2.4,
+              "text": "plan."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "t04",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "74d754f3d6e59705a3e8f3ad65b89d48537e49cb26aea99be7ede89db79758f5",
+      "attendu": [],
+      "transcription": "Le fichier est enregistré.",
+      "cible": "Le fichier est enregistré.",
+      "erreurs_mots": 0,
+      "mots": 4,
+      "latence_s": 11.0943,
+      "segments": [
+        {
+          "start": 2.64,
+          "end": 5.38,
+          "text": "Le fichier est enregistré.",
+          "words": [
+            {
+              "start": 2.64,
+              "end": 3.76,
+              "text": "Le"
+            },
+            {
+              "start": 3.76,
+              "end": 4.32,
+              "text": "fichier"
+            },
+            {
+              "start": 4.32,
+              "end": 4.58,
+              "text": "est"
+            },
+            {
+              "start": 4.58,
+              "end": 5.38,
+              "text": "enregistré."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "t05",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "9a78b389ba0809be53437ca430da502a8205eff20152bfc717722cef5fa6cb06",
+      "attendu": [
+        [
+          0.75,
+          3.355
+        ]
+      ],
+      "transcription": "Quel saloperie, mon fichier a disparu.",
+      "cible": "Quelle saloperie, mon fichier a disparu.",
+      "erreurs_mots": 1,
+      "mots": 6,
+      "latence_s": 11.9578,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.36,
+          "text": "Quel saloperie, mon fichier a disparu.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.92,
+              "text": "Quel"
+            },
+            {
+              "start": 0.92,
+              "end": 1.68,
+              "text": "saloperie,"
+            },
+            {
+              "start": 1.94,
+              "end": 2.06,
+              "text": "mon"
+            },
+            {
+              "start": 2.06,
+              "end": 2.58,
+              "text": "fichier"
+            },
+            {
+              "start": 2.58,
+              "end": 2.76,
+              "text": "a"
+            },
+            {
+              "start": 2.76,
+              "end": 3.36,
+              "text": "disparu."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          0.92,
+          1.68
+        ]
+      ],
+      "ameliore": [
+        [
+          0.92,
+          1.68
+        ]
+      ]
+    },
+    {
+      "id": "t06",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "060564daaf675cbfb7dcf1f8f8065020d0f7ad79014e4dfb74b7cbe7d2228aee",
+      "attendu": [
+        [
+          2,
+          4.115
+        ]
+      ],
+      "transcription": "Merde, j'ai oublié d'enregistrer.",
+      "cible": "Merde, j'ai oublié d'enregistrer.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 11.8543,
+      "segments": [
+        {
+          "start": 1.84,
+          "end": 4.08,
+          "text": "Merde, j'ai oublié d'enregistrer.",
+          "words": [
+            {
+              "start": 1.84,
+              "end": 2.5,
+              "text": "Merde,"
+            },
+            {
+              "start": 2.7,
+              "end": 2.78,
+              "text": "j"
+            },
+            {
+              "start": 2.78,
+              "end": 2.88,
+              "text": "'ai"
+            },
+            {
+              "start": 2.88,
+              "end": 3.34,
+              "text": "oublié"
+            },
+            {
+              "start": 3.34,
+              "end": 3.42,
+              "text": "d"
+            },
+            {
+              "start": 3.42,
+              "end": 4.08,
+              "text": "'enregistrer."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          1.84,
+          2.5
+        ]
+      ],
+      "ameliore": [
+        [
+          1.84,
+          2.5
+        ]
+      ]
+    },
+    {
+      "id": "t07",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "d00cd68e4ea4e16872c6442dbf8f0535360689fb5d1e95d8b4abdb827970ce5c",
+      "attendu": [],
+      "transcription": "Le rendez-vous commence à midi.",
+      "cible": "Le rendez-vous commence à midi.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 11.2091,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.48,
+          "text": "Le rendez-vous commence à midi.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 1.0,
+              "text": "Le"
+            },
+            {
+              "start": 1.0,
+              "end": 1.22,
+              "text": "rendez"
+            },
+            {
+              "start": 1.22,
+              "end": 1.5,
+              "text": "-vous"
+            },
+            {
+              "start": 1.5,
+              "end": 1.84,
+              "text": "commence"
+            },
+            {
+              "start": 1.84,
+              "end": 2.14,
+              "text": "à"
+            },
+            {
+              "start": 2.14,
+              "end": 2.48,
+              "text": "midi."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "t08",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "dfb96c66b58a3e0f14c413668db426e79f6fbf216d36017b92a6b87a3852efbb",
+      "attendu": [],
+      "transcription": "Aujourd'hui, on change de rues.",
+      "cible": "Aujourd'hui, on change de rue.",
+      "erreurs_mots": 1,
+      "mots": 6,
+      "latence_s": 11.2428,
+      "segments": [
+        {
+          "start": 1.7,
+          "end": 3.76,
+          "text": "Aujourd'hui, on change de rues.",
+          "words": [
+            {
+              "start": 1.7,
+              "end": 2.24,
+              "text": "Aujourd"
+            },
+            {
+              "start": 2.24,
+              "end": 2.74,
+              "text": "'hui,"
+            },
+            {
+              "start": 2.92,
+              "end": 3.02,
+              "text": "on"
+            },
+            {
+              "start": 3.02,
+              "end": 3.3,
+              "text": "change"
+            },
+            {
+              "start": 3.3,
+              "end": 3.5,
+              "text": "de"
+            },
+            {
+              "start": 3.5,
+              "end": 3.76,
+              "text": "rues."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "t09",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "9dd3036504a949c052be89a0d7c10786aece1e3c6fe3ddae87607468caa4cec7",
+      "attendu": [
+        [
+          1.5,
+          2.673
+        ]
+      ],
+      "transcription": "Ce bord me fait chier.",
+      "cible": "Ce bug me fait chier.",
+      "erreurs_mots": 1,
+      "mots": 5,
+      "latence_s": 13.6508,
+      "segments": [
+        {
+          "start": 1.26,
+          "end": 2.64,
+          "text": "Ce bord me fait chier.",
+          "words": [
+            {
+              "start": 1.26,
+              "end": 1.76,
+              "text": "Ce"
+            },
+            {
+              "start": 1.76,
+              "end": 1.96,
+              "text": "bord"
+            },
+            {
+              "start": 1.96,
+              "end": 2.14,
+              "text": "me"
+            },
+            {
+              "start": 2.14,
+              "end": 2.34,
+              "text": "fait"
+            },
+            {
+              "start": 2.34,
+              "end": 2.64,
+              "text": "chier."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          2.34,
+          2.64
+        ]
+      ],
+      "ameliore": [
+        [
+          2.34,
+          2.64
+        ]
+      ]
+    },
+    {
+      "id": "t10",
+      "lot": "fr_chronometrage",
+      "langue": "fr",
+      "duree_s": 8.064,
+      "sha256": "370e1933f3bac347a22b2f30f81085caa6cc555d5f821904208736abb11105a7",
+      "attendu": [],
+      "transcription": "Dans cette scène, les amis discutent.",
+      "cible": "Dans cette scène, les amis discutent.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 14.3539,
+      "segments": [
+        {
+          "start": 2.52,
+          "end": 5.34,
+          "text": "Dans cette scène, les amis discutent.",
+          "words": [
+            {
+              "start": 2.52,
+              "end": 3.26,
+              "text": "Dans"
+            },
+            {
+              "start": 3.26,
+              "end": 3.46,
+              "text": "cette"
+            },
+            {
+              "start": 3.46,
+              "end": 3.9,
+              "text": "scène,"
+            },
+            {
+              "start": 4.2,
+              "end": 4.32,
+              "text": "les"
+            },
+            {
+              "start": 4.32,
+              "end": 4.56,
+              "text": "amis"
+            },
+            {
+              "start": 4.56,
+              "end": 5.34,
+              "text": "discutent."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "fr01",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 1.6602721088435375,
+      "sha256": "e81ac14e8fa479de269dd685c2c792725f94d07ca03cdb955ef97865d1c8ff92",
+      "attendu": [
+        [
+          0,
+          1.6602721088435375
+        ]
+      ],
+      "transcription": "Qu'est-ce que c'est le prix ?",
+      "cible": "Quelle saloperie !",
+      "erreurs_mots": 8,
+      "mots": 2,
+      "latence_s": 12.638,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.5,
+          "text": "Qu'est-ce que c'est le prix ?",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.28,
+              "text": "Qu"
+            },
+            {
+              "start": 0.28,
+              "end": 0.34,
+              "text": "'est"
+            },
+            {
+              "start": 0.34,
+              "end": 0.46,
+              "text": "-ce"
+            },
+            {
+              "start": 0.46,
+              "end": 0.54,
+              "text": "que"
+            },
+            {
+              "start": 0.54,
+              "end": 0.54,
+              "text": "c"
+            },
+            {
+              "start": 0.54,
+              "end": 0.58,
+              "text": "'est"
+            },
+            {
+              "start": 0.58,
+              "end": 0.64,
+              "text": "le"
+            },
+            {
+              "start": 0.64,
+              "end": 0.86,
+              "text": "prix"
+            },
+            {
+              "start": 0.86,
+              "end": 1.5,
+              "text": "?"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "fr02",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 1.9340589569160997,
+      "sha256": "0009a67cff4f976aa621f9063a741fe0b53db2fb025065362685c590b4b03a79",
+      "attendu": [
+        [
+          0,
+          1.9340589569160997
+        ]
+      ],
+      "transcription": "ça me fait chier",
+      "cible": "Ça me fait chier.",
+      "erreurs_mots": 0,
+      "mots": 4,
+      "latence_s": 12.4963,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.08,
+          "text": "ça me fait chier",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.3,
+              "text": "ça"
+            },
+            {
+              "start": 0.3,
+              "end": 0.5,
+              "text": "me"
+            },
+            {
+              "start": 0.5,
+              "end": 0.7,
+              "text": "fait"
+            },
+            {
+              "start": 0.7,
+              "end": 1.08,
+              "text": "chier"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          0.7,
+          1.08
+        ]
+      ],
+      "ameliore": [
+        [
+          0.7,
+          1.08
+        ]
+      ]
+    },
+    {
+      "id": "fr03",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 2.1294784580498867,
+      "sha256": "56836d9a6c2e6d739ea78ec53c3a7d07f49be3145eb6ecbcc0ef73d82129e52c",
+      "attendu": [
+        [
+          0,
+          2.1294784580498867
+        ]
+      ],
+      "transcription": "Merde, la batterie est vide.",
+      "cible": "Merde, la batterie est vide.",
+      "erreurs_mots": 0,
+      "mots": 5,
+      "latence_s": 15.2912,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.42,
+          "text": "Merde, la batterie est vide.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.46,
+              "text": "Merde,"
+            },
+            {
+              "start": 0.62,
+              "end": 0.74,
+              "text": "la"
+            },
+            {
+              "start": 0.74,
+              "end": 1.1,
+              "text": "batterie"
+            },
+            {
+              "start": 1.1,
+              "end": 1.2,
+              "text": "est"
+            },
+            {
+              "start": 1.2,
+              "end": 1.42,
+              "text": "vide."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          0.0,
+          0.46
+        ]
+      ],
+      "ameliore": [
+        [
+          0.0,
+          0.46
+        ]
+      ]
+    },
+    {
+      "id": "fr04",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 2.2565532879818595,
+      "sha256": "96b3462518406f1be99bd6f24f5513d4d7cc829352da269208d6184f3d3e814f",
+      "attendu": [
+        [
+          0,
+          2.2565532879818595
+        ]
+      ],
+      "transcription": "qu'elle bordèle dans le studio.",
+      "cible": "Quel bordel dans le studio !",
+      "erreurs_mots": 3,
+      "mots": 5,
+      "latence_s": 17.0075,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.3,
+          "text": "qu'elle bordèle dans le studio.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.2,
+              "text": "qu"
+            },
+            {
+              "start": 0.2,
+              "end": 0.28,
+              "text": "'elle"
+            },
+            {
+              "start": 0.28,
+              "end": 0.68,
+              "text": "bordèle"
+            },
+            {
+              "start": 0.68,
+              "end": 0.88,
+              "text": "dans"
+            },
+            {
+              "start": 0.88,
+              "end": 1.0,
+              "text": "le"
+            },
+            {
+              "start": 1.0,
+              "end": 1.3,
+              "text": "studio."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.0,
+          1.3
+        ]
+      ]
+    },
+    {
+      "id": "fr05",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 1.8831292517006804,
+      "sha256": "053f42bff79886f523e7a7f26fd0eb32fe277d7e154495f4f6811d9e58a4960e",
+      "attendu": [],
+      "transcription": "La salle ouvre à midi.",
+      "cible": "La salle ouvre à midi.",
+      "erreurs_mots": 0,
+      "mots": 5,
+      "latence_s": 10.211,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.16,
+          "text": "La salle ouvre à midi.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.26,
+              "text": "La"
+            },
+            {
+              "start": 0.26,
+              "end": 0.54,
+              "text": "salle"
+            },
+            {
+              "start": 0.54,
+              "end": 0.8,
+              "text": "ouvre"
+            },
+            {
+              "start": 0.8,
+              "end": 0.84,
+              "text": "à"
+            },
+            {
+              "start": 0.84,
+              "end": 1.16,
+              "text": "midi."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "fr06",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 2.7137414965986393,
+      "sha256": "21e446d1cd05e094d493922cdc0022a0bdb5e874b95e3f8a3ad404d9991449a4",
+      "attendu": [],
+      "transcription": "Le prix du billet est affiché.",
+      "cible": "Le prix du billet est affiché.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 8.9538,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.88,
+          "text": "Le prix du billet est affiché.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.28,
+              "text": "Le"
+            },
+            {
+              "start": 0.28,
+              "end": 0.56,
+              "text": "prix"
+            },
+            {
+              "start": 0.56,
+              "end": 0.74,
+              "text": "du"
+            },
+            {
+              "start": 0.74,
+              "end": 1.12,
+              "text": "billet"
+            },
+            {
+              "start": 1.12,
+              "end": 1.3,
+              "text": "est"
+            },
+            {
+              "start": 1.3,
+              "end": 1.88,
+              "text": "affiché."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "fr07",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 1.852517006802721,
+      "sha256": "8bee86b9a7bca367c6c6baef3b42ae517f3c0bf5620a5be1b9f51aa9c31c44ef",
+      "attendu": [],
+      "transcription": "Notre fichier est prêt.",
+      "cible": "Notre fichier est prêt.",
+      "erreurs_mots": 0,
+      "mots": 4,
+      "latence_s": 6.3771,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.16,
+          "text": "Notre fichier est prêt.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.28,
+              "text": "Notre"
+            },
+            {
+              "start": 0.28,
+              "end": 0.78,
+              "text": "fichier"
+            },
+            {
+              "start": 0.78,
+              "end": 0.96,
+              "text": "est"
+            },
+            {
+              "start": 0.96,
+              "end": 1.16,
+              "text": "prêt."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "fr08",
+      "lot": "fr_synthese",
+      "langue": "fr",
+      "duree_s": 2.2934240362811793,
+      "sha256": "ddc471cc9ac3a58102cceeeb8ef071317235af7cbdf15e7934626caad2e78b90",
+      "attendu": [],
+      "transcription": "Je vais ranger mes affaires.",
+      "cible": "Je vais ranger mes affaires.",
+      "erreurs_mots": 0,
+      "mots": 5,
+      "latence_s": 7.2001,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.5,
+          "text": "Je vais ranger mes affaires.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.24,
+              "text": "Je"
+            },
+            {
+              "start": 0.24,
+              "end": 0.42,
+              "text": "vais"
+            },
+            {
+              "start": 0.42,
+              "end": 0.76,
+              "text": "ranger"
+            },
+            {
+              "start": 0.76,
+              "end": 0.98,
+              "text": "mes"
+            },
+            {
+              "start": 0.98,
+              "end": 1.5,
+              "text": "affaires."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar01",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 1.94421768707483,
+      "sha256": "b55cc8b5eaeda801291c2b18620a475ca8ec036012e09a656a8a053b67e819a0",
+      "attendu": [
+        [
+          0,
+          1.94421768707483
+        ]
+      ],
+      "transcription": "هذا شيء خيراً",
+      "cible": "هادشي خرا",
+      "erreurs_mots": 3,
+      "mots": 2,
+      "latence_s": 7.4846,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.2,
+          "text": "هذا شيء خيراً",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.34,
+              "text": "هذا"
+            },
+            {
+              "start": 0.34,
+              "end": 0.74,
+              "text": "شيء"
+            },
+            {
+              "start": 0.74,
+              "end": 1.2,
+              "text": "خيراً"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar02",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 2.1341043083900226,
+      "sha256": "f4b6ad2b228bb87f1cea8d38f6bfd921f04280b7ffa3fce1d8a5435b169e865a",
+      "attendu": [
+        [
+          0,
+          2.1341043083900226
+        ]
+      ],
+      "transcription": "سيرو تقود",
+      "cible": "سير تقود",
+      "erreurs_mots": 1,
+      "mots": 2,
+      "latence_s": 7.4026,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.24,
+          "text": "سيرو تقود",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": "سيرو"
+            },
+            {
+              "start": 0.64,
+              "end": 1.24,
+              "text": "تقود"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.64,
+          1.24
+        ]
+      ]
+    },
+    {
+      "id": "ar03",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 1.6192290249433106,
+      "sha256": "fdd16ea4b7eefcb81287aeff6d8ad009408c1552e011185cfff10cb7c0b19777",
+      "attendu": [
+        [
+          0,
+          1.6192290249433106
+        ]
+      ],
+      "transcription": "والإحمر",
+      "cible": "وا لحمار",
+      "erreurs_mots": 2,
+      "mots": 2,
+      "latence_s": 10.2965,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 0.76,
+          "text": "والإحمر",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.76,
+              "text": "والإحمر"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar04",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 1.9643083900226757,
+      "sha256": "a240fb94af280b3c9d1ae3ccd4d6a1467643944a7ddd6d600c2a116168521f90",
+      "attendu": [
+        [
+          0,
+          1.9643083900226757
+        ]
+      ],
+      "transcription": "ومكلخ",
+      "cible": "وا مكلخ",
+      "erreurs_mots": 2,
+      "mots": 2,
+      "latence_s": 11.8051,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.18,
+          "text": "ومكلخ",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 1.18,
+              "text": "ومكلخ"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.0,
+          1.18
+        ]
+      ]
+    },
+    {
+      "id": "ar05",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 2.1141950113378685,
+      "sha256": "b83eaf5ed5a09850ff8dc95d6bc4ad0261760d0b6d378c364273c4fe9c39ff17",
+      "attendu": [],
+      "transcription": "هدشي زويدا",
+      "cible": "هادشي زوين",
+      "erreurs_mots": 2,
+      "mots": 2,
+      "latence_s": 10.9374,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.36,
+          "text": "هدشي زويدا",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.64,
+              "text": "هدشي"
+            },
+            {
+              "start": 0.64,
+              "end": 1.36,
+              "text": "زويدا"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar06",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 2.552517006802721,
+      "sha256": "afeeac1dfae88187af97b5fa31c28a1c39789cabac1c88f3e823fd60ed7fe145",
+      "attendu": [],
+      "transcription": "غاد ينمشي للدار",
+      "cible": "غادي نمشي للدار",
+      "erreurs_mots": 2,
+      "mots": 3,
+      "latence_s": 10.7148,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.7,
+          "text": "غاد ينمشي للدار",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.46,
+              "text": "غاد"
+            },
+            {
+              "start": 0.46,
+              "end": 1.16,
+              "text": "ينمشي"
+            },
+            {
+              "start": 1.16,
+              "end": 1.7,
+              "text": "للدار"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar07",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 1.9658956916099772,
+      "sha256": "d27b187ca05b9e63b3bd68f3c0b6700149cf84c76f3d45bf0854ca0d92282d25",
+      "attendu": [],
+      "transcription": "في نوم ميسياتي",
+      "cible": "فين مشيتي",
+      "erreurs_mots": 3,
+      "mots": 2,
+      "latence_s": 11.7388,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.24,
+          "text": "في نوم ميسياتي",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.3,
+              "text": "في"
+            },
+            {
+              "start": 0.3,
+              "end": 0.66,
+              "text": "نوم"
+            },
+            {
+              "start": 0.66,
+              "end": 1.24,
+              "text": "ميسياتي"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ar08",
+      "lot": "ar_synthese",
+      "langue": "ar",
+      "duree_s": 2.1941043083900227,
+      "sha256": "5a44af0a20d6947acc9e2b964fc347081d6bb9cef23e70d35420a9d0960f652a",
+      "attendu": [],
+      "transcription": "عفاكة حل الباب",
+      "cible": "عفاك حل الباب",
+      "erreurs_mots": 1,
+      "mots": 3,
+      "latence_s": 6.9881,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.38,
+          "text": "عفاكة حل الباب",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.76,
+              "text": "عفاكة"
+            },
+            {
+              "start": 0.76,
+              "end": 0.98,
+              "text": "حل"
+            },
+            {
+              "start": 0.98,
+              "end": 1.38,
+              "text": "الباب"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ma02",
+      "lot": "ar_naturel",
+      "langue": "ar",
+      "duree_s": 3.11,
+      "sha256": "1b5dc379f1d9d7dd75e7a0a1b51a44edac46639bd432a83e5a8701ffdf57393f",
+      "attendu": [],
+      "transcription": "كتشرك لتوقف ومتحلش ساحة حوية",
+      "cible": "تشارك لتقرر ومتخليش الساحة خاوية",
+      "erreurs_mots": 5,
+      "mots": 5,
+      "latence_s": 6.4156,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.9,
+          "text": "كتشرك لتوقف ومتحلش ساحة حوية",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.54,
+              "text": "كتشرك"
+            },
+            {
+              "start": 0.54,
+              "end": 1.48,
+              "text": "لتوقف"
+            },
+            {
+              "start": 1.48,
+              "end": 2.18,
+              "text": "ومتحلش"
+            },
+            {
+              "start": 2.18,
+              "end": 2.58,
+              "text": "ساحة"
+            },
+            {
+              "start": 2.58,
+              "end": 2.9,
+              "text": "حوية"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ma04",
+      "lot": "ar_naturel",
+      "langue": "ar",
+      "duree_s": 4.2,
+      "sha256": "1ba7298cd008915f898b5adb06258752a08552b221be362432682fda74fa5c10",
+      "attendu": [],
+      "transcription": "بعد بحث جمالتي حيزب وعد كفاء الزيارو",
+      "cible": "بعد بحث جبرتي حزب وعدك الرئيس ديالو",
+      "erreurs_mots": 5,
+      "mots": 7,
+      "latence_s": 6.6918,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.98,
+          "text": "بعد بحث جمالتي حيزب وعد كفاء الزيارو",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.96,
+              "text": "بعد"
+            },
+            {
+              "start": 0.96,
+              "end": 1.36,
+              "text": "بحث"
+            },
+            {
+              "start": 1.36,
+              "end": 1.96,
+              "text": "جمالتي"
+            },
+            {
+              "start": 1.96,
+              "end": 2.74,
+              "text": "حيزب"
+            },
+            {
+              "start": 2.74,
+              "end": 3.1,
+              "text": "وعد"
+            },
+            {
+              "start": 3.1,
+              "end": 3.46,
+              "text": "كفاء"
+            },
+            {
+              "start": 3.46,
+              "end": 3.98,
+              "text": "الزيارو"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ma05",
+      "lot": "ar_naturel",
+      "langue": "ar",
+      "duree_s": 4.36,
+      "sha256": "b2af338980812b500f2517bbd640089dc8653ebb8c1d4a448d98c0b176ce004e",
+      "attendu": [],
+      "transcription": "إنه غدي قد طريقا محفا يخفض الأصعاب يحاول بالفسد",
+      "cible": "انه غادي يقاد الطريق المحفره يخفض الاسعار يحارب الفساد",
+      "erreurs_mots": 7,
+      "mots": 9,
+      "latence_s": 11.6522,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 3.22,
+          "text": "إنه غدي قد طريقا محفا يخفض الأصعاب",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.66,
+              "text": "إنه"
+            },
+            {
+              "start": 0.66,
+              "end": 1.02,
+              "text": "غدي"
+            },
+            {
+              "start": 1.02,
+              "end": 1.36,
+              "text": "قد"
+            },
+            {
+              "start": 1.36,
+              "end": 1.72,
+              "text": "طريقا"
+            },
+            {
+              "start": 1.72,
+              "end": 2.2,
+              "text": "محفا"
+            },
+            {
+              "start": 2.2,
+              "end": 2.66,
+              "text": "يخفض"
+            },
+            {
+              "start": 2.66,
+              "end": 3.22,
+              "text": "الأصعاب"
+            }
+          ]
+        },
+        {
+          "start": 3.22,
+          "end": 4.1,
+          "text": "يحاول بالفسد",
+          "words": [
+            {
+              "start": 3.22,
+              "end": 3.6,
+              "text": "يحاول"
+            },
+            {
+              "start": 3.6,
+              "end": 4.1,
+              "text": "بالفسد"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "ma06",
+      "lot": "ar_naturel",
+      "langue": "ar",
+      "duree_s": 4.32,
+      "sha256": "5584cb3abdc667b17114826a4dbb1ca72e0a24f9fce30a46c41a0da2865d919f",
+      "attendu": [],
+      "transcription": "ويشغلت شباب فقط وزينت كاملاتي صالح",
+      "cible": "ويشغل الشباب فقررت نتا كمواطن صالح",
+      "erreurs_mots": 5,
+      "mots": 6,
+      "latence_s": 12.8592,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 4.12,
+          "text": "ويشغلت شباب فقط وزينت كاملاتي صالح",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.78,
+              "text": "ويشغلت"
+            },
+            {
+              "start": 0.78,
+              "end": 1.18,
+              "text": "شباب"
+            },
+            {
+              "start": 1.18,
+              "end": 1.8,
+              "text": "فقط"
+            },
+            {
+              "start": 1.8,
+              "end": 2.54,
+              "text": "وزينت"
+            },
+            {
+              "start": 2.54,
+              "end": 3.72,
+              "text": "كاملاتي"
+            },
+            {
+              "start": 3.72,
+              "end": 4.12,
+              "text": "صالح"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "r00",
+      "lot": "fr_reserve",
+      "langue": "fr",
+      "duree_s": 3.2909297052154196,
+      "sha256": "acc9f0dd4948a8558a7c1fe874c6dcb42e64c02047e367b169e94c9c9974b938",
+      "attendu": [
+        [
+          0,
+          3.2909297052154196
+        ]
+      ],
+      "transcription": "Oh merde, la caméra est tombée.",
+      "cible": "Oh merde, la caméra est tombée.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 68.7115,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.38,
+          "text": "Oh merde, la caméra est tombée.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.28,
+              "text": "Oh"
+            },
+            {
+              "start": 0.28,
+              "end": 0.6,
+              "text": "merde,"
+            },
+            {
+              "start": 0.98,
+              "end": 1.1,
+              "text": "la"
+            },
+            {
+              "start": 1.1,
+              "end": 1.62,
+              "text": "caméra"
+            },
+            {
+              "start": 1.62,
+              "end": 1.92,
+              "text": "est"
+            },
+            {
+              "start": 1.92,
+              "end": 2.38,
+              "text": "tombée."
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          0.28,
+          0.6
+        ]
+      ],
+      "ameliore": [
+        [
+          0.28,
+          0.6
+        ]
+      ]
+    },
+    {
+      "id": "r01",
+      "lot": "fr_reserve",
+      "langue": "fr",
+      "duree_s": 1.91578231292517,
+      "sha256": "8f683c0a7edd56ff3e7e65cf88a5040b08698bdb2cfe505ac7ecd9c1f398d1cb",
+      "attendu": [],
+      "transcription": "La salle a ouvert à midi.",
+      "cible": "La salle a ouvert à midi.",
+      "erreurs_mots": 0,
+      "mots": 6,
+      "latence_s": 13.1443,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.26,
+          "text": "La salle a ouvert à midi.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.24,
+              "text": "La"
+            },
+            {
+              "start": 0.24,
+              "end": 0.52,
+              "text": "salle"
+            },
+            {
+              "start": 0.52,
+              "end": 0.58,
+              "text": "a"
+            },
+            {
+              "start": 0.58,
+              "end": 0.74,
+              "text": "ouvert"
+            },
+            {
+              "start": 0.74,
+              "end": 0.96,
+              "text": "à"
+            },
+            {
+              "start": 0.96,
+              "end": 1.26,
+              "text": "midi."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "r02",
+      "lot": "fr_reserve",
+      "langue": "fr",
+      "duree_s": 2.4184580498866213,
+      "sha256": "89924cd1dbb87e34cd0a35f52829c1fca0f891185c34fd4f7850c3c879cad753",
+      "attendu": [
+        [
+          0,
+          2.4184580498866213
+        ]
+      ],
+      "transcription": "Quel saloperie de câble !",
+      "cible": "Quelle saloperie de câble !",
+      "erreurs_mots": 1,
+      "mots": 4,
+      "latence_s": 12.2183,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.8,
+          "text": "Quel saloperie de câble !",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.34,
+              "text": "Quel"
+            },
+            {
+              "start": 0.34,
+              "end": 0.98,
+              "text": "saloperie"
+            },
+            {
+              "start": 0.98,
+              "end": 1.08,
+              "text": "de"
+            },
+            {
+              "start": 1.08,
+              "end": 1.5,
+              "text": "câble"
+            },
+            {
+              "start": 1.5,
+              "end": 1.8,
+              "text": "!"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        [
+          0.34,
+          0.98
+        ]
+      ],
+      "ameliore": [
+        [
+          0.34,
+          0.98
+        ]
+      ]
+    },
+    {
+      "id": "r03",
+      "lot": "fr_reserve",
+      "langue": "fr",
+      "duree_s": 2.3657596371882086,
+      "sha256": "23c0ccac6354c5543f101121f8b0518195732ac8d26dcf55ea211df53a1efaf6",
+      "attendu": [],
+      "transcription": "Le prix de la salle a augmenté.",
+      "cible": "Le prix de la salle a augmenté.",
+      "erreurs_mots": 0,
+      "mots": 7,
+      "latence_s": 12.1425,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.62,
+          "text": "Le prix de la salle a augmenté.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.26,
+              "text": "Le"
+            },
+            {
+              "start": 0.26,
+              "end": 0.48,
+              "text": "prix"
+            },
+            {
+              "start": 0.48,
+              "end": 0.62,
+              "text": "de"
+            },
+            {
+              "start": 0.62,
+              "end": 0.74,
+              "text": "la"
+            },
+            {
+              "start": 0.74,
+              "end": 1.0,
+              "text": "salle"
+            },
+            {
+              "start": 1.0,
+              "end": 1.04,
+              "text": "a"
+            },
+            {
+              "start": 1.04,
+              "end": 1.62,
+              "text": "augmenté."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "r04",
+      "lot": "ar_reserve",
+      "langue": "ar",
+      "duree_s": 2.5593650793650795,
+      "sha256": "032f0440256466451a56a46895271802a8e66c63232fe71cbc160b8463d9d63c",
+      "attendu": [
+        [
+          0,
+          2.5593650793650795
+        ]
+      ],
+      "transcription": "وشن هذا الخورة",
+      "cible": "واش هاد الخرا",
+      "erreurs_mots": 3,
+      "mots": 3,
+      "latence_s": 8.5923,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.72,
+          "text": "وشن هذا الخورة",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.72,
+              "text": "وشن"
+            },
+            {
+              "start": 0.72,
+              "end": 1.08,
+              "text": "هذا"
+            },
+            {
+              "start": 1.08,
+              "end": 1.72,
+              "text": "الخورة"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "r05",
+      "lot": "ar_reserve",
+      "langue": "ar",
+      "duree_s": 2.396326530612245,
+      "sha256": "d231cf84c988ff07a3330c2fcda8ee1b84a15b018e2bf626a78bc76ae6457f62",
+      "attendu": [],
+      "transcription": "فإنه رادي تمشي",
+      "cible": "فين غادي تمشي",
+      "erreurs_mots": 2,
+      "mots": 3,
+      "latence_s": 6.1679,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.62,
+          "text": "فإنه رادي تمشي",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.58,
+              "text": "فإنه"
+            },
+            {
+              "start": 0.58,
+              "end": 0.94,
+              "text": "رادي"
+            },
+            {
+              "start": 0.94,
+              "end": 1.62,
+              "text": "تمشي"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "r06",
+      "lot": "ar_reserve",
+      "langue": "ar",
+      "duree_s": 2.838684807256236,
+      "sha256": "42f0517703243d796a89dbe58ae7571b412a8e68a225b75650d28547b61d0f7f",
+      "attendu": [
+        [
+          0,
+          2.838684807256236
+        ]
+      ],
+      "transcription": "سير التقود منه",
+      "cible": "سير تقود من هنا",
+      "erreurs_mots": 3,
+      "mots": 4,
+      "latence_s": 6.8655,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.6,
+          "text": "سير التقود منه",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.48,
+              "text": "سير"
+            },
+            {
+              "start": 0.48,
+              "end": 1.1,
+              "text": "التقود"
+            },
+            {
+              "start": 1.1,
+              "end": 1.6,
+              "text": "منه"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.48,
+          1.1
+        ]
+      ]
+    },
+    {
+      "id": "r07",
+      "lot": "ar_reserve",
+      "langue": "ar",
+      "duree_s": 2.2532879818594105,
+      "sha256": "9c56eb526c8394c08acd0c5ae60cd319c8f054421c04dfdd5431533f2acf512c",
+      "attendu": [],
+      "transcription": "هذه ادار كبيرا",
+      "cible": "هادي دار كبيرة",
+      "erreurs_mots": 3,
+      "mots": 3,
+      "latence_s": 6.87,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.48,
+          "text": "هذه ادار كبيرا",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.32,
+              "text": "هذه"
+            },
+            {
+              "start": 0.32,
+              "end": 0.8,
+              "text": "ادار"
+            },
+            {
+              "start": 0.8,
+              "end": 1.48,
+              "text": "كبيرا"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c00",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 2.7602267573696144,
+      "sha256": "c197f859ae3e411b38cd9c8f6dd96b864fb09fd5e890571d2a8ae3941f347e45",
+      "attendu": [
+        [
+          0,
+          2.7602267573696144
+        ]
+      ],
+      "transcription": "هدشي خراب زاف",
+      "cible": "هادشي خرا بزاف",
+      "erreurs_mots": 3,
+      "mots": 3,
+      "latence_s": 7.7526,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.76,
+          "text": "هدشي خراب زاف",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.66,
+              "text": "هدشي"
+            },
+            {
+              "start": 0.66,
+              "end": 1.2,
+              "text": "خراب"
+            },
+            {
+              "start": 1.2,
+              "end": 1.76,
+              "text": "زاف"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c01",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 2.3114285714285714,
+      "sha256": "ecd783d64c21cc2bd873592e9f3e4726709f5aea9438a9092b0909a2a6704ee4",
+      "attendu": [
+        [
+          0,
+          2.3114285714285714
+        ]
+      ],
+      "transcription": "سير التقود من تمه.",
+      "cible": "سير تقود من تما",
+      "erreurs_mots": 2,
+      "mots": 4,
+      "latence_s": 13.3264,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.64,
+          "text": "سير التقود من تمه.",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.4,
+              "text": "سير"
+            },
+            {
+              "start": 0.4,
+              "end": 0.9,
+              "text": "التقود"
+            },
+            {
+              "start": 0.9,
+              "end": 1.1,
+              "text": "من"
+            },
+            {
+              "start": 1.1,
+              "end": 1.64,
+              "text": "تمه."
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.4,
+          0.9
+        ]
+      ]
+    },
+    {
+      "id": "c02",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 3.319501133786848,
+      "sha256": "f194b1d8d271e38d5457e5f03736cb7f68e4589f051ac86ee1357c6145472715",
+      "attendu": [
+        [
+          0,
+          3.319501133786848
+        ]
+      ],
+      "transcription": "ومكلا خنفين غادي",
+      "cible": "وا مكلخ فين غادي",
+      "erreurs_mots": 3,
+      "mots": 4,
+      "latence_s": 11.3568,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 2.2,
+          "text": "ومكلا خنفين غادي",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.86,
+              "text": "ومكلا"
+            },
+            {
+              "start": 0.86,
+              "end": 1.56,
+              "text": "خنفين"
+            },
+            {
+              "start": 1.56,
+              "end": 2.2,
+              "text": "غادي"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c03",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 1.8255328798185941,
+      "sha256": "4799e5f1358201d3d73286571a46974d5bcc4aca48d47ee82d126e38b738e908",
+      "attendu": [
+        [
+          0,
+          1.8255328798185941
+        ]
+      ],
+      "transcription": "هذا لحمار",
+      "cible": "هذا لحمَار",
+      "erreurs_mots": 0,
+      "mots": 2,
+      "latence_s": 8.4177,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.06,
+          "text": "هذا لحمار",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.36,
+              "text": "هذا"
+            },
+            {
+              "start": 0.36,
+              "end": 1.06,
+              "text": "لحمار"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": [
+        [
+          0.36,
+          1.06
+        ]
+      ]
+    },
+    {
+      "id": "c04",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 2.851700680272109,
+      "sha256": "e3eb2406f2c75b2844851b99e6d0c64210d0eb63afb4f79ff94ed7052dafdf58",
+      "attendu": [],
+      "transcription": "دا بغادي نمشي",
+      "cible": "دابا غادي نمشي",
+      "erreurs_mots": 2,
+      "mots": 3,
+      "latence_s": 6.6762,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.88,
+          "text": "دا بغادي نمشي",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.44,
+              "text": "دا"
+            },
+            {
+              "start": 0.44,
+              "end": 1.02,
+              "text": "بغادي"
+            },
+            {
+              "start": 1.02,
+              "end": 1.88,
+              "text": "نمشي"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c05",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 1.9785034013605443,
+      "sha256": "72090f1b6ec4a7f3e5e8d7d1a7b84fe17983a4c729cd6f6e178f9d85f057a277",
+      "attendu": [],
+      "transcription": "هذه هي الهدرة",
+      "cible": "هادي هي الهدرة",
+      "erreurs_mots": 1,
+      "mots": 3,
+      "latence_s": 6.5576,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.26,
+          "text": "هذه هي الهدرة",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.42,
+              "text": "هذه"
+            },
+            {
+              "start": 0.42,
+              "end": 0.74,
+              "text": "هي"
+            },
+            {
+              "start": 0.74,
+              "end": 1.26,
+              "text": "الهدرة"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c06",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 2.9640362811791383,
+      "sha256": "3a42c978209dba613b10e560d9d73972f6d59992da4622238573556ff3e156cd",
+      "attendu": [],
+      "transcription": "اللول الأحمر زوين",
+      "cible": "اللون الأحمر زوين",
+      "erreurs_mots": 1,
+      "mots": 3,
+      "latence_s": 6.2587,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.96,
+          "text": "اللول الأحمر زوين",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.66,
+              "text": "اللول"
+            },
+            {
+              "start": 0.66,
+              "end": 1.18,
+              "text": "الأحمر"
+            },
+            {
+              "start": 1.18,
+              "end": 1.96,
+              "text": "زوين"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    },
+    {
+      "id": "c07",
+      "lot": "ar_confirmation",
+      "langue": "ar",
+      "duree_s": 1.9835827664399093,
+      "sha256": "ed2fe5beff6560e5b61b4297e260532217089753db24ca6016dbef174eed2ff8",
+      "attendu": [],
+      "transcription": "سيرا قدام الباب",
+      "cible": "سير قدام الباب",
+      "erreurs_mots": 1,
+      "mots": 3,
+      "latence_s": 6.2894,
+      "segments": [
+        {
+          "start": 0.0,
+          "end": 1.22,
+          "text": "سيرا قدام الباب",
+          "words": [
+            {
+              "start": 0.0,
+              "end": 0.42,
+              "text": "سيرا"
+            },
+            {
+              "start": 0.42,
+              "end": 0.88,
+              "text": "قدام"
+            },
+            {
+              "start": 0.88,
+              "end": 1.22,
+              "text": "الباب"
+            }
+          ]
+        }
+      ],
+      "reference": [],
+      "ameliore": []
+    }
+  ],
+  "source": "complement",
+  "scores": {
+    "ar_confirmation": {
+      "clips": 8,
+      "duree_s": 19.99451247165533,
+      "erreurs_mots": 13,
+      "mots": 25,
+      "latence_mediane_s": 7.2143999999999995,
+      "wer": 0.52,
+      "temps_reel": 3.3326844100081883,
+      "reference_precision": 0.0,
+      "reference_rappel": 0.0,
+      "reference_f1": 0.0,
+      "reference_vrais_positifs": 0,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 4,
+      "reference_vrais_negatifs": 4,
+      "reference_intervalles_retrouves": 0,
+      "reference_intervalles_predits": 0,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.5,
+      "ameliore_f1": 0.6667,
+      "ameliore_vrais_positifs": 2,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 2,
+      "ameliore_vrais_negatifs": 4,
+      "ameliore_intervalles_retrouves": 2,
+      "ameliore_intervalles_predits": 2,
+      "intervalles_attendus": 4
+    },
+    "ar_naturel": {
+      "clips": 4,
+      "duree_s": 15.99,
+      "erreurs_mots": 22,
+      "mots": 27,
+      "latence_mediane_s": 9.172,
+      "wer": 0.8148148148148148,
+      "temps_reel": 2.3526454033771107,
+      "reference_vrais_positifs": 0,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 0,
+      "reference_vrais_negatifs": 4,
+      "reference_intervalles_retrouves": 0,
+      "reference_intervalles_predits": 0,
+      "ameliore_vrais_positifs": 0,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 0,
+      "ameliore_vrais_negatifs": 4,
+      "ameliore_intervalles_retrouves": 0,
+      "ameliore_intervalles_predits": 0,
+      "intervalles_attendus": 0
+    },
+    "ar_reserve": {
+      "clips": 4,
+      "duree_s": 10.047664399092971,
+      "erreurs_mots": 11,
+      "mots": 13,
+      "latence_mediane_s": 6.86775,
+      "wer": 0.8461538461538461,
+      "temps_reel": 2.83605212795248,
+      "reference_precision": 0.0,
+      "reference_rappel": 0.0,
+      "reference_f1": 0.0,
+      "reference_vrais_positifs": 0,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 2,
+      "reference_vrais_negatifs": 2,
+      "reference_intervalles_retrouves": 0,
+      "reference_intervalles_predits": 0,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.5,
+      "ameliore_f1": 0.6667,
+      "ameliore_vrais_positifs": 1,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 1,
+      "ameliore_vrais_negatifs": 2,
+      "ameliore_intervalles_retrouves": 1,
+      "ameliore_intervalles_predits": 1,
+      "intervalles_attendus": 2
+    },
+    "ar_synthese": {
+      "clips": 8,
+      "duree_s": 16.48857142857143,
+      "erreurs_mots": 16,
+      "mots": 18,
+      "latence_mediane_s": 10.50565,
+      "wer": 0.8888888888888888,
+      "temps_reel": 4.692213654479293,
+      "reference_precision": 0.0,
+      "reference_rappel": 0.0,
+      "reference_f1": 0.0,
+      "reference_vrais_positifs": 0,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 4,
+      "reference_vrais_negatifs": 4,
+      "reference_intervalles_retrouves": 0,
+      "reference_intervalles_predits": 0,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.5,
+      "ameliore_f1": 0.6667,
+      "ameliore_vrais_positifs": 2,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 2,
+      "ameliore_vrais_negatifs": 4,
+      "ameliore_intervalles_retrouves": 2,
+      "ameliore_intervalles_predits": 2,
+      "intervalles_attendus": 4
+    },
+    "fr_chronometrage": {
+      "clips": 10,
+      "duree_s": 80.64,
+      "erreurs_mots": 3,
+      "mots": 56,
+      "latence_mediane_s": 11.8353,
+      "wer": 0.05357142857142857,
+      "temps_reel": 1.4972110615079366,
+      "reference_precision": 1.0,
+      "reference_rappel": 1.0,
+      "reference_f1": 1.0,
+      "reference_vrais_positifs": 4,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 0,
+      "reference_vrais_negatifs": 6,
+      "reference_intervalles_retrouves": 4,
+      "reference_intervalles_predits": 4,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 1.0,
+      "ameliore_f1": 1.0,
+      "ameliore_vrais_positifs": 4,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 0,
+      "ameliore_vrais_negatifs": 6,
+      "ameliore_intervalles_retrouves": 4,
+      "ameliore_intervalles_predits": 4,
+      "intervalles_attendus": 4
+    },
+    "fr_reserve": {
+      "clips": 4,
+      "duree_s": 9.99092970521542,
+      "erreurs_mots": 1,
+      "mots": 23,
+      "latence_mediane_s": 12.6813,
+      "wer": 0.043478260869565216,
+      "temps_reel": 10.631302905129369,
+      "reference_precision": 1.0,
+      "reference_rappel": 1.0,
+      "reference_f1": 1.0,
+      "reference_vrais_positifs": 2,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 0,
+      "reference_vrais_negatifs": 2,
+      "reference_intervalles_retrouves": 2,
+      "reference_intervalles_predits": 2,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 1.0,
+      "ameliore_f1": 1.0,
+      "ameliore_vrais_positifs": 2,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 0,
+      "ameliore_vrais_negatifs": 2,
+      "ameliore_intervalles_retrouves": 2,
+      "ameliore_intervalles_predits": 2,
+      "intervalles_attendus": 2
+    },
+    "fr_synthese": {
+      "clips": 8,
+      "duree_s": 16.723174603174602,
+      "erreurs_mots": 11,
+      "mots": 36,
+      "latence_mediane_s": 11.35365,
+      "wer": 0.3055555555555556,
+      "temps_reel": 5.392217813888151,
+      "reference_precision": 1.0,
+      "reference_rappel": 0.5,
+      "reference_f1": 0.6667,
+      "reference_vrais_positifs": 2,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 2,
+      "reference_vrais_negatifs": 4,
+      "reference_intervalles_retrouves": 2,
+      "reference_intervalles_predits": 2,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.75,
+      "ameliore_f1": 0.8571,
+      "ameliore_vrais_positifs": 3,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 1,
+      "ameliore_vrais_negatifs": 4,
+      "ameliore_intervalles_retrouves": 3,
+      "ameliore_intervalles_predits": 3,
+      "intervalles_attendus": 4
+    },
+    "total": {
+      "clips": 46,
+      "duree_s": 169.87485260770976,
+      "erreurs_mots": 77,
+      "mots": 198,
+      "latence_mediane_s": 11.1517,
+      "wer": 0.3888888888888889,
+      "temps_reel": 3.1037230755841203,
+      "reference_precision": 1.0,
+      "reference_rappel": 0.4,
+      "reference_f1": 0.5714,
+      "reference_vrais_positifs": 8,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 12,
+      "reference_vrais_negatifs": 26,
+      "reference_intervalles_retrouves": 8,
+      "reference_intervalles_predits": 8,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.7,
+      "ameliore_f1": 0.8235,
+      "ameliore_vrais_positifs": 14,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 6,
+      "ameliore_vrais_negatifs": 26,
+      "ameliore_intervalles_retrouves": 14,
+      "ameliore_intervalles_predits": 14,
+      "intervalles_attendus": 20
+    },
+    "fr": {
+      "clips": 22,
+      "duree_s": 107.35410430839002,
+      "erreurs_mots": 15,
+      "mots": 115,
+      "latence_mediane_s": 11.96395,
+      "wer": 0.13043478260869565,
+      "temps_reel": 2.9540249256703612,
+      "reference_precision": 1.0,
+      "reference_rappel": 0.8,
+      "reference_f1": 0.8889,
+      "reference_vrais_positifs": 8,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 2,
+      "reference_vrais_negatifs": 12,
+      "reference_intervalles_retrouves": 8,
+      "reference_intervalles_predits": 8,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.9,
+      "ameliore_f1": 0.9474,
+      "ameliore_vrais_positifs": 9,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 1,
+      "ameliore_vrais_negatifs": 12,
+      "ameliore_intervalles_retrouves": 9,
+      "ameliore_intervalles_predits": 9,
+      "intervalles_attendus": 10
+    },
+    "ar": {
+      "clips": 24,
+      "duree_s": 62.52074829931973,
+      "erreurs_mots": 62,
+      "mots": 83,
+      "latence_mediane_s": 7.618600000000001,
+      "wer": 0.7469879518072289,
+      "temps_reel": 3.3607691161029534,
+      "reference_precision": 0.0,
+      "reference_rappel": 0.0,
+      "reference_f1": 0.0,
+      "reference_vrais_positifs": 0,
+      "reference_faux_positifs": 0,
+      "reference_faux_negatifs": 10,
+      "reference_vrais_negatifs": 14,
+      "reference_intervalles_retrouves": 0,
+      "reference_intervalles_predits": 0,
+      "ameliore_precision": 1.0,
+      "ameliore_rappel": 0.5,
+      "ameliore_f1": 0.6667,
+      "ameliore_vrais_positifs": 5,
+      "ameliore_faux_positifs": 0,
+      "ameliore_faux_negatifs": 5,
+      "ameliore_vrais_negatifs": 14,
+      "ameliore_intervalles_retrouves": 5,
+      "ameliore_intervalles_predits": 5,
+      "intervalles_attendus": 10
+    }
+  }
+}

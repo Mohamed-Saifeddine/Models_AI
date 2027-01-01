@@ -1,0 +1,130 @@
+[
+  {
+    "id": "fr01",
+    "language": "fr",
+    "voice": "Microsoft Paul",
+    "rate": 0,
+    "transcription": "Quelle saloperie !",
+    "expected": true
+  },
+  {
+    "id": "fr02",
+    "language": "fr",
+    "voice": "Microsoft Julie",
+    "rate": -1,
+    "transcription": "Ça me fait chier.",
+    "expected": true
+  },
+  {
+    "id": "fr03",
+    "language": "fr",
+    "voice": "Microsoft Paul",
+    "rate": 1,
+    "transcription": "Merde, la batterie est vide.",
+    "expected": true
+  },
+  {
+    "id": "fr04",
+    "language": "fr",
+    "voice": "Microsoft Julie",
+    "rate": 0,
+    "transcription": "Quel bordel dans le studio !",
+    "expected": true
+  },
+  {
+    "id": "fr05",
+    "language": "fr",
+    "voice": "Microsoft Paul",
+    "rate": 0,
+    "transcription": "La salle ouvre à midi.",
+    "expected": false
+  },
+  {
+    "id": "fr06",
+    "language": "fr",
+    "voice": "Microsoft Julie",
+    "rate": -1,
+    "transcription": "Le prix du billet est affiché.",
+    "expected": false
+  },
+  {
+    "id": "fr07",
+    "language": "fr",
+    "voice": "Microsoft Paul",
+    "rate": 1,
+    "transcription": "Notre fichier est prêt.",
+    "expected": false
+  },
+  {
+    "id": "fr08",
+    "language": "fr",
+    "voice": "Microsoft Julie",
+    "rate": 0,
+    "transcription": "Je vais ranger mes affaires.",
+    "expected": false
+  },
+  {
+    "id": "ar01",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 0,
+    "transcription": "هادشي خرا",
+    "expected": true
+  },
+  {
+    "id": "ar02",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "سير تقود",
+    "expected": true
+  },
+  {
+    "id": "ar03",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "وا لحمار",
+    "expected": true
+  },
+  {
+    "id": "ar04",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 0,
+    "transcription": "وا مكلخ",
+    "expected": true
+  },
+  {
+    "id": "ar05",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 0,
+    "transcription": "هادشي زوين",
+    "expected": false
+  },
+  {
+    "id": "ar06",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "غادي نمشي للدار",
+    "expected": false
+  },
+  {
+    "id": "ar07",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "فين مشيتي",
+    "expected": false
+  },
+  {
+    "id": "ar08",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 0,
+    "transcription": "عفاك حل الباب",
+    "expected": false
+  }
+]

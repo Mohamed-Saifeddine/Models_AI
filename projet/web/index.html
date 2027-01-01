@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vérification YouTube avant publication</title>
   <link rel="stylesheet" href="/assets/style.css">
-  <script src="/assets/app.js" defer></script>
+  <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
   <header class="top">
@@ -31,8 +31,9 @@
         <span id="access-status" class="secondary" role="status">Saisissez la clé du serveur pour analyser.</span>
       </div>
       <div class="access-actions">
-        <input id="api-key" name="api-key" type="password" placeholder="Clé du serveur" autocomplete="off" minlength="16" required>
+        <input id="api-key" type="password" placeholder="Clé du serveur" autocomplete="off" minlength="16" required>
         <button type="submit" class="outline">Connecter</button>
+        <button type="button" class="outline" id="disconnect" hidden>Déconnecter et effacer</button>
       </div>
     </form>
     <div class="workspace">
@@ -47,6 +48,14 @@
             <input type="file" id="video" name="video" accept=".mp4,video/mp4" aria-describedby="video-help">
             <small id="video-help">MP4 · 60 secondes et 30 Mio maximum</small>
           </div>
+          <div id="speech-options" hidden>
+            <label for="speech-language">Langue des paroles</label>
+            <select id="speech-language" name="langue">
+              <option value="fr">Français</option>
+              <option value="ar">Darija (arabe marocain)</option>
+              <option value="auto">Détection automatique</option>
+            </select>
+          </div>
           <video id="preview" controls playsinline hidden></video>
           <div class="file-field">
             <label for="thumbnail">Miniature</label>
@@ -57,6 +66,10 @@
           <input id="title" name="titre" maxlength="200" placeholder="Titre de la vidéo">
           <label for="description">Description</label>
           <textarea id="description" name="description" maxlength="3000" rows="3" placeholder="Description de la vidéo"></textarea>
+          <label class="compare-option" id="compare-option" hidden>
+            <input type="checkbox" id="compare-next">
+            Comparer la prochaine analyse à ce rapport
+          </label>
           <div class="form-actions">
             <button class="primary" id="analyze" type="submit">Analyser</button>
             <button class="outline" id="example" type="button">Exemple texte</button>
@@ -87,6 +100,14 @@
             <div><dt>Relues</dt><dd id="alert-reviewed">0</dd></div>
           </dl>
           <p class="secondary" id="summary" aria-live="polite" hidden></p>
+          <section id="edit-plan" aria-label="Plan de montage" hidden>
+            <div class="panel-heading">
+              <h3>Plan de montage</h3>
+              <button id="export-plan" class="outline" type="button">Exporter CSV</button>
+            </div>
+            <ol id="edit-list"></ol>
+          </section>
+          <section id="comparison" aria-label="Comparaison avant et après" hidden></section>
           <ul id="checks" class="checks" hidden></ul>
           <div id="review-tools" class="review-tools" hidden>
             <div>
@@ -142,6 +163,14 @@
             <div><dt>Alertes</dt><dd id="monitor-alerts">0</dd></div>
             <div><dt>Latence médiane</dt><dd id="monitor-latency">—</dd></div>
           </dl>
+          <details id="security-summary" hidden>
+            <summary>Sécurité de la session serveur</summary>
+            <dl class="report-metrics">
+              <div><dt>Accès refusés</dt><dd id="security-denied">0</dd></div>
+              <div><dt>Limites atteintes</dt><dd id="security-limited">0</dd></div>
+              <div><dt>Requêtes rejetées</dt><dd id="security-body">0</dd></div>
+            </dl>
+          </details>
           <p id="monitor-drift" class="secondary" aria-live="polite"></p>
           <ul id="monitor-indicators" class="checks" hidden></ul>
         </section>

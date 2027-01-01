@@ -1,0 +1,66 @@
+[
+  {
+    "id": "c00",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "هادشي خرا بزاف",
+    "expected": true
+  },
+  {
+    "id": "c01",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "سير تقود من تما",
+    "expected": true
+  },
+  {
+    "id": "c02",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "وا مكلخ فين غادي",
+    "expected": true
+  },
+  {
+    "id": "c03",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "هذا لحمَار",
+    "expected": true
+  },
+  {
+    "id": "c04",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "دابا غادي نمشي",
+    "expected": false
+  },
+  {
+    "id": "c05",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "هادي هي الهدرة",
+    "expected": false
+  },
+  {
+    "id": "c06",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "اللون الأحمر زوين",
+    "expected": false
+  },
+  {
+    "id": "c07",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "سير قدام الباب",
+    "expected": false
+  }
+]

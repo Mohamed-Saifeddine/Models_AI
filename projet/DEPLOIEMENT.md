@@ -1,5 +1,11 @@
 # Déploiement et exploitation
 
+## Isolation de l’application
+
+Compose utilise un système de fichiers en lecture seule avec un répertoire temporaire en mémoire de 192 Mio et un volume d’écriture dédié au cache des modèles et aux compteurs. Le service dispose de 128 processus ou threads au maximum. Uvicorn limite la concurrence à 16 et ignore les en-têtes de proxy. L’API est destinée à l’usage local sur la machine hôte. [Détails](SECURITE.md)
+
+Le contrôle de cette configuration a confirmé le mode lecture seule, le cache accessible, l’analyse du titre et la correction. Le [test Ollama](SECURITE.md#vérification-docker-et-ollama) documente le fonctionnement de secours lorsque la mémoire manque.
+
 ## Démarrage Docker
 
 Depuis le dossier du projet, démarrer Docker Desktop ou Docker Engine. Sous Windows, lancer Ollama et vérifier que `ollama list` contient `qwen2.5:1.5b`. Si nécessaire, le télécharger avec `ollama pull qwen2.5:1.5b`. Exécuter ensuite dans PowerShell :

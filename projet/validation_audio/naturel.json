@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ma02",
+    "language": "ar",
+    "source": "mohamedmou/DATASET-darija",
+    "row": 2,
+    "transcription": "تشارك لتقرر ومتخليش الساحة خاوية",
+    "audio": [],
+    "sha256": "1b5dc379f1d9d7dd75e7a0a1b51a44edac46639bd432a83e5a8701ffdf57393f"
+  },
+  {
+    "id": "ma04",
+    "language": "ar",
+    "source": "mohamedmou/DATASET-darija",
+    "row": 4,
+    "transcription": "بعد بحث جبرتي حزب وعدك الرئيس ديالو",
+    "audio": [],
+    "sha256": "1ba7298cd008915f898b5adb06258752a08552b221be362432682fda74fa5c10"
+  },
+  {
+    "id": "ma05",
+    "language": "ar",
+    "source": "mohamedmou/DATASET-darija",
+    "row": 5,
+    "transcription": "انه غادي يقاد الطريق المحفره يخفض الاسعار يحارب الفساد",
+    "audio": [],
+    "sha256": "b2af338980812b500f2517bbd640089dc8653ebb8c1d4a448d98c0b176ce004e"
+  },
+  {
+    "id": "ma06",
+    "language": "ar",
+    "source": "mohamedmou/DATASET-darija",
+    "row": 6,
+    "transcription": "ويشغل الشباب فقررت نتا كمواطن صالح",
+    "audio": [],
+    "sha256": "5584cb3abdc667b17114826a4dbb1ca72e0a24f9fce30a46c41a0da2865d919f"
+  }
+]

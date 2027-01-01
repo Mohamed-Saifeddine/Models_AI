@@ -1,0 +1,66 @@
+[
+  {
+    "id": "r00",
+    "language": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "rate": -1,
+    "transcription": "Oh merde, la caméra est tombée.",
+    "expected": true
+  },
+  {
+    "id": "r01",
+    "language": "fr",
+    "voice": "Microsoft Julie",
+    "rate": 1,
+    "transcription": "La salle a ouvert à midi.",
+    "expected": false
+  },
+  {
+    "id": "r02",
+    "language": "fr",
+    "voice": "Microsoft Paul",
+    "rate": -1,
+    "transcription": "Quelle saloperie de câble !",
+    "expected": true
+  },
+  {
+    "id": "r03",
+    "language": "fr",
+    "voice": "Microsoft Hortense Desktop",
+    "rate": 1,
+    "transcription": "Le prix de la salle a augmenté.",
+    "expected": false
+  },
+  {
+    "id": "r04",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "واش هاد الخرا",
+    "expected": true
+  },
+  {
+    "id": "r05",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "فين غادي تمشي",
+    "expected": false
+  },
+  {
+    "id": "r06",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": -1,
+    "transcription": "سير تقود من هنا",
+    "expected": true
+  },
+  {
+    "id": "r07",
+    "language": "ar",
+    "voice": "Microsoft Naayf",
+    "rate": 1,
+    "transcription": "هادي دار كبيرة",
+    "expected": false
+  }
+]

@@ -203,7 +203,7 @@ def whisper_model():
     return WhisperModel("base", device="cpu", compute_type="int8", cpu_threads=2, revision=WHISPER_BASE_REVISION)
 
 
-def transcribe(path, duration):
+def transcribe(path, duration, *, language="fr", container_format="mov"):
     import av
     import numpy as np
 
@@ -211,7 +211,7 @@ def transcribe(path, duration):
     remaining = max_samples
     chunks = []
     resampler = av.AudioResampler(format="fltp", layout="mono", rate=16000)
-    with av.open(str(path), format="mov") as container:
+    with av.open(str(path), format=container_format) as container:
         stream = container.streams.audio[0]
         if stream.rate > 192000 or stream.channels > 8:
             raise InvalidMedia("Le format audio dépasse les limites de traitement.")
@@ -235,7 +235,8 @@ def transcribe(path, duration):
         return []
     audio = np.concatenate(chunks)
     segments, _ = whisper_model().transcribe(
-        audio, language="fr", beam_size=5, word_timestamps=True, condition_on_previous_text=False,
+        audio, language=language, beam_size=5,
+        word_timestamps=True, condition_on_previous_text=False,
     )
     return [
         SpeechSegment(
@@ -345,7 +346,7 @@ def confirm_visual_frames(images, evidence, *, check_transport=True):
     ]
 
 
-def vision_evidence(images):
+def vision_evidence(images, classifier=None):
     if not images:
         return []
     import torch
@@ -360,7 +361,11 @@ def vision_evidence(images):
                 + ILLUSTRATED_INJURY_PROMPTS + ILLUSTRATED_NEUTRAL_PROMPTS,
                 images=images[start:start + 8], return_tensors="pt", padding=True,
             )
-            scores.extend(classify_visual_evidence(logits) for logits in model(**inputs).logits_per_image.tolist())
+            output = model(**inputs)
+            batch = [classify_visual_evidence(logits) for logits in output.logits_per_image.tolist()]
+            if classifier is not None:
+                batch = classifier(batch, output.image_embeds.cpu().numpy())
+            scores.extend(batch)
     return scores
 
 

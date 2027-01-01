@@ -14,7 +14,7 @@ try {
     Write-Host "Modele Ollama $env:OLLAMA_MODEL"
     Write-Host "Interface http://127.0.0.1:$Port"
     Write-Host "Cle a saisir dans le navigateur $env:APP_API_KEY"
-    uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port $Port --no-access-log
+    uv run --no-sync uvicorn app.main:app --host 127.0.0.1 --port $Port --no-access-log --no-proxy-headers --limit-concurrency 16 --timeout-keep-alive 5
 } finally {
     Pop-Location
 }

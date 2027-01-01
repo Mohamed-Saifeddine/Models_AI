@@ -123,7 +123,8 @@ def object_alerts(images, duration):
 
 
 def review(title, description, video_path, thumbnail_path, *, audio_trace=None, publication=False,
-           analyse_audio=True, analyse_visual=True):
+           analyse_audio=True, analyse_visual=True, written_detector=written_scores, vision_detector=None,
+           speech_detector=audio_alert_candidates, speech_language="fr"):
     inputs = [
         (element, text, None, None)
         for element, text in (("titre", title), ("description", description))
@@ -144,15 +145,21 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
         if has_audio:
             release(media.clip, media.ocr_engine, objects.session)
             try:
-                segments = media.transcribe(video_path, duration)
+                if speech_language == "fr":
+                    segments = media.transcribe(video_path, duration)
+                else:
+                    segments = media.transcribe(video_path, duration, language=speech_language)
                 if audio_trace is not None:
                     audio_trace.extend(segments)
-                for start, end, text, score in audio_alert_candidates(segments):
+                for start, end, text, score in speech_detector(segments):
                     alerts.append(Alert(
                         categorie="langage_grossier", element="audio", debut_s=start, fin_s=end,
                         score=round(score, 3), preuve=text[:500],
                     ))
-                checks.append(Check(nom="Paroles", statut="analysé", note=f"{len(segments)} segments transcrits. Whisper {media.speech_model_variant}."))
+                note = f"{len(segments)} segments transcrits. Whisper {media.speech_model_variant}."
+                if speech_detector is not audio_alert_candidates:
+                    note += f" Langue : {speech_language or 'auto'}."
+                checks.append(Check(nom="Paroles", statut="analysé", note=note))
             except Exception:
                 LOGGER.warning("Transcription indisponible")
                 checks.append(Check(nom="Paroles", statut="indisponible"))
@@ -179,7 +186,7 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
                 LOGGER.warning("OCR indisponible")
                 checks.append(Check(nom="Texte à l’image", statut="indisponible"))
             try:
-                scores = media.vision_evidence([image for _, _, image in images])
+                scores = (vision_detector or media.vision_evidence)([image for _, _, image in images])
                 alerts.extend(visual_alerts(images, scores, duration))
                 checks.append(Check(nom="Violence visuelle", statut="analysé", note=f"{len(images)} images examinées."))
             except Exception:
@@ -188,7 +195,7 @@ def review(title, description, video_path, thumbnail_path, *, audio_trace=None, 
         else:
             checks.extend(Check(nom=name, statut="non_fourni") for name in ("Texte à l’image", "Violence visuelle"))
 
-    for (element, text, start, end), score in zip(inputs, written_scores([row[1] for row in inputs]), strict=True):
+    for (element, text, start, end), score in zip(inputs, written_detector([row[1] for row in inputs]), strict=True):
         if score >= WRITTEN_THRESHOLD:
             alerts.append(Alert(
                 categorie="langage_grossier", element=element, debut_s=start, fin_s=end,

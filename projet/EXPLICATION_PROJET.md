@@ -101,6 +101,28 @@ La validation croisée à cinq plis sur les 80 phrases d’entraînement donne u
 
 Le mode génératif reçoit uniquement le sujet et le résumé de la fiche sélectionnée. Le média déposé, sa transcription et la question libre restent en dehors de cet appel. Le test documentaire mesure la sélection de la bonne fiche, indépendamment de la qualité de la reformulation. [Code de l’assistant](app/assistant.py) · [Corpus](donnees/politiques.json) · [Aide officielle YouTube sur les miniatures](https://support.google.com/youtube/answer/9229980?hl=fr)
 
+### Détection v2 et agent de correction
+
+Le classificateur écrit est entraîné sur 168 phrases, avec un lot indépendant de 48 textes. La régression logistique visuelle apprend sur 72 illustrations à partir de vecteurs CLIP à 512 dimensions. Les données des 20 dessins réservés et des six miniatures historiques restent hors de l’apprentissage. L’API de production utilise les deux détecteurs. Le traitement des paroles conserve le seuil audio et le modèle de référence.
+
+L’action « Proposer une correction » appelle `POST /api/correction`. Elle propose une modification éditable du titre ou de la description après un nouveau contrôle du texte. Une règle locale est prioritaire et Ollama peut proposer une autre formulation. La validation modifie le champ du formulaire. Pour une scène vidéo, l’agent indique où intervenir et comment procéder. Le rapport reste associé à l’analyse initiale jusqu’à la prochaine soumission.
+
+[Protocole et résultats détaillés](DETECTION_V2.md)
+
+### Audio et plan de montage
+
+Le formulaire transmet le champ `langue` à `POST /api/analyser`. La transcription utilise `fr`, `ar` pour la darija ou la détection automatique. Le détecteur `app/audio.py` examine les mots horodatés, les expressions du segment et les indices phonétiques ambigus. Le modèle texte v2 complète les règles. Le rapport permet de choisir des bornes et une action, d’écouter le contexte et d’exporter le plan. [Détails et comparaison des modèles](AUDIO.md)
+
+### Vérification avant et après une correction
+
+Le module `web/comparison.js` rapproche les alertes des deux analyses par élément, catégorie et classe YOLO. Pour les passages minutés, il utilise le passage compatible dont le début est le plus proche. Les intervalles doivent se chevaucher ou être séparés de 0,5 seconde au maximum. Chaque alerte ne peut être associée qu’une fois. Une coupe qui décale fortement une scène peut donc produire une disparition et une nouvelle alerte.
+
+Un élément absent ou un contrôle indisponible rend les alertes correspondantes non comparables. Les alertes disparues indiquent un changement de détection. La décision éditoriale reste au créateur. La comparaison ne reprend ni les extraits ni les notes du rapport précédent. Elle est disponible dans les deux exports. Les quatre tests de comparaison JavaScript et les trois tests de montage complètent les 40 tests Python.
+
+### Renforcement de la sécurité
+
+Le middleware de `app/security.py` vérifie l’origine, l’autorisation et le format avant lecture. Il limite les octets reçus et le temps de téléversement. `app/ollama.py` borne les réponses et les appels concurrents. Les compteurs de sécurité sont en mémoire et sont séparés des statistiques SQLite. [Détails](SECURITE.md)
+
 ### 4. API, sécurité et confidentialité
 
 | Route | Fonction |
@@ -208,7 +230,7 @@ Sur douze formulations nouvelles, les cas de langage grossier détectés passent
 
 Le lot de calibration de 14 extraits retrouve les mêmes résultats pour le langage, l’OCR, l’audio et la violence visuelle. [Calibration de la version actuelle](resultats-calibration-precision.json)
 
-DVC relie le code, les modèles et les données à leurs empreintes. Le pipeline reproduit l’entraînement du classificateur et les évaluations textuelles, multimodales et YOLO. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
+DVC relie le code, les modèles et les données à leurs empreintes. Le pipeline reproduit l’entraînement du classificateur et les évaluations textuelles, multimodales et YOLO. Le script [suivi_mlflow.py](suivi_mlflow.py) vérifie le statut DVC et les empreintes des rapports avant de créer un bilan multimodal dans MLflow. La première exécution a enregistré 144 métriques et neuf fichiers, dont le modèle de texte. Le [guide de lancement](README.md#suivi-des-expériences-avec-mlflow) explique comment comparer les essais. MLflow enregistre les paramètres, les métriques et les scores multimédias dans une base SQLite locale quand l’évaluation est lancée avec `--mlflow`. Ces outils servent respectivement à reproduire l’évaluation et à comparer les essais. [Configuration DVC](dvc.yaml) · [Script d’évaluation](evaluation.py)
 
 ### Rapport avant publication
 

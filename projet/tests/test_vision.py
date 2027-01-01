@@ -85,3 +85,21 @@ def test_yolo_groups_consecutive_detections_and_keeps_best_frame(monkeypatch):
         (0.0, 2.0, 1.0), (3.0, 4.0, 3.0),
     ]
     assert passages[0][-1][0].confidence == 0.8
+
+
+def test_illustration_model_preserves_distant_images_and_strong_firearms():
+    from dataclasses import replace
+    import numpy as np
+    from app.detection_v2 import load_model, refine_illustrations
+
+    model = load_model("blessures")
+    vectors = model.illustration_vectors_
+    neutral = vectors[model.predict_proba(vectors)[:, 1].argmin()]
+    original = VisualEvidence(0.99, 0.99, 0.99, True, 0.0, illustrated_injury=0.95)
+    gun = replace(original, firearm_margin=7.0)
+    filtered, distant, preserved = refine_illustrations(
+        [original, original, gun], [neutral, -neutral, neutral], model
+    )
+    assert filtered.sport == filtered.illustrated_injury == 0
+    assert distant == original
+    assert preserved == gun

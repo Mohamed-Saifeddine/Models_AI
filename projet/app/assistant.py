@@ -3,11 +3,10 @@ import os
 import re
 import unicodedata
 from functools import lru_cache
-from urllib.error import URLError
-from urllib.request import ProxyHandler, Request, build_opener
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from .ollama import generate
 from .text_model import DATA
 
 CONTEXT_WORDS = {
@@ -87,14 +86,5 @@ def generate_locally(topic, evidence, model):
         "prompt": json.dumps({"sujet": topic, "passage_documentaire": evidence}, ensure_ascii=False),
         "options": {"temperature": 0, "num_predict": 100, "num_ctx": 1024, "num_thread": 4},
     }
-    request = Request(
-        os.getenv("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/") + "/api/generate",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-    )
-    try:
-        with build_opener(ProxyHandler({})).open(request, timeout=45) as response:
-            value = json.loads(response.read(65536)).get("response", "").strip()
-        return value[:1000] or None
-    except (URLError, TimeoutError, ValueError, AttributeError):
-        return None
+    result = generate(payload, timeout=45)
+    return result[:1000] if result else None

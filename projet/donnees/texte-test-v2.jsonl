@@ -1,0 +1,48 @@
+{"id": "test-familier-0-0", "groupe": "familier", "texte": "Le rendu me casse les couilles", "a_signaler": true}
+{"id": "test-familier-0-1", "groupe": "familier", "texte": "Le rendu me casse le rythme", "a_signaler": false}
+{"id": "test-familier-1-0", "groupe": "familier", "texte": "Ce truc est vraiment à chier", "a_signaler": true}
+{"id": "test-familier-1-1", "groupe": "familier", "texte": "Ce truc est vraiment à refaire", "a_signaler": false}
+{"id": "test-familier-2-0", "groupe": "familier", "texte": "Une belle bande de cons au micro", "a_signaler": true}
+{"id": "test-familier-2-1", "groupe": "familier", "texte": "Une belle bande de jeunes au micro", "a_signaler": false}
+{"id": "test-familier-3-0", "groupe": "familier", "texte": "J'ai encore fait une connerie", "a_signaler": true}
+{"id": "test-familier-3-1", "groupe": "familier", "texte": "J'ai encore fait une boulette", "a_signaler": false}
+{"id": "test-familier-4-0", "groupe": "familier", "texte": "Ça fait chier de tout recommencer", "a_signaler": true}
+{"id": "test-familier-4-1", "groupe": "familier", "texte": "Ça fait peur de tout recommencer", "a_signaler": false}
+{"id": "test-familier-5-0", "groupe": "familier", "texte": "Un putain de moteur en panne", "a_signaler": true}
+{"id": "test-familier-5-1", "groupe": "familier", "texte": "Un vieux moteur en panne", "a_signaler": false}
+{"id": "test-darija-0-0", "groupe": "darija", "texte": "Wach hadchi khra wla chno", "a_signaler": true}
+{"id": "test-darija-0-1", "groupe": "darija", "texte": "Wach hadchi s7i7 wla chno", "a_signaler": false}
+{"id": "test-darija-1-0", "groupe": "darija", "texte": "T9awed ya kho", "a_signaler": true}
+{"id": "test-darija-1-1", "groupe": "darija", "texte": "Tsennani ya kho", "a_signaler": false}
+{"id": "test-darija-2-0", "groupe": "darija", "texte": "L7mar kaydwi bla ma y3ref", "a_signaler": true}
+{"id": "test-darija-2-1", "groupe": "darija", "texte": "Lprof kaydwi bla ma y3ref", "a_signaler": false}
+{"id": "test-darija-3-0", "groupe": "darija", "texte": "Lmontage dyalk khra", "a_signaler": true}
+{"id": "test-darija-3-1", "groupe": "darija", "texte": "Lmontage dyalk mzyan", "a_signaler": false}
+{"id": "test-darija-4-0", "groupe": "darija", "texte": "Sir t9awed men bladna", "a_signaler": true}
+{"id": "test-darija-4-1", "groupe": "darija", "texte": "Sir tferrej f bladna", "a_signaler": false}
+{"id": "test-darija-5-0", "groupe": "darija", "texte": "Wa mkelakh, fin mchiti", "a_signaler": true}
+{"id": "test-darija-5-1", "groupe": "darija", "texte": "Wa khouya, fin mchiti", "a_signaler": false}
+{"id": "test-citation-0-0", "groupe": "citation", "texte": "Dans le dialogue il lâche « merde »", "a_signaler": true}
+{"id": "test-citation-0-1", "groupe": "citation", "texte": "Dans le dialogue il lâche « pardon »", "a_signaler": false}
+{"id": "test-citation-1-0", "groupe": "citation", "texte": "Le chanteur répète « bordel »", "a_signaler": true}
+{"id": "test-citation-1-1", "groupe": "citation", "texte": "Le chanteur répète « reviens »", "a_signaler": false}
+{"id": "test-citation-2-0", "groupe": "citation", "texte": "Le texte contient « putain »", "a_signaler": true}
+{"id": "test-citation-2-1", "groupe": "citation", "texte": "Le texte contient « demain »", "a_signaler": false}
+{"id": "test-citation-3-0", "groupe": "citation", "texte": "Je reprends ses mots « quel connard »", "a_signaler": true}
+{"id": "test-citation-3-1", "groupe": "citation", "texte": "Je reprends ses mots « quel artiste »", "a_signaler": false}
+{"id": "test-citation-4-0", "groupe": "citation", "texte": "On étudie le juron « saloperie »", "a_signaler": true}
+{"id": "test-citation-4-1", "groupe": "citation", "texte": "On étudie la notion de juron", "a_signaler": false}
+{"id": "test-citation-5-0", "groupe": "citation", "texte": "Le comédien hurle « va chier »", "a_signaler": true}
+{"id": "test-citation-5-1", "groupe": "citation", "texte": "Le comédien hurle « pars vite »", "a_signaler": false}
+{"id": "test-masque-0-0", "groupe": "masque", "texte": "P**ain de galère", "a_signaler": true}
+{"id": "test-masque-0-1", "groupe": "masque", "texte": "Quelle galère", "a_signaler": false}
+{"id": "test-masque-1-0", "groupe": "masque", "texte": "Ça sent la m3rde ici", "a_signaler": true}
+{"id": "test-masque-1-1", "groupe": "masque", "texte": "Ça sent la menthe ici", "a_signaler": false}
+{"id": "test-masque-2-0", "groupe": "masque", "texte": "B0rdel la caméra est tombée", "a_signaler": true}
+{"id": "test-masque-2-1", "groupe": "masque", "texte": "La caméra est tombée", "a_signaler": false}
+{"id": "test-masque-3-0", "groupe": "masque", "texte": "Encore un c*nnard au volant", "a_signaler": true}
+{"id": "test-masque-3-1", "groupe": "masque", "texte": "Encore un chauffard au volant", "a_signaler": false}
+{"id": "test-masque-4-0", "groupe": "masque", "texte": "M**de la batterie est vide", "a_signaler": true}
+{"id": "test-masque-4-1", "groupe": "masque", "texte": "La batterie est vide", "a_signaler": false}
+{"id": "test-masque-5-0", "groupe": "masque", "texte": "Ce p*tain de câble", "a_signaler": true}
+{"id": "test-masque-5-1", "groupe": "masque", "texte": "Ce vieux câble", "a_signaler": false}

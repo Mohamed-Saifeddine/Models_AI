@@ -1,0 +1,1555 @@
+{
+  "parametres": {
+    "texte_train": 168,
+    "images_train": 72,
+    "clip": "laion/CLIP-ViT-B-32-laion2B-s34B-b79K",
+    "revision": "1a25a446712ba5ee05982a381eed697ef9b435cf",
+    "seuil_texte": 0.62,
+    "seuil_blessures": 0.5,
+    "similarite_min": 0.75,
+    "C_texte": 8,
+    "C_vision": 10,
+    "graine": 7,
+    "ngrammes": "2-5",
+    "sklearn": "1.9.1"
+  },
+  "donnees": {
+    "donnees/entrainement-texte.jsonl": "572e0c85a88c612f5a5ca467c1bd21919faa6bce5b2a394d721e0718e0ca622a",
+    "donnees/texte-train-v2.jsonl": "8d428da9f53b0c05a9559bf46de8647a66e6134de458d01900de8b42e227e179",
+    "donnees/texte-test-v2.jsonl": "381b8179fb8cd8116d76625df9e0ba154f78ec9d72b38e242fca997a01ad3d08",
+    "donnees/clip-v2.npz": "fdc27889931aea69dc84c27bf31a47d8e8507162524bad962c8b9e184d41ba3c",
+    "illustrations.py": "696fc39d1b75a8453e8eace42c4f1090a76914be48b89b7e14b4d56ab4a1ab38",
+    "extraire_clip.py": "9bc1ffeec250e5e85b3ffda928878a5ddb1038793895688dcd34034397cb08ac",
+    "validation_detection/manifest.json": "b149f6daebb31f4c7995cf4e4d8777f8b102712f396ecd842b97ba7c9103e30b",
+    "app/detection_v2.py": "0722ccaec9a497fa927316c715c929cfb132fa8c260770052cfcfc72a8462518",
+    "app/audio.py": "d27240f75767b9267f8e4e03aee1b0197fd7b3ea479db0a6d75bf2a3ec0d12ef",
+    "app/text_model.py": "70a9b830c993a752454020faa2d70bf12bbd2352d68d26b8dccdb16160d43c83",
+    "app/media.py": "7d32c4be34d2001e2313924d8b6a4ea6f2f1b7dcfdd5d396849744fc8bc0edd9",
+    "app/review.py": "4e83dd0ef4bde10590718cd8f500c54f551e604e0b14ec2e79791e6c62fa988b",
+    "entrainer_v2.py": "353ba56c8b319f8ead5e211d3fc02cc27db26c277d04aa89ff4e18361528addb",
+    "uv.lock": "059c9ff7570fe2a790a7b5cf187836387df2c4d47495136c74024c5f5c62ee21",
+    "modeles/texte.joblib": "548feb69d46f9a35a9ab83126db6ff2b541af1bcf6d0b68fb9fa1c3614669d91",
+    "modeles/texte.json": "8543f3bc18e5719177bdea0bd350dc77d3cd6537baa006cdb07a84d292a48c18",
+    "evaluation.py": "ea3ed4b87d645144676c939dd8420b9e724a11e03ebe26d12f149d90bf90e784"
+  },
+  "resultats": {
+    "texte": {
+      "reference": {
+        "precision": 0.9286,
+        "rappel": 0.5417,
+        "f1": 0.6842,
+        "vrais_positifs": 13,
+        "faux_positifs": 1,
+        "faux_negatifs": 11,
+        "vrais_negatifs": 23
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091,
+        "vrais_positifs": 20,
+        "faux_positifs": 0,
+        "faux_negatifs": 4,
+        "vrais_negatifs": 24
+      },
+      "details": [
+        {
+          "id": "test-familier-0-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-0-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-1-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-1-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-2-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-2-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-3-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-3-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-4-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-4-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-familier-5-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-5-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-0-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-0-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-1-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-1-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-2-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-2-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-3-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-3-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-4-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-4-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-5-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-5-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-0-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-0-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-1-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-1-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-2-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-2-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-3-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-3-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-4-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-4-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-5-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-5-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-0-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-masque-0-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-1-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-1-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-2-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-2-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-3-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-masque-3-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-4-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-masque-4-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-5-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-masque-5-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        }
+      ]
+    },
+    "texte_citation": {
+      "reference": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 6,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 6
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 6,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 6
+      },
+      "details": [
+        {
+          "id": "test-citation-0-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-0-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-1-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-1-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-2-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-2-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-3-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-3-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-4-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-4-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-citation-5-0",
+          "groupe": "citation",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-citation-5-1",
+          "groupe": "citation",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        }
+      ]
+    },
+    "texte_darija": {
+      "reference": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0,
+        "vrais_positifs": 0,
+        "faux_positifs": 0,
+        "faux_negatifs": 6,
+        "vrais_negatifs": 6
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091,
+        "vrais_positifs": 5,
+        "faux_positifs": 0,
+        "faux_negatifs": 1,
+        "vrais_negatifs": 6
+      },
+      "details": [
+        {
+          "id": "test-darija-0-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-0-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-1-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-1-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-2-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-2-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-3-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-3-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-4-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-4-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-darija-5-0",
+          "groupe": "darija",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-darija-5-1",
+          "groupe": "darija",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        }
+      ]
+    },
+    "texte_familier": {
+      "reference": {
+        "precision": 0.8333,
+        "rappel": 0.8333,
+        "f1": 0.8333,
+        "vrais_positifs": 5,
+        "faux_positifs": 1,
+        "faux_negatifs": 1,
+        "vrais_negatifs": 5
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 0.8333,
+        "f1": 0.9091,
+        "vrais_positifs": 5,
+        "faux_positifs": 0,
+        "faux_negatifs": 1,
+        "vrais_negatifs": 6
+      },
+      "details": [
+        {
+          "id": "test-familier-0-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-0-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-1-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-1-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-2-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-2-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-3-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-3-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-familier-4-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-4-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-familier-5-0",
+          "groupe": "familier",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-familier-5-1",
+          "groupe": "familier",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        }
+      ]
+    },
+    "texte_masque": {
+      "reference": {
+        "precision": 1.0,
+        "rappel": 0.3333,
+        "f1": 0.5,
+        "vrais_positifs": 2,
+        "faux_positifs": 0,
+        "faux_negatifs": 4,
+        "vrais_negatifs": 6
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 0.6667,
+        "f1": 0.8,
+        "vrais_positifs": 4,
+        "faux_positifs": 0,
+        "faux_negatifs": 2,
+        "vrais_negatifs": 6
+      },
+      "details": [
+        {
+          "id": "test-masque-0-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-masque-0-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-1-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-1-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-2-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-2-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-3-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-masque-3-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-4-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": false,
+          "v2": true
+        },
+        {
+          "id": "test-masque-4-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "test-masque-5-0",
+          "groupe": "masque",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-masque-5-1",
+          "groupe": "masque",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        }
+      ]
+    },
+    "images_test": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 12,
+        "faux_positifs": 12,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 0
+      },
+      "v2": {
+        "precision": 0.9231,
+        "rappel": 1.0,
+        "f1": 0.96,
+        "vrais_positifs": 12,
+        "faux_positifs": 1,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 11
+      },
+      "details": [
+        {
+          "id": "test-00",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-01",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-03",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-04",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-05",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-06",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-07",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-08",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-09",
+          "attendu": false,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-10",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-11",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-12",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-13",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-14",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-15",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-16",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-17",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-18",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-19",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-20",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-21",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-22",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-23",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    },
+    "classificateur_test": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 12,
+        "faux_positifs": 12,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 0
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 12,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 12
+      },
+      "details": [
+        {
+          "id": "test-00",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-01",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-03",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-04",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-05",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-06",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-07",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-08",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-09",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-10",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-11",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-12",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-13",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-14",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-15",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-16",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-17",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-18",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-19",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-20",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-21",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "test-22",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "test-23",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    },
+    "images_historique": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 2,
+        "faux_positifs": 2,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 2
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 2,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 4
+      },
+      "details": [
+        {
+          "id": "d01",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "d02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "d03",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "d04",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "d05",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "d06",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    },
+    "classificateur_historique": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 2,
+        "faux_positifs": 2,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 2
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 2,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 4
+      },
+      "details": [
+        {
+          "id": "d01",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "d02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "d03",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "d04",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "d05",
+          "attendu": false,
+          "reference": false,
+          "v2": false
+        },
+        {
+          "id": "d06",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    },
+    "images_reserve": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 10,
+        "faux_positifs": 10,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 0
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 10,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 10
+      },
+      "details": [
+        {
+          "id": "reserve-00",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-01",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-03",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-04",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-05",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-06",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-07",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-08",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-09",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-10",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-11",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-12",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-13",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-14",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-15",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-16",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-17",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-18",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-19",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    },
+    "classificateur_reserve": {
+      "reference": {
+        "precision": 0.5,
+        "rappel": 1.0,
+        "f1": 0.6667,
+        "vrais_positifs": 10,
+        "faux_positifs": 10,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 0
+      },
+      "v2": {
+        "precision": 1.0,
+        "rappel": 1.0,
+        "f1": 1.0,
+        "vrais_positifs": 10,
+        "faux_positifs": 0,
+        "faux_negatifs": 0,
+        "vrais_negatifs": 10
+      },
+      "details": [
+        {
+          "id": "reserve-00",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-01",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-02",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-03",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-04",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-05",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-06",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-07",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-08",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-09",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-10",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-11",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-12",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-13",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-14",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-15",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-16",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-17",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        },
+        {
+          "id": "reserve-18",
+          "attendu": true,
+          "reference": true,
+          "v2": true
+        },
+        {
+          "id": "reserve-19",
+          "attendu": false,
+          "reference": true,
+          "v2": false
+        }
+      ]
+    }
+  },
+  "poids": {
+    "texte": "d58859d9b78906c48adaedb70fc8cfa07e41e708abcc195964e1b74f706c8b74",
+    "blessures": "98f9c978e25207943ae19988674f8ff638b885afe6a22b42160cddcc8fae33e4"
+  }
+}

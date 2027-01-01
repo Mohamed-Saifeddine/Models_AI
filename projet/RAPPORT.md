@@ -185,6 +185,20 @@ Les dix clips du lot chronométré ont été réévalués avec Whisper Base. Les
 
 Le lot de publication de huit clips retrouve également les deux cas positifs par canal (titre, audio, OCR et violence) avec une précision et un rappel de 100 % sur ce lot synthétique. [Résultats chronométrés](resultats-chronometrage-final.json) · [Résultats de publication](resultats-publication-final.json)
 
+### Comparaison des deux modèles de production v2
+
+La nouvelle version écrite utilise 168 exemples annotés. Sur 48 nouvelles phrases réparties entre français familier, darija, citations et termes masqués, la précision passe de 92,86 % à 100 % et le rappel de 54,17 % à 83,33 %. Le F1 passe de 68,42 % à 90,91 %. Les quatre omissions restantes concernent une formulation familière, une formulation en darija et deux graphies masquées.
+
+Le classificateur visuel est entraîné sur 72 dessins. Il réduit les deux faux positifs sur les six miniatures historiques. Sur 20 illustrations réservées, dix blessures sont retrouvées et les dix scènes neutres sont correctement écartées. Les styles et les scènes restent synthétiques. Les performances sur d’autres contenus demandent une validation indépendante.
+
+L’agent de correction propose une modification du texte ou une intervention sur le passage repéré. Le créateur peut ignorer, éditer ou appliquer le texte, puis analyser la nouvelle version. [Protocole](DETECTION_V2.md) · [Résultats](modeles/detection-v2.json)
+
+### Comparaison audio et plan de montage
+
+Sur 46 pistes, Base retrouve 15 des 20 passages positifs avec le détecteur amélioré, contre 6 avec le détecteur historique. Small passe de 8 à 14. Les deux variantes retrouvent les quatre passages chronométrés en français. Sur le lot de confirmation en darija, Base retrouve 1 cas sur 4 et Small 2 sur 4. La voix synthétique utilisée pour les phrases positives limite la portée des résultats. Les quatre extraits naturels sont neutres.
+
+Le créateur peut modifier les bornes, écouter le contexte et enregistrer une action de montage. Le plan est disponible dans les rapports et en CSV. [Protocole et expériences MLflow](AUDIO.md)
+
 ## 6 Architecture prévue et réalisée
 
 L’interface envoie un formulaire à l’API FastAPI. L’API vérifie la clé, le format et la taille des entrées. PyAV décode une image environ toutes les secondes ainsi que la piste audio. Les modules de texte, de vision et d’audio produisent les alertes. Le navigateur présente le bilan de chaque contrôle, permet de revenir au minutage et exporte le rapport. Une indisponibilité de modèle est affichée dans le bilan. L’assistant consulte son propre corpus à partir de la question et, le cas échéant, de la catégorie et du type d’alerte.
@@ -205,6 +219,10 @@ FastAPI fournit les routes REST, la validation et la documentation OpenAPI. L’
 | Qui valide et corrige ? | Le créateur ou le monteur examine le passage et enregistre son avis. Son choix est inclus dans l’export du rapport. |
 | Des données sortent-elles de l’organisation ? | L’analyse tourne sur la machine du serveur. Le téléchargement des poids ne transmet aucun média. Le texte et l’audio soumis ne sont pas transmis à l’assistant génératif, qui reçoit uniquement une fiche documentaire. |
 | Comment le système pourrait-il être détourné ? | Un rapport peut être pris pour une décision officielle ou partagé avec des informations sensibles. L’interface parle d’alertes à examiner, contrôle l’accès au service et laisse l’export au créateur. |
+
+### Contrôles de la version locale
+
+Les hôtes et origines sont contrôlés. L’API limite les tentatives d’accès et la réception des fichiers. Les erreurs JSON évitent de restituer la saisie. Les appels au modèle local utilisent une liste de destinations autorisées. L’interface permet d’effacer la session de relecture. [Protocole de sécurité](SECURITE.md)
 
 ## 9 Limites et hors périmètre
 

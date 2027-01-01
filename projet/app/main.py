@@ -1,73 +1,42 @@
-import hmac
-import os
-import shutil
 import tempfile
 import threading
 import time
 from pathlib import Path
-from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse, JSONResponse
-from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+from fastapi.security import HTTPBearer
+from fastapi.exceptions import RequestValidationError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 from starlette.datastructures import UploadFile
 from starlette.staticfiles import StaticFiles
 
 from .assistant import answer
 from .media import InvalidMedia
 from . import monitoring as metrics
-from .review import review
+from .detection_v2 import analyse_publication
+from .correction import CorrectionRequest, Proposal, propose
 from .schemas import Answer, Feedback, PublicationReview, Question
 from .text_model import ROOT
+from .security import AccessControl, SecurityMiddleware, MAX_REQUEST, MAX_UPLOAD, MAX_THUMBNAIL
 
-MAX_UPLOAD = 30 * 1024 * 1024
-MAX_THUMBNAIL = 5 * 1024 * 1024
-MAX_REQUEST = MAX_UPLOAD + MAX_THUMBNAIL + 64 * 1024
-MAX_JSON_REQUEST = 8192
 WEB = ROOT / "web"
 app = FastAPI(title="Vérification YouTube", version="0.1.0", description=(
     "Aide à la relecture de vidéos en français. Les analyses produisent des alertes à vérifier."
 ))
 app.mount("/assets", StaticFiles(directory=WEB), name="assets")
-bearer = HTTPBearer(auto_error=False)
+access = AccessControl()
+app.add_middleware(SecurityMiddleware, control=access)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost", "[::1]"], www_redirect=False)
+auth = [Depends(HTTPBearer())]
 review_slot = threading.BoundedSemaphore(1)
 
 
-def require_key(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
-    expected = os.getenv("APP_API_KEY", "")
-    if len(expected) < 16:
-        raise HTTPException(503, "Le serveur doit définir APP_API_KEY (16 caractères minimum).")
-    if not credentials or not hmac.compare_digest(credentials.credentials.encode(), expected.encode()):
-        raise HTTPException(401, "Clé d’accès invalide.", headers={"WWW-Authenticate": "Bearer"})
-
-
-auth = [Depends(require_key)]
-
-
-@app.middleware("http")
-async def response_headers(request, call_next):
-    if request.method == "POST" and request.url.path in {"/api/assistant", "/api/avis"}:
-        size = content_length(request)
-        if size is None:
-            response = JSONResponse({"detail": "La longueur de la requête est requise."}, status_code=411)
-        elif size > MAX_JSON_REQUEST:
-            response = JSONResponse({"detail": "La taille de la requête dépasse la limite."}, status_code=413)
-        else:
-            response = await call_next(request)
-    else:
-        response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["Referrer-Policy"] = "no-referrer"
-    response.headers["X-Frame-Options"] = "DENY"
-    if request.url.path.startswith("/api"):
-        response.headers["Cache-Control"] = "no-store"
-    if request.url.path == "/":
-        response.headers["Content-Security-Policy"] = (
-            "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
-            "form-action 'self'; media-src 'self' blob:; img-src 'self' data:"
-        )
-    return response
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request, error):
+    # Ne pas renvoyer les champs soumis ni des extraits du contenu dans les erreurs.
+    return JSONResponse({"detail": "Champs invalides. Vérifiez les valeurs et les limites."}, status_code=422)
 
 
 @app.get("/", include_in_schema=False)
@@ -78,13 +47,6 @@ def index():
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
-
-def content_length(request):
-    size = request.headers.get("content-length", "")
-    if len(size) <= 10 and size.isascii() and size.isdecimal():
-        return int(size)
-    return None
 
 
 def checked_text(form, name, limit):
@@ -101,8 +63,13 @@ def copy_upload(upload, path, limit):
         raise HTTPException(422, "Le fichier reçu est vide ou invalide.")
     if upload.size > limit:
         raise HTTPException(413, f"La taille maximale de ce fichier est {limit // (1024 * 1024)} Mio.")
-    with path.open("wb") as target:
-        shutil.copyfileobj(upload.file, target)
+    with path.open("xb") as target:
+        remaining = limit
+        while chunk := upload.file.read(64 * 1024):
+            remaining -= len(chunk)
+            if remaining < 0:
+                raise HTTPException(413, "Fichier trop volumineux.")
+            target.write(chunk)
     return path
 
 
@@ -111,6 +78,7 @@ UPLOAD_SCHEMA = {
         "type": "object", "properties": {
             "titre": {"type": "string", "maxLength": 200},
             "description": {"type": "string", "maxLength": 3000},
+            "langue": {"type": "string", "enum": ["fr", "ar", "auto"], "default": "fr"},
             "video": {"type": "string", "format": "binary", "description": "MP4, 30 Mio, 60 secondes"},
             "miniature": {"type": "string", "format": "binary", "description": "PNG, JPEG, WebP, 5 Mio"},
         },
@@ -120,23 +88,19 @@ UPLOAD_SCHEMA = {
 
 @app.post("/api/analyser", response_model=PublicationReview, dependencies=auth, openapi_extra=UPLOAD_SCHEMA)
 async def analyze(request: Request):
-    size = content_length(request)
-    if size is None:
-        raise HTTPException(411, "La longueur du chargement est requise.")
-    if size > MAX_REQUEST:
-        raise HTTPException(413, "Le chargement dépasse la taille maximale.")
-    if not request.headers.get("content-type", "").lower().startswith("multipart/form-data;"):
-        raise HTTPException(415, "Utilisez un formulaire multipart.")
     if not review_slot.acquire(blocking=False):
         raise HTTPException(429, "Une analyse est déjà en cours. Réessayez dans un instant.")
 
     started = time.perf_counter()
     try:
-        async with request.form(max_files=2, max_fields=2, max_part_size=16384) as form:
+        async with request.form(max_files=2, max_fields=3, max_part_size=16384) as form:
             if len(form.multi_items()) != len(form) or any(
-                key not in {"titre", "description", "video", "miniature"} for key in form
+                key not in {"titre", "description", "video", "miniature", "langue"} for key in form
             ):
                 raise HTTPException(422, "Le formulaire contient des champs dupliqués ou inconnus.")
+            language = checked_text(form, "langue", 4) or "fr"
+            if language not in ("fr", "ar", "auto"):
+                raise HTTPException(422, "Langue audio invalide.")
             title = checked_text(form, "titre", 200)
             description = checked_text(form, "description", 3000)
             with tempfile.TemporaryDirectory(prefix="youtube-review-") as temporary:
@@ -147,7 +111,9 @@ async def analyze(request: Request):
                 )
                 if not any((title, description, video, thumbnail)):
                     raise HTTPException(422, "Ajoutez un titre, une description ou un fichier.")
-                result = await run_in_threadpool(review, title, description, video, thumbnail, publication=True)
+                result = await run_in_threadpool(
+                    analyse_publication, title, description, video, thumbnail, None if language == "auto" else language
+                )
         categories = {alert.categorie for alert in result.alertes}
         partial = any(check.statut == "indisponible" for check in result.controles)
         metrics.record({"analyses": 1, "alertes": len(result.alertes), "analyses_partielles": int(partial),
@@ -169,6 +135,11 @@ def ask(question: Question):
     return answer(question.question, question.categorie, question.element)
 
 
+@app.post("/api/correction", response_model=Proposal, dependencies=auth)
+def correction(request: CorrectionRequest):
+    return propose(request)
+
+
 @app.post("/api/avis", status_code=204, dependencies=auth)
 def feedback(event: Feedback):
     metrics.record({f"avis_{event.categorie}_{event.choix}": 1})
@@ -176,4 +147,4 @@ def feedback(event: Feedback):
 
 @app.get("/api/monitoring", dependencies=auth)
 def monitoring():
-    return metrics.snapshot()
+    return {**metrics.snapshot(), "securite": access.snapshot()}

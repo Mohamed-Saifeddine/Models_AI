@@ -3,6 +3,7 @@ stages:
     cmd: python evaluation.py --output resultats-texte-final.json
     deps:
       - app/assistant.py
+      - app/ollama.py
       - app/text_model.py
       - modeles/texte.joblib
       - modeles/texte.json
@@ -20,6 +21,7 @@ stages:
     cmd: python evaluation.py --media validation/medias --manifest validation/manifest.json --output resultats-calibration-final.json
     deps:
       - app/assistant.py
+      - app/ollama.py
       - app/media.py
       - app/review.py
       - app/evaluation_worker.py
@@ -141,6 +143,7 @@ stages:
     cmd: python evaluation_publication.py --output resultats-publication-final.json
     deps:
       - app/assistant.py
+      - app/ollama.py
       - app/media.py
       - app/objects.py
       - modeles/yolox_s.onnx
@@ -165,6 +168,7 @@ stages:
     cmd: python evaluation_detection.py
     deps:
       - app/assistant.py
+      - app/ollama.py
       - app/media.py
       - app/review.py
       - app/evaluation_worker.py
@@ -217,4 +221,31 @@ stages:
           cache: false
     metrics:
       - modeles/texte.json:
+          cache: false
+  entrainement_v2:
+    cmd: python entrainer_v2.py
+    deps:
+      - app/detection_v2.py
+      - app/audio.py
+      - app/media.py
+      - app/review.py
+      - app/text_model.py
+      - donnees/clip-v2.npz
+      - donnees/entrainement-texte.jsonl
+      - donnees/texte-train-v2.jsonl
+      - donnees/texte-test-v2.jsonl
+      - entrainer_v2.py
+      - evaluation.py
+      - extraire_clip.py
+      - illustrations.py
+      - modeles/texte.joblib
+      - modeles/texte.json
+      - validation_detection/manifest.json
+      - uv.lock
+    outs:
+      - modeles/texte-v2.joblib:
+          cache: false
+      - modeles/blessures-v2.joblib:
+          cache: false
+      - modeles/detection-v2.json:
           cache: false
